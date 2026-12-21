@@ -45,6 +45,7 @@ export default function ContactSection() {
     eventType: 'mariage',
     formule: '',
     message: '',
+    source: '',
     website: '', // honeypot anti-spam : doit rester vide
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -122,6 +123,7 @@ export default function ContactSection() {
           eventType: 'mariage',
           formule: '',
           message: '',
+          source: '',
           website: '',
         });
       } else {
@@ -378,6 +380,28 @@ export default function ContactSection() {
                     <option value="conte">Conte de Fées (1790€)</option>
                   </select>
                 </div>
+              </div>
+
+              {/* Origine du contact (mesure Google / IA / réseaux / bouche-à-oreille) */}
+              <div>
+                <label htmlFor="contact-source" className="block text-sm text-[#888] mb-2">Comment nous avez-vous connus ?</label>
+                <select
+                  id="contact-source"
+                  value={formData.source}
+                  onChange={(e) => setFormData({ ...formData, source: e.target.value })}
+                  className="w-full px-4 py-3 bg-[#0a0a0a] border border-[#c9a227]/20 rounded text-white focus:border-[#c9a227] focus:outline-none transition-colors"
+                >
+                  <option value="">Choisir (facultatif)</option>
+                  <option value="google">Recherche Google</option>
+                  <option value="ia">ChatGPT ou autre IA</option>
+                  <option value="google-maps">Google Maps / fiche Google</option>
+                  <option value="reseaux">Instagram / Facebook</option>
+                  <option value="annuaire">Mariages.net ou autre annuaire</option>
+                  <option value="bouche-a-oreille">Bouche-à-oreille / recommandation</option>
+                  <option value="lieu">Recommandé par le lieu de réception</option>
+                  <option value="salon">Salon du mariage</option>
+                  <option value="autre">Autre</option>
+                </select>
               </div>
 
               {/* Message */}

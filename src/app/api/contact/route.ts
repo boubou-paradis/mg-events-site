@@ -17,6 +17,7 @@ interface ContactFormData {
   eventType: string;
   formule: string;
   message: string;
+  source?: string; // "Comment nous avez-vous connus ?" (facultatif)
   website?: string; // honeypot : doit rester vide
   turnstileToken?: string; // jeton Cloudflare Turnstile (si le widget est actif)
 }
@@ -97,6 +98,19 @@ const eventTypeLabels: Record<string, string> = {
   anniversaire: "Anniversaire",
   entreprise: "Evenement d'entreprise",
   autre: "Autre",
+};
+
+// Valeurs autorisées du champ "Comment nous avez-vous connus ?"
+const sourceLabels: Record<string, string> = {
+  google: 'Recherche Google',
+  ia: 'ChatGPT ou autre IA',
+  'google-maps': 'Google Maps / fiche Google',
+  reseaux: 'Instagram / Facebook',
+  annuaire: 'Mariages.net ou autre annuaire',
+  'bouche-a-oreille': 'Bouche-a-oreille / recommandation',
+  lieu: 'Recommande par le lieu de reception',
+  salon: 'Salon du mariage',
+  autre: 'Autre',
 };
 
 function formatDate(dateString: string): string {
@@ -209,6 +223,11 @@ export async function POST(request: NextRequest) {
         eventType: escapeHtml(eventTypeLabels[data.eventType] || data.eventType || ''),
         formule: escapeHtml(formuleLabels[data.formule] || data.formule || 'Non specifiee'),
         message: escapeHtml(data.message || ''),
+        // Liste fermée : toute valeur inconnue est ignorée
+        source:
+          typeof data.source === 'string' && Object.hasOwn(sourceLabels, data.source)
+            ? sourceLabels[data.source]
+            : 'Non renseigne',
       };
       const fullAddress = [safe.address, [safe.postalCode, safe.city].filter(Boolean).join(' ')]
         .filter(Boolean)
@@ -239,6 +258,7 @@ export async function POST(request: NextRequest) {
               <li><strong>Date:</strong> ${formatDate(data.date)}</li>
               <li><strong>Lieu:</strong> ${safe.location || 'Non precise'}</li>
               <li><strong>Formule souhaitee:</strong> ${safe.formule}</li>
+              <li><strong>Nous a connus via:</strong> ${safe.source}</li>
             </ul>
 
             ${safe.message ? `
