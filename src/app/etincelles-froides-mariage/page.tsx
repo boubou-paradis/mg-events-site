@@ -5,6 +5,7 @@ import { ArrowLeft, ChevronDown, Mail, Phone, ArrowRight } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { Section, SectionTitle, Prose, CheckList, Steps } from '@/components/animajet/ClusterSections';
+import { organizationRef } from '@/lib/schema';
 
 const SLUG = 'etincelles-froides-mariage';
 const BASE = 'https://www.mg-events35.com';
@@ -65,13 +66,8 @@ const serviceSchema = {
   serviceType: 'Effet spécial mariage — étincelles froides certifiées CE',
   description:
     "Gerbes d'étincelles froides pour ouverture de bal : machines Mac Mah MAC SPARK 300 certifiées CE, utilisables en intérieur. 2 lanceurs inclus dès la formule Rêve en Blanc (1590€ TTC).",
-  provider: {
-    '@type': 'LocalBusiness',
-    name: 'MG Events Animation',
-    telephone: '+33648106166',
-    url: BASE,
-    areaServed: "Secteurs de l'Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Redon (35). Au-delà : sur étude et sur devis.",
-  },
+  provider: organizationRef,
+  areaServed: "Secteurs de l'Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Redon (35). Au-delà : sur étude et sur devis.",
 };
 
 const breadcrumbSchema = {

@@ -75,7 +75,7 @@ const articleSchema = {
     'Les critères essentiels pour choisir un DJ de mariage fiable : expérience, matériel, ambiance, contrat, tarifs, avis et questions à poser.',
   image: 'https://www.mg-events35.com/images/gallery-1.jpg',
   datePublished: '2026-01-15',
-  dateModified: '2026-07-20',
+  dateModified: '2026-11-13',
   author: {
     '@type': 'Person',
     name: 'Guillaume',

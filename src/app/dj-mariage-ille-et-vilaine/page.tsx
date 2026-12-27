@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowLeft, Check, Star, Mic2, Camera, Sparkles, Music, Phone, Mail, MapPin, ChevronDown, Headphones, Volume2, Disc3, HelpCircle } from 'lucide-react';
 import AnimaJetMeshBlock from '@/components/animajet/AnimaJetMeshBlock';
+import { organizationRef } from '@/lib/schema';
 
 export const metadata: Metadata = {
   title: 'DJ Mariage Ille-et-Vilaine (35) · Avis 5★ · Dès 1300€',
@@ -72,29 +73,16 @@ const musicFaqs = [
 ];
 
 // Données structurées pour le SEO
-const localBusinessSchema = {
+const serviceSchema = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "@id": "https://www.mg-events35.com/dj-mariage-ille-et-vilaine#organization",
-  "name": "MG Events Animation - DJ Mariage Ille-et-Vilaine",
+  "@type": "Service",
+  "@id": "https://www.mg-events35.com/dj-mariage-ille-et-vilaine#service",
+  "serviceType": "DJ et animation de mariage",
+  "provider": organizationRef,
+  "name": "DJ Mariage Ille-et-Vilaine",
   "image": "https://www.mg-events35.com/images/logo.png",
   "description": "DJ animateur professionnel pour mariage en Ille-et-Vilaine (35). Animation musicale, photobooth vintage, étincelles froides. 25 ans d'expérience. Basé à Redon (35) : les forfaits incluent jusqu'à 100 km aller-retour, au-delà 0,66 €/km précisés sur le devis.",
   "url": "https://www.mg-events35.com/dj-mariage-ille-et-vilaine",
-  "telephone": "+33648106166",
-  "email": "contact@mg-events35.com",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "10, La Lande des Couédies",
-    "addressLocality": "Bains-sur-Oust",
-    "addressRegion": "Bretagne",
-    "postalCode": "35600",
-    "addressCountry": "FR"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 47.6931,
-    "longitude": -2.08544
-  },
   "areaServed": [
     { "@type": "City", "name": "Rennes" },
     { "@type": "City", "name": "Saint-Malo" },
@@ -105,40 +93,6 @@ const localBusinessSchema = {
     { "@type": "City", "name": "Cancale" },
     { "@type": "City", "name": "Dol-de-Bretagne" },
     { "@type": "AdministrativeArea", "name": "Ille-et-Vilaine" }
-  ],
-  "priceRange": "1300€ - 1790€",
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-    "opens": "09:00",
-    "closes": "20:00"
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "5",
-    "reviewCount": "45",
-    "bestRating": "5",
-    "worstRating": "1"
-  },
-  "review": [
-    {
-      "@type": "Review",
-      "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-      "author": { "@type": "Person", "name": "Morane & Kevin" },
-      "reviewBody": "Merci à Guillaume et Laurence pour leur superbe prestation à notre mariage à Rennes ! Les invités ont été conquis et ont enflammé le dancefloor."
-    },
-    {
-      "@type": "Review",
-      "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-      "author": { "@type": "Person", "name": "Marine & Thomas" },
-      "reviewBody": "Une soirée magique au bord de la mer à Saint-Malo ! Les étincelles froides pendant l'ouverture de bal resteront gravées dans nos mémoires."
-    },
-    {
-      "@type": "Review",
-      "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-      "author": { "@type": "Person", "name": "Camille & Julien" },
-      "reviewBody": "Notre mariage au château près de Fougères a été une réussite totale grâce à MG Events. La fumée lourde pour notre première danse était parfaite."
-    }
   ],
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
@@ -186,10 +140,10 @@ const zonesIntervention = [
 export default function DJMariageIlleEtVilaine() {
   return (
     <div className="min-h-screen bg-[#0a0a0a]">
-      {/* Schema.org LocalBusiness avec Reviews intégrées */}
+      {/* Schema.org Service (fourni par l'entité unique du layout) */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-[#c9a227]/10">

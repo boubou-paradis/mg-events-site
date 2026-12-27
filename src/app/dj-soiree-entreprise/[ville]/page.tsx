@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { ArrowLeft, Star, Mic2, Camera, Users, Music, Phone, Mail, MapPin, ChevronDown, Building2, Presentation, Award, HelpCircle } from 'lucide-react';
 import { getCityBySlug, getEnterpriseCitySlugs, type City } from '@/data/cities';
 import { notFound } from 'next/navigation';
+import { organizationRef } from '@/lib/schema';
 
 // Génération statique des pages entreprise (10 villes)
 export async function generateStaticParams() {
@@ -112,35 +113,22 @@ function generateBreadcrumbSchema(city: City) {
   };
 }
 
-// Schema LocalBusiness pour entreprise
+// Schema Service pour entreprise
 function generateEnterpriseSchema(city: City) {
   return {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "@id": `https://www.mg-events35.com/dj-soiree-entreprise/${city.slug}#organization`,
-    "name": `MG Events Animation - DJ Soirée Entreprise ${city.name}`,
+    "@type": "Service",
+    "@id": `https://www.mg-events35.com/dj-soiree-entreprise/${city.slug}#service`,
+    "serviceType": "DJ et animation de soirée d'entreprise",
+    "provider": organizationRef,
+    "name": `DJ Soirée Entreprise ${city.name}`,
     "image": "https://www.mg-events35.com/images/logo.png",
     "description": `DJ animateur pour soirée d'entreprise à ${city.name}. Animation corporate, team building, photobooth personnalisé. 25 ans d'expérience.`,
     "url": `https://www.mg-events35.com/dj-soiree-entreprise/${city.slug}`,
-    "telephone": "+33648106166",
-    "email": "contact@mg-events35.com",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": city.name,
-      "addressRegion": "Bretagne",
-      "postalCode": city.postalCode,
-      "addressCountry": "FR"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": city.latitude,
-      "longitude": city.longitude
-    },
     "areaServed": [
       { "@type": "City", "name": city.name },
       ...city.nearbyCommunes.slice(0, 5).map(commune => ({ "@type": "City", "name": commune })),
     ],
-    "priceRange": "800€ - 1600€",
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
       "name": "Formules Animation Corporate",
@@ -173,7 +161,7 @@ export default async function DJSoireeEntreprise({ params }: { params: Promise<{
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      {/* Schema.org LocalBusiness */}
+      {/* Schema.org Service */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(enterpriseSchema) }}

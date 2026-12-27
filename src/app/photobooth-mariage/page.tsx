@@ -5,6 +5,7 @@ import { ArrowLeft, ChevronDown, Mail, Phone, ArrowRight, Check } from 'lucide-r
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { Section, SectionTitle, Prose, CheckList, Steps } from '@/components/animajet/ClusterSections';
+import { organizationRef } from '@/lib/schema';
 
 const SLUG = 'photobooth-mariage';
 const BASE = 'https://www.mg-events35.com';
@@ -65,13 +66,8 @@ const serviceSchema = {
   serviceType: 'Location de photobooth — borne photo vintage TSF pour mariage',
   description:
     "Photobooth vintage TSF années 60 avec appareil reflex, écran tactile 15 pouces et 150 impressions incluses. Inclus dans la formule Conte de Fées ou en location à 240€.",
-  provider: {
-    '@type': 'LocalBusiness',
-    name: 'MG Events Animation',
-    telephone: '+33648106166',
-    url: BASE,
-    areaServed: "Secteurs de l'Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Redon (35). Au-delà : sur étude et sur devis.",
-  },
+  provider: organizationRef,
+  areaServed: "Secteurs de l'Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Redon (35). Au-delà : sur étude et sur devis.",
   offers: {
     '@type': 'Offer',
     price: '240',

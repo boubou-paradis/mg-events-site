@@ -1,3 +1,5 @@
+import { organizationRef } from '@/lib/schema';
+
 // Données centrales du cluster SEO AnimaJet
 // AnimaJet est la plateforme d'animations interactives conçue et développée par MG Events.
 // Ce module centralise les features, les pages du cluster, la galerie média et
@@ -308,7 +310,7 @@ export function buildClusterServiceSchema(opts: {
     description: opts.description,
     url: `${BASE_URL}/${opts.slug}`,
     brand: { '@type': 'Brand', name: 'AnimaJet' },
-    provider: { '@type': 'LocalBusiness', '@id': `${BASE_URL}/#organization`, name: 'MG Events Animation' },
+    provider: organizationRef,
     areaServed: [
       { '@type': 'State', name: 'Bretagne' },
       { '@type': 'AdministrativeArea', name: 'Ille-et-Vilaine' },

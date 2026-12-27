@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { ArrowLeft, Star, Mic2, Camera, Sparkles, Music, Phone, Mail, MapPin, ChevronDown, Calendar, Users, Lightbulb, Volume2 } from 'lucide-react';
 import AnimaJetMeshBlock from '@/components/animajet/AnimaJetMeshBlock';
 import { getCityBySlug } from '@/data/cities';
+import { organizationRef } from '@/lib/schema';
 
 // Slug dé-accentué (NFD) — évite que les accents (é, è, â…) deviennent des "-"
 const citySlug = (name: string) =>
@@ -33,50 +34,22 @@ export const metadata: Metadata = {
   },
 };
 
-const localBusinessSchema = {
+const serviceSchema = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  '@id': 'https://www.mg-events35.com/dj-mariage-bretagne#organization',
-  name: 'MG Events Animation - DJ Mariage Bretagne',
+  '@type': 'Service',
+  '@id': 'https://www.mg-events35.com/dj-mariage-bretagne#service',
+  serviceType: "DJ et animation de mariage",
+  provider: organizationRef,
+  name: 'DJ Mariage Bretagne',
   image: 'https://www.mg-events35.com/images/logo.png',
   description: 'DJ animateur professionnel pour mariage en Bretagne. Animation élégante sur mesure, sonorisation et éclairage professionnels. 25 ans d\'expérience dans les discothèques et mariages bretons. Basé à Redon (35) : les forfaits incluent jusqu\'à 100 km aller-retour, au-delà 0,66 €/km précisés sur le devis.',
   url: 'https://www.mg-events35.com/dj-mariage-bretagne',
-  telephone: '+33648106166',
-  email: 'contact@mg-events35.com',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: '10, La Lande des Couédies',
-    addressLocality: 'Bains-sur-Oust',
-    addressRegion: 'Bretagne',
-    postalCode: '35600',
-    addressCountry: 'FR',
-  },
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: 47.6931,
-    longitude: -2.08544,
-  },
   areaServed: [
     { '@type': 'AdministrativeArea', name: 'Bretagne' },
     { '@type': 'AdministrativeArea', name: 'Ille-et-Vilaine' },
     { '@type': 'AdministrativeArea', name: 'Morbihan' },
     { '@type': 'AdministrativeArea', name: 'Loire-Atlantique' },
   ],
-  priceRange: '1300€ - 1790€',
-  openingHoursSpecification: {
-    '@type': 'OpeningHoursSpecification',
-    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-    opens: '09:00',
-    closes: '20:00',
-  },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '5',
-    // Aligné sur le nœud #organization du layout (45) — ne pas diverger d'une page à l'autre.
-    reviewCount: '45',
-    bestRating: '5',
-    worstRating: '1',
-  },
 };
 
 const breadcrumbSchema = {
@@ -205,7 +178,7 @@ export default function DJMariageBretagne() {
     <div className="min-h-screen bg-[#0a0a0a]">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
       <script
         type="application/ld+json"
@@ -264,7 +237,7 @@ export default function DJMariageBretagne() {
                 DJ mariage <span className="text-[#c9a227]">en Bretagne</span>
               </h1>
               <h2 className="text-xl text-[#aaa] mb-6">
-                25 ans d&apos;expérience, des formules de 1 300 € à 1 790 € et des animations exclusives pour votre
+                25 ans d&apos;expérience, des formules de 1 300 € à 1 790 € et les animations interactives AnimaJet pour votre
                 mariage en Bretagne.
               </h2>
 

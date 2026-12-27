@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { ArrowLeft, Star, Mic2, Camera, PartyPopper, Music, Phone, Mail, MapPin, ChevronDown, Cake, Gift, Sparkles, HelpCircle } from 'lucide-react';
 import { getCityBySlug, getBirthdayCitySlugs, type City } from '@/data/cities';
 import { notFound } from 'next/navigation';
+import { organizationRef } from '@/lib/schema';
 
 // Génération statique des pages anniversaire (5 villes principales)
 export async function generateStaticParams() {
@@ -112,31 +113,19 @@ function generateBreadcrumbSchema(city: City) {
   };
 }
 
-// Schema LocalBusiness
+// Schema Service
 function generateBirthdaySchema(city: City) {
   return {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "@id": `https://www.mg-events35.com/animation-anniversaire/${city.slug}#organization`,
-    "name": `MG Events Animation - Anniversaire ${city.name}`,
+    "@type": "Service",
+    "@id": `https://www.mg-events35.com/animation-anniversaire/${city.slug}#service`,
+    "serviceType": "DJ et animation d'anniversaire",
+    "provider": organizationRef,
+    "name": `Anniversaire ${city.name}`,
     "image": "https://www.mg-events35.com/images/logo.png",
     "description": `DJ animateur pour anniversaire à ${city.name}. Animation musicale, karaoké, photobooth. Fêtes privées mémorables.`,
     "url": `https://www.mg-events35.com/animation-anniversaire/${city.slug}`,
-    "telephone": "+33648106166",
-    "email": "contact@mg-events35.com",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": city.name,
-      "addressRegion": "Bretagne",
-      "postalCode": city.postalCode,
-      "addressCountry": "FR"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": city.latitude,
-      "longitude": city.longitude
-    },
-    "priceRange": "600€ - 1200€",
+    "areaServed": { "@type": "City", "name": city.name },
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
       "name": "Formules Animation Anniversaire",
@@ -169,7 +158,7 @@ export default async function AnimationAnniversaire({ params }: { params: Promis
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      {/* Schema.org LocalBusiness */}
+      {/* Schema.org Service */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(birthdaySchema) }}
