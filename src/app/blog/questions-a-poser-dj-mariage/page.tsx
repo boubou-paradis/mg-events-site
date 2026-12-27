@@ -71,7 +71,7 @@ export default function Article() {
     >
       <p className="text-lg">
         Vous avez repéré un DJ pour votre mariage, le courant passe bien, le devis semble correct. Avant de
-        signer, prenez trente minutes pour poser les bonnes questions. Après 25 ans de mariages, on connaît
+        signer, prenez trente minutes pour poser les bonnes questions. Après 25 ans d&apos;expérience, on connaît
         celles qui séparent les prestataires sérieux des mauvaises surprises — les voici, organisées par
         thème, avec ce qu&apos;une bonne réponse doit contenir.
       </p>

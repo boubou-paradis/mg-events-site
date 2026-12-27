@@ -171,7 +171,7 @@ export default function FumeeLourdeMariagePage() {
             toujours sur vos photos et votre film de mariage.
           </p>
           <p>
-            Après 25 ans de mariages, on peut vous le confirmer : c&apos;est au moment où le nuage se
+            Après 25 ans d&apos;expérience, on peut vous le confirmer : c&apos;est au moment où le nuage se
             déploie que les téléphones se lèvent dans toute la salle. Combinée aux{' '}
             <Link href="/etincelles-froides-mariage" className="text-[#c9a227] hover:underline">
               étincelles froides

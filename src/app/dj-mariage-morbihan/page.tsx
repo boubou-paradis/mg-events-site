@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 const pointsForts = [
-  { icon: Mic2, title: '25 ans d\'expérience', description: 'Plus de 100 mariages animés en Bretagne' },
+  { icon: Mic2, title: '25 ans d\'expérience', description: 'Des discothèques bretonnes aux mariages' },
   { icon: Sparkles, title: 'Effets spectaculaires', description: 'Étincelles froides certifiées CE, fumée lourde' },
   { icon: Camera, title: 'Photobooth vintage', description: 'Style TSF années 60, impressions sur place' },
   { icon: Music, title: 'AnimaJet, notre création', description: 'Animations interactives conçues et développées par MG Events' },
@@ -197,7 +197,7 @@ export default function DJMariageMorbihan() {
                 prise de micro et animations interactives pour faire danser toutes les générations.
               </p>
               <p className="text-[#888] leading-relaxed mb-8">
-                Avec <strong className="text-white">25 ans d&apos;expérience</strong> et plus de 100 mariages animés,
+                Avec <strong className="text-white">25 ans d&apos;expérience</strong>,
                 nous transformons votre soirée en un moment inoubliable. Notre force ? Des animations interactives
                 grâce à <span className="text-[#c9a227]">AnimaJet</span>, la plateforme que nous avons conçue et développée, un photobooth vintage,
                 et des effets spectaculaires (fumée lourde, étincelles froides certifiées CE).

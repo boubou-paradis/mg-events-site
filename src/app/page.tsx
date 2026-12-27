@@ -1815,7 +1815,7 @@ function Footer() {
               height={48}
               className="h-12 w-auto mb-4"
             />
-            <p className="text-[#888] text-sm mb-4">DJ animateur mariage en Bretagne depuis plus de 25 ans.</p>
+            <p className="text-[#888] text-sm mb-4">DJ animateur mariage en Bretagne, 25 ans d&apos;expérience.</p>
             <p className="text-[#888] text-sm">
               <a href="tel:+33648106166" className="inline-block py-1 text-[#c9a227] hover:underline">06 48 10 61 66</a><br />
               <a href="mailto:mg.events35@gmail.com" className="inline-block py-1 text-[#c9a227] hover:underline">mg.events35@gmail.com</a>

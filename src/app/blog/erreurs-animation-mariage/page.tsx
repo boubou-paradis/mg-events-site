@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     images: ['https://www.mg-events35.com/images/og-default.jpg'],
     title: "Les erreurs à éviter pour l'animation de votre mariage",
-    description: "25 ans de mariages, et toujours les mêmes erreurs qui cassent l'ambiance. La liste, pour les éviter.",
+    description: "25 ans d'expérience, et toujours les mêmes erreurs qui cassent l'ambiance. La liste, pour les éviter.",
     url: `${BASE}/blog/${SLUG}`,
   },
 };
@@ -70,7 +70,7 @@ export default function Article() {
       ]}
     >
       <p className="text-lg">
-        En 25 ans de mariages, on a vu des soirées somptueuses… et quelques naufrages — heureusement
+        En 25 ans d&apos;expérience, on a vu des soirées somptueuses… et quelques naufrages — heureusement
         jamais les nôtres, mais souvent racontés par des couples échaudés lors d&apos;un premier
         rendez-vous. Le point commun de tous ces récits : les mêmes erreurs d&apos;animation, qui
         reviennent inlassablement. Les voici, pour que votre soirée ne figure jamais dans cette liste.

@@ -246,7 +246,7 @@ export default function LieuxReceptionBretagne() {
             Pourquoi ces lieux nous font <span className="text-[#c9a227]">confiance</span> ?
           </h2>
           <p className="text-[#888] text-center mb-12 max-w-3xl mx-auto">
-            Après 25 ans de terrain et des centaines de mariages animés, nous avons développé
+            Après 25 ans d&apos;expérience, nous avons développé
             une expertise précieuse : comprendre les contraintes acoustiques et logistiques de chaque lieu.
           </p>
           <div className="grid md:grid-cols-3 gap-6">

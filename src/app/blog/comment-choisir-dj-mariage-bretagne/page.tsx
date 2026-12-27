@@ -245,7 +245,7 @@ export default function Article() {
               </p>
               <p>
                 Posez les bonnes questions : combien de mariages a-t-il animés ? Depuis combien d&apos;années exerce-t-il ?
-                Un DJ avec <span className="text-[#c9a227]">plus de 100 mariages</span> à son actif aura forcément développé
+                Un DJ avec <span className="text-[#c9a227]">de longues années d&apos;expérience</span> aura forcément développé
                 un savoir-faire que vous ne retrouverez pas chez un débutant.
               </p>
 
