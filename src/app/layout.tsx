@@ -192,12 +192,6 @@ const jsonLd = {
     "https://www.facebook.com/MGevents35/",
     "https://www.mariages.net/musique-mariage/mg-events-animation--e233666"
   ],
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-    "opens": "09:00",
-    "closes": "21:00"
-  },
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "Formules DJ Mariage",
