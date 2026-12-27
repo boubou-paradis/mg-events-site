@@ -70,6 +70,8 @@ export default function Article() {
       heroAlt="Salle de réception de mariage pendant le repas, ambiance chaleureuse"
       date="1 juillet 2026"
       isoDate="2026-07-01"
+      updatedDate="13 novembre 2026"
+      updatedIsoDate="2026-11-13"
       readTime="12 min"
       faqs={faqs}
       related={[

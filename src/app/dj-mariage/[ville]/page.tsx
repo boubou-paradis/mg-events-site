@@ -5,6 +5,7 @@ import { ArrowLeft, Check, Star, Mic2, Camera, Sparkles, Music, Phone, Mail, Map
 import { cities, getCityBySlug, getAllCitySlugs, getCitiesByDepartment, getPriorityCities, TRAVEL_RULE, type City } from '@/data/cities';
 import AnimaJetMeshBlock from '@/components/animajet/AnimaJetMeshBlock';
 import { notFound } from 'next/navigation';
+import { organizationRef } from '@/lib/schema';
 
 // Génération statique de toutes les pages ville
 export async function generateStaticParams() {
@@ -46,7 +47,7 @@ export async function generateMetadata({ params }: { params: Promise<{ ville: st
 }
 
 const pointsForts = [
-  { icon: Mic2, title: "25 ans d'expérience", description: 'Plus de 100 mariages animés en Bretagne' },
+  { icon: Mic2, title: "25 ans d'expérience", description: 'Des discothèques bretonnes aux mariages' },
   { icon: Sparkles, title: 'Effets spectaculaires', description: 'Étincelles froides certifiées CE, fumée lourde' },
   { icon: Camera, title: 'Photobooth vintage', description: 'Style TSF années 60, impressions sur place' },
   { icon: Music, title: 'AnimaJet, notre création', description: 'Animations interactives conçues et développées par MG Events' },
@@ -156,58 +157,23 @@ function generateBreadcrumbSchema(city: City) {
   };
 }
 
-// Génère le schema LocalBusiness pour la ville
-function generateLocalBusinessSchema(city: City) {
+// Génère le schema Service pour la ville
+function generateServiceSchema(city: City) {
   return {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "@id": `https://www.mg-events35.com/dj-mariage/${city.slug}#organization`,
-    "name": `MG Events Animation - DJ Mariage ${city.name}`,
+    "@type": "Service",
+    "@id": `https://www.mg-events35.com/dj-mariage/${city.slug}#service`,
+    "serviceType": "DJ et animation de mariage",
+    "provider": organizationRef,
+    "name": `DJ Mariage ${city.name}`,
     "image": "https://www.mg-events35.com/images/logo.png",
     "description": `DJ animateur professionnel pour mariage à ${city.name} (${city.departmentCode}). Animation musicale, photobooth vintage, étincelles froides. 25 ans d'expérience. ${TRAVEL_RULE.short}`,
     "url": `https://www.mg-events35.com/dj-mariage/${city.slug}`,
-    "telephone": "+33648106166",
-    "email": "contact@mg-events35.com",
-    // NAP réel de l'entreprise (Bains-sur-Oust / Redon) : ne jamais déclarer une
-    // adresse dans la ville cible, MG Events n'y a pas d'établissement.
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "10, La Lande des Couédies",
-      "addressLocality": "Bains-sur-Oust",
-      "addressRegion": "Bretagne",
-      "postalCode": "35600",
-      "addressCountry": "FR"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 47.6931,
-      "longitude": -2.08544
-    },
     "areaServed": [
       { "@type": "City", "name": city.name },
       ...city.nearbyCommunes.map(commune => ({ "@type": "City", "name": commune })),
       { "@type": "AdministrativeArea", "name": city.department }
     ],
-    "priceRange": "1300€ - 1790€",
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      "opens": "09:00",
-      "closes": "20:00"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5",
-      "reviewCount": "45",
-      "bestRating": "5",
-      "worstRating": "1"
-    },
-    "review": city.testimonials.map(t => ({
-      "@type": "Review",
-      "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-      "author": { "@type": "Person", "name": t.author },
-      "reviewBody": t.text
-    })),
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
       "name": "Formules DJ Mariage",
@@ -246,7 +212,7 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
 
   const faqs = generateCityFaqs(city);
   const breadcrumbSchema = generateBreadcrumbSchema(city);
-  const localBusinessSchema = generateLocalBusinessSchema(city);
+  const serviceSchema = generateServiceSchema(city);
   const otherCities = getOtherCitiesInDepartment(city);
   const otherDepartments = departments.filter(d => d.code !== city.departmentCode);
 
@@ -257,10 +223,10 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      {/* Schema.org LocalBusiness avec Reviews intégrées */}
+      {/* Schema.org Service (fourni par l'entité unique du layout) */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
 
       {/* Header */}
@@ -323,7 +289,7 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
                 )}
               </p>
               <p className="text-[#888] leading-relaxed mb-8">
-                Avec <strong className="text-white">25 ans d&apos;expérience</strong> et plus de 100 mariages animés en Bretagne,
+                Avec <strong className="text-white">25 ans d&apos;expérience</strong>,
                 nous transformons votre soirée en un moment inoubliable. Notre force ? Des animations interactives
                 grâce à <span className="text-[#c9a227]">AnimaJet</span>, la plateforme que nous avons conçue et développée, un photobooth vintage,
                 et des effets spectaculaires (fumée lourde, étincelles froides certifiées CE).

@@ -40,7 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Pages régionales et locales (fort potentiel SEO)
     {
       url: `${baseUrl}/dj-mariage-bretagne`,
-      lastModified: '2026-07-20',
+      lastModified: '2026-12-27',
       changeFrequency: 'monthly',
       priority: 0.9,
     },
@@ -116,7 +116,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/dj-anniversaire-bretagne`,
-      lastModified: today,
+      lastModified: '2026-11-13',
       changeFrequency: 'monthly',
       priority: 0.85,
     },
@@ -142,7 +142,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/blog/prix-dj-mariage-bretagne`,
-      lastModified: today,
+      lastModified: '2026-12-27',
       changeFrequency: 'monthly',
       priority: 0.75,
     },
@@ -160,7 +160,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/blog/animation-repas-mariage`,
-      lastModified: today,
+      lastModified: '2026-11-13',
       changeFrequency: 'monthly',
       priority: 0.7,
     },
@@ -209,13 +209,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/blog/comment-choisir-dj-mariage-bretagne`,
-      lastModified: '2026-07-20',
+      lastModified: '2026-11-13',
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${baseUrl}/blog/ouverture-de-bal-conseils`,
-      lastModified: today,
+      lastModified: '2026-11-13',
       changeFrequency: 'monthly',
       priority: 0.7,
     },
@@ -306,7 +306,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Pages dynamiques DJ mariage par ville (toutes les villes)
   const djMariagePages: MetadataRoute.Sitemap = cities.map((city) => ({
     url: `${baseUrl}/dj-mariage/${city.slug}`,
-    lastModified: today,
+    lastModified: city.slug === 'redon' ? '2026-12-27' : today,
     changeFrequency: 'monthly' as const,
     priority: 0.8,
   }))

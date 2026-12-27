@@ -157,7 +157,7 @@ export default function Article() {
               <p className="text-lg">
                 Vous cherchez <strong className="text-white">la salle idéale pour votre mariage en Ille-et-Vilaine</strong> ?
                 Le département 35 regorge de lieux d&apos;exception : châteaux historiques, domaines champêtres, manoirs de charme...
-                Après avoir animé plus de 100 mariages dans la région, nous avons sélectionné pour vous les 5 lieux qui nous ont le plus marqués.
+                Forts de 25 ans d&apos;expérience, nous avons sélectionné pour vous les 5 lieux qui nous ont le plus marqués.
               </p>
 
               <div className="card-dark p-6 border-[#c9a227]/30">

@@ -26,6 +26,8 @@ interface BlogArticleShellProps {
   heroAlt: string;
   date: string; // affiché (ex: "5 juin 2026")
   isoDate: string; // ex: "2026-06-05"
+  updatedDate?: string; // affiché si le contenu a réellement changé
+  updatedIsoDate?: string; // à fournir avec updatedDate
   readTime: string; // ex: "9 min"
   faqs?: Faq[];
   related?: RelatedLink[];
@@ -41,6 +43,8 @@ export default function BlogArticleShell({
   heroAlt,
   date,
   isoDate,
+  updatedDate,
+  updatedIsoDate,
   readTime,
   faqs = [],
   related = [],
@@ -53,7 +57,7 @@ export default function BlogArticleShell({
     description,
     image: `${BASE}${heroImage}`,
     datePublished: isoDate,
-    dateModified: isoDate,
+    dateModified: updatedIsoDate ?? isoDate,
     author: { '@type': 'Person', name: 'Guillaume', worksFor: { '@type': 'Organization', name: 'MG Events Animation' } },
     publisher: {
       '@type': 'Organization',
@@ -117,7 +121,7 @@ export default function BlogArticleShell({
             <div className="flex items-center gap-4 text-sm text-[#666] mb-4">
               <span className="flex items-center gap-1">
                 <Calendar size={14} />
-                {date}
+                {updatedDate ? `Mis à jour le ${updatedDate}` : date}
               </span>
               <span className="flex items-center gap-1">
                 <Clock size={14} />

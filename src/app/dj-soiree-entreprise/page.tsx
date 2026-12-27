@@ -6,6 +6,7 @@ import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { Section, SectionTitle, Prose, CheckList, Steps } from '@/components/animajet/ClusterSections';
 import { cities } from '@/data/cities';
+import { organizationRef } from '@/lib/schema';
 
 const SLUG = 'dj-soiree-entreprise';
 const BASE = 'https://www.mg-events35.com';
@@ -72,13 +73,8 @@ const serviceSchema = {
   serviceType: "DJ soirée d'entreprise, séminaire, gala, CE/CSE",
   description:
     "Animation professionnelle de soirées d'entreprise en Bretagne : sonorisation, éclairage, animations interactives AnimaJet, photobooth personnalisé au logo. Formules de 800€ à 1600€.",
-  provider: {
-    '@type': 'LocalBusiness',
-    name: 'MG Events Animation',
-    telephone: '+33648106166',
-    url: BASE,
-    areaServed: "Secteurs de l'Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Redon (35). Au-delà : sur étude et sur devis.",
-  },
+  provider: organizationRef,
+  areaServed: "Secteurs de l'Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Redon (35). Au-delà : sur étude et sur devis.",
   offers: formules.map((f) => ({
     '@type': 'Offer',
     name: `Formule ${f.name}`,

@@ -9,6 +9,7 @@ import YouTubeLite from '@/components/YouTubeLite';
 import { animajetVideos } from '@/data/animajetVideos';
 import { venues, getVenue } from '@/data/venues';
 import { cities } from '@/data/cities';
+import { organizationRef } from '@/lib/schema';
 
 const BASE = 'https://www.mg-events35.com';
 
@@ -58,7 +59,7 @@ export default async function VenuePage({ params }: { params: Promise<{ lieu: st
     name: `DJ mariage au ${venue.name} (${venue.commune})`,
     serviceType: 'DJ et animation de mariage',
     areaServed: { '@type': 'Place', name: `${venue.commune} (${venue.departmentCode})` },
-    provider: { '@type': 'LocalBusiness', name: 'MG Events Animation', telephone: '+33648106166', url: BASE },
+    provider: organizationRef,
     url,
   };
   const breadcrumbSchema = {

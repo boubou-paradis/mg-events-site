@@ -71,7 +71,7 @@ export default function Article() {
     >
       <p className="text-lg">
         Une soirée de mariage réussie ne doit rien au hasard : c&apos;est une question de timing. Après 25
-        ans de mariages, on sait exactement où se cachent les pièges — le vin d&apos;honneur qui
+        ans d&apos;expérience, on sait exactement où se cachent les pièges — le vin d&apos;honneur qui
         s&apos;éternise, le repas qui glisse, l&apos;ouverture de bal trop tardive. Voici le déroulé type
         d&apos;une soirée qui garde son énergie du premier toast au dernier morceau, et surtout la logique
         derrière chaque horaire.

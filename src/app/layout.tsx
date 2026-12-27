@@ -3,6 +3,7 @@ import Script from "next/script";
 import { Outfit, Playfair_Display } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
+import { organizationRef } from '@/lib/schema';
 
 // Polices variables : sans option weight, next/font charge un seul fichier
 // par famille couvrant toutes les graisses (au lieu d'un fichier par graisse)
@@ -73,11 +74,7 @@ const weddingServiceJsonLd = {
   "serviceType": "Wedding DJ & Animation",
   "name": "DJ Mariage & Animation de Soirée — MG Events Animation",
   "description": "Animation musicale professionnelle pour mariages, au départ de Redon (35). De la cérémonie laïque à la soirée dansante : sonorisation, éclairage professionnel, photobooth vintage, étincelles froides, AnimaJet. 25 ans d'expérience. Déplacement inclus jusqu'à 100 km aller-retour au départ de Redon ; au-delà, 0,66 €/km indiqué sur le devis.",
-  "provider": {
-    "@type": "LocalBusiness",
-    "@id": "https://www.mg-events35.com/#organization",
-    "name": "MG Events Animation"
-  },
+  "provider": organizationRef,
   "areaServed": [
     { "@type": "State", "name": "Bretagne" },
     { "@type": "AdministrativeArea", "name": "Ille-et-Vilaine" },
@@ -191,24 +188,10 @@ const jsonLd = {
     }
   ],
   "priceRange": "€€",
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "5.0",
-    "bestRating": "5",
-    "worstRating": "1",
-    "ratingCount": "45",
-    "reviewCount": "45"
-  },
   "sameAs": [
     "https://www.facebook.com/MGevents35/",
     "https://www.mariages.net/musique-mariage/mg-events-animation--e233666"
   ],
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-    "opens": "09:00",
-    "closes": "21:00"
-  },
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "Formules DJ Mariage",

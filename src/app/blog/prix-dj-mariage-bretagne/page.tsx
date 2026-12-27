@@ -61,6 +61,8 @@ export default function Article() {
       heroAlt="Console DJ professionnelle installée pour un mariage en Bretagne"
       date="1 juillet 2026"
       isoDate="2026-07-01"
+      updatedDate="27 décembre 2026"
+      updatedIsoDate="2026-12-27"
       readTime="9 min"
       faqs={faqs}
       related={[
@@ -70,11 +72,41 @@ export default function Article() {
       ]}
     >
       <p className="text-lg">
-        C&apos;est l&apos;une des premières questions que se posent les couples en organisant leur mariage :
-        quel budget prévoir pour le DJ ? La réponse honnête : ça dépend — mais ça dépend de choses très
-        concrètes, qu&apos;on va détailler ici pour que vous puissiez comparer les devis en connaissance de
-        cause, sans mauvaise surprise.
+        Chez MG Events Animation, DJ basé à Bains-sur-Oust près de Redon, une prestation de mariage coûte
+        de <strong className="text-white">1300€ à 1790€ TTC</strong> selon la formule. Elle comprend la
+        sonorisation, l&apos;éclairage et les animations interactives. Le déplacement est inclus
+        jusqu&apos;à 100 km aller-retour au départ de Redon, puis facturé 0,66 €/km. D&apos;un DJ à
+        l&apos;autre, l&apos;écart de prix vient surtout de cinq éléments : la durée de présence, le
+        matériel, les animations, les options et la distance.
       </p>
+      <div className="overflow-x-auto my-6">
+        <table className="w-full text-left text-sm border border-[#c9a227]/20">
+          <thead className="bg-[#141414] text-white">
+            <tr>
+              <th className="p-3">Formule mariage</th>
+              <th className="p-3">Prix TTC</th>
+              <th className="p-3">Ce qui est inclus</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr className="border-t border-[#c9a227]/10">
+              <td className="p-3">Éclat d&apos;Amour</td>
+              <td className="p-3 text-white">1300€</td>
+              <td className="p-3">Sonorisation du cocktail au dancefloor, éclairages, animations interactives, 2 micros sans fil</td>
+            </tr>
+            <tr className="border-t border-[#c9a227]/10">
+              <td className="p-3">Rêve en Blanc</td>
+              <td className="p-3 text-white">1590€</td>
+              <td className="p-3">En plus : ambiance de salle, fumée lourde, étincelles froides, Livre d&apos;Or Audio</td>
+            </tr>
+            <tr className="border-t border-[#c9a227]/10">
+              <td className="p-3">Conte de Fées</td>
+              <td className="p-3 text-white">1790€</td>
+              <td className="p-3">En plus : photobooth vintage avec 150 impressions</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <H2>Ce que vous payez vraiment quand vous réservez un DJ mariage</H2>
       <p>

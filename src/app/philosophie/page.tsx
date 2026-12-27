@@ -8,6 +8,7 @@ import {
   FileCheck,
 } from 'lucide-react';
 import { AnimatedSection, ScrollIndicator } from './components';
+import { organizationRef } from '@/lib/schema';
 
 export const metadata: Metadata = {
   title: 'Notre Philosophie · DJ Mariage Bretagne',
@@ -105,7 +106,7 @@ function Footer() {
               height={48}
               className="h-12 w-auto mb-4"
             />
-            <p className="text-[#888] text-sm mb-4">DJ animateur mariage en Bretagne depuis 25 ans.</p>
+            <p className="text-[#888] text-sm mb-4">DJ animateur mariage en Bretagne, 25 ans d&apos;expérience.</p>
             <p className="text-[#888] text-sm">
               <a href="tel:+33648106166" className="text-[#c9a227] hover:underline">06 48 10 61 66</a><br />
               <a href="mailto:mg.events35@gmail.com" className="text-[#c9a227] hover:underline">mg.events35@gmail.com</a>
@@ -436,22 +437,7 @@ export default function PhilosophiePage() {
             "name": "Notre Philosophie | MG Events Animation",
             "description": "Découvrez la philosophie de MG Events Animation : 25 ans d'expérience au service de votre soirée. DJ mariage en Bretagne.",
             "url": "https://www.mg-events35.com/philosophie",
-            "mainEntity": {
-              "@type": "LocalBusiness",
-              "name": "MG Events Animation",
-              "description": "DJ animateur mariage et événementiel en Bretagne depuis plus de 25 ans",
-              "areaServed": {
-                "@type": "GeoCircle",
-                "geoMidpoint": {
-                  "@type": "GeoCoordinates",
-                  "latitude": 48.1173,
-                  "longitude": -1.6778
-                },
-                "geoRadius": "150000"
-              },
-              "priceRange": "€€",
-              "foundingDate": "2000"
-            }
+            "mainEntity": organizationRef
           })
         }}
       />

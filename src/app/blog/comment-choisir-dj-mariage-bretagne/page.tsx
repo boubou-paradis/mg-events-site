@@ -75,7 +75,7 @@ const articleSchema = {
     'Les critères essentiels pour choisir un DJ de mariage fiable : expérience, matériel, ambiance, contrat, tarifs, avis et questions à poser.',
   image: 'https://www.mg-events35.com/images/gallery-1.jpg',
   datePublished: '2026-01-15',
-  dateModified: '2026-07-20',
+  dateModified: '2026-11-13',
   author: {
     '@type': 'Person',
     name: 'Guillaume',
@@ -245,7 +245,7 @@ export default function Article() {
               </p>
               <p>
                 Posez les bonnes questions : combien de mariages a-t-il animés ? Depuis combien d&apos;années exerce-t-il ?
-                Un DJ avec <span className="text-[#c9a227]">plus de 100 mariages</span> à son actif aura forcément développé
+                Un DJ avec <span className="text-[#c9a227]">de longues années d&apos;expérience</span> aura forcément développé
                 un savoir-faire que vous ne retrouverez pas chez un débutant.
               </p>
 

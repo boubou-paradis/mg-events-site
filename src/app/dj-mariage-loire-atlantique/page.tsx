@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowLeft, Check, Star, Mic2, Camera, Sparkles, Music, Phone, Mail, MapPin, ChevronDown, Headphones, Volume2, Disc3, HelpCircle } from 'lucide-react';
 import AnimaJetMeshBlock from '@/components/animajet/AnimaJetMeshBlock';
+import { organizationRef } from '@/lib/schema';
 
 export const metadata: Metadata = {
   title: 'DJ Mariage Loire-Atlantique (44) · Avis 5★ · Dès 1300€',
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 const pointsForts = [
-  { icon: Mic2, title: '25 ans d\'expérience', description: 'Plus de 100 mariages animés en Bretagne' },
+  { icon: Mic2, title: '25 ans d\'expérience', description: 'Des discothèques bretonnes aux mariages' },
   { icon: Sparkles, title: 'Effets spectaculaires', description: 'Étincelles froides certifiées CE, fumée lourde' },
   { icon: Camera, title: 'Photobooth vintage', description: 'Style TSF années 60, impressions sur place' },
   { icon: Music, title: 'AnimaJet, notre création', description: 'Animations interactives conçues et développées par MG Events' },
@@ -72,29 +73,16 @@ const musicFaqs = [
 ];
 
 // Données structurées pour le SEO
-const localBusinessSchema = {
+const serviceSchema = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "@id": "https://www.mg-events35.com/dj-mariage-loire-atlantique#organization",
-  "name": "MG Events Animation - DJ Mariage Loire-Atlantique",
+  "@type": "Service",
+  "@id": "https://www.mg-events35.com/dj-mariage-loire-atlantique#service",
+  "serviceType": "DJ et animation de mariage",
+  "provider": organizationRef,
+  "name": "DJ Mariage Loire-Atlantique",
   "image": "https://www.mg-events35.com/images/logo.png",
   "description": "DJ animateur professionnel pour mariage en Loire-Atlantique (44). Animation musicale, photobooth vintage, étincelles froides à Nantes, Saint-Nazaire, La Baule. Basé à Redon (35) : les forfaits incluent jusqu'à 100 km aller-retour, au-delà 0,66 €/km précisés sur le devis.",
   "url": "https://www.mg-events35.com/dj-mariage-loire-atlantique",
-  "telephone": "+33648106166",
-  "email": "contact@mg-events35.com",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "10, La Lande des Couédies",
-    "addressLocality": "Bains-sur-Oust",
-    "addressRegion": "Bretagne",
-    "postalCode": "35600",
-    "addressCountry": "FR"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 47.6931,
-    "longitude": -2.08544
-  },
   "areaServed": [
     { "@type": "City", "name": "Nantes" },
     { "@type": "City", "name": "Saint-Nazaire" },
@@ -105,40 +93,6 @@ const localBusinessSchema = {
     { "@type": "City", "name": "Ancenis" },
     { "@type": "City", "name": "Châteaubriant" },
     { "@type": "AdministrativeArea", "name": "Loire-Atlantique" }
-  ],
-  "priceRange": "1300€ - 1790€",
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-    "opens": "09:00",
-    "closes": "20:00"
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "5",
-    "reviewCount": "45",
-    "bestRating": "5",
-    "worstRating": "1"
-  },
-  "review": [
-    {
-      "@type": "Review",
-      "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-      "author": { "@type": "Person", "name": "Pauline & Nicolas" },
-      "reviewBody": "Notre mariage près de Nantes était une vraie réussite grâce à MG Events. Nous n'avons eu que des super retours des invités !"
-    },
-    {
-      "@type": "Review",
-      "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-      "author": { "@type": "Person", "name": "Émilie & Romain" },
-      "reviewBody": "Mariage parfait à La Baule avec vue sur l'océan. Guillaume et Laurence ont su créer une ambiance magique jusqu'au bout de la nuit."
-    },
-    {
-      "@type": "Review",
-      "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-      "author": { "@type": "Person", "name": "Aurélie & Florian" },
-      "reviewBody": "Superbe prestation dans notre domaine viticole à Clisson. Les animations AnimaJet ont conquis tous nos invités."
-    }
   ],
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
@@ -186,10 +140,10 @@ const zonesIntervention44 = [
 export default function DJMariageLoireAtlantique() {
   return (
     <div className="min-h-screen bg-[#0a0a0a]">
-      {/* Schema.org LocalBusiness avec Reviews intégrées */}
+      {/* Schema.org Service (fourni par l'entité unique du layout) */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-[#c9a227]/10">
@@ -246,7 +200,7 @@ export default function DJMariageLoireAtlantique() {
                 prise de micro et animations interactives pour faire danser toutes les générations.
               </p>
               <p className="text-[#888] leading-relaxed mb-8">
-                Avec <strong className="text-white">25 ans d&apos;expérience</strong> et plus de 100 mariages animés,
+                Avec <strong className="text-white">25 ans d&apos;expérience</strong>,
                 nous transformons votre soirée en un moment inoubliable. Que ce soit face à l&apos;océan à La Baule ou dans un domaine viticole à Clisson,
                 notre force ? Des animations interactives avec <span className="text-[#c9a227]">AnimaJet</span>, la plateforme que nous avons conçue et développée, un photobooth vintage,
                 et des effets spectaculaires (fumée lourde, étincelles froides certifiées CE).

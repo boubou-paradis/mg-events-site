@@ -26,6 +26,7 @@ import {
   animajetGallery,
   animajetCoreFaqs,
 } from '@/data/animajet';
+import { organizationRef } from '@/lib/schema';
 
 const BASE = 'https://www.mg-events35.com';
 
@@ -53,7 +54,7 @@ const serviceSchema = {
   description:
     "Plateforme d'animations interactives pour mariages développée par MG Events : quiz, blind test, roue de la destinée, photo mystère, partage photo en direct, mur photo événementiel. Participation depuis le smartphone des invités via QR Code, sans application, affichage sur écran géant.",
   brand: { '@type': 'Brand', name: 'AnimaJet' },
-  provider: { '@type': 'LocalBusiness', '@id': `${BASE}/#organization`, name: 'MG Events Animation' },
+  provider: organizationRef,
   areaServed: [
     { '@type': 'State', name: 'Bretagne' },
     { '@type': 'AdministrativeArea', name: 'Ille-et-Vilaine' },

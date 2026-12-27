@@ -8,6 +8,7 @@ import { Section, SectionTitle, Prose, CheckList, Steps } from '@/components/ani
 import { cities } from '@/data/cities';
 import YouTubeLite from '@/components/YouTubeLite';
 import { animajetVideos } from '@/data/animajetVideos';
+import { organizationRef } from '@/lib/schema';
 
 const SLUG = 'dj-anniversaire-bretagne';
 const BASE = 'https://www.mg-events35.com';
@@ -70,13 +71,8 @@ const serviceSchema = {
   serviceType: 'DJ anniversaire, soirée privée, fête de famille',
   description:
     "DJ animateur pour anniversaires adultes et soirées privées en Bretagne : sonorisation, éclairage, animations interactives personnalisées, photobooth vintage.",
-  provider: {
-    '@type': 'LocalBusiness',
-    name: 'MG Events Animation',
-    telephone: '+33648106166',
-    url: BASE,
-    areaServed: "Secteurs de l'Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Redon (35). Au-delà : sur étude et sur devis.",
-  },
+  provider: organizationRef,
+  areaServed: "Secteurs de l'Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Redon (35). Au-delà : sur étude et sur devis.",
 };
 
 const breadcrumbSchema = {
