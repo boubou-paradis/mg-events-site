@@ -8,3 +8,6 @@ export const organizationRef = {
   '@id': ORGANIZATION_ID,
   name: 'MG Events Animation',
 } as const;
+
+// Fiche personne de Guillaume, déclarée sur /qui-sommes-nous.
+export const GUILLAUME_ID = 'https://www.mg-events35.com/qui-sommes-nous#guillaume';

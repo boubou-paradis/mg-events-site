@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { ArrowLeft, Calendar, Clock, User, ChevronDown, Mail } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import { GUILLAUME_ID } from '@/lib/schema';
 
 const BASE = 'https://www.mg-events35.com';
 
@@ -58,7 +59,7 @@ export default function BlogArticleShell({
     image: `${BASE}${heroImage}`,
     datePublished: isoDate,
     dateModified: updatedIsoDate ?? isoDate,
-    author: { '@type': 'Person', name: 'Guillaume', worksFor: { '@type': 'Organization', name: 'MG Events Animation' } },
+    author: { '@type': 'Person', '@id': GUILLAUME_ID, name: 'Guillaume', url: `${BASE}/qui-sommes-nous`, worksFor: { '@type': 'Organization', name: 'MG Events Animation' } },
     publisher: {
       '@type': 'Organization',
       name: 'MG Events Animation',

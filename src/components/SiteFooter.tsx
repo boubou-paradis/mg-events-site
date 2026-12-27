@@ -28,7 +28,9 @@ export default function SiteFooter() {
           <Link href="/" className="text-[#c9a227] hover:underline">
             ← Retour à l&apos;accueil MG Events - DJ Mariage Bretagne
           </Link>
-          <div className="flex items-center gap-4 text-sm text-[#666]">
+          <div className="flex flex-wrap justify-center items-center gap-x-4 gap-y-2 text-sm text-[#666]">
+            <Link href="/qui-sommes-nous" className="hover:text-[#c9a227] transition-colors">Qui sommes-nous</Link>
+            <span>|</span>
             <Link href="/mentions-legales" className="hover:text-[#c9a227] transition-colors">Mentions légales</Link>
             <span>|</span>
             <Link href="/cgv" className="hover:text-[#c9a227] transition-colors">CGV</Link>

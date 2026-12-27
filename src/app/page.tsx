@@ -1895,6 +1895,7 @@ function Footer() {
               <li><Link href="/livre-dor-audio" className="text-[#888] text-sm hover:text-[#c9a227] transition-colors">Livre d&apos;Or Audio</Link></li>
               <li><Link href="/feu-artifice-jour" className="text-[#888] text-sm hover:text-[#c9a227] transition-colors">Feu d&apos;Artifice de Jour</Link></li>
               <li><Link href="/animations-interactives-mariage" className="text-[#888] text-sm hover:text-[#c9a227] transition-colors">Animations interactives</Link></li>
+              <li><Link href="/qui-sommes-nous" className="text-[#888] text-sm hover:text-[#c9a227] transition-colors">Qui sommes-nous</Link></li>
               <li><Link href="/philosophie" className="text-[#888] text-sm hover:text-[#c9a227] transition-colors">Notre philosophie</Link></li>
               <li><Link href="/partenaires" className="text-[#888] text-sm hover:text-[#c9a227] transition-colors">Nos partenaires</Link></li>
               <li><Link href="/mentions-legales" className="text-[#888] text-sm hover:text-[#c9a227] transition-colors">Mentions légales</Link></li>
