@@ -268,6 +268,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.7,
     },
+    // Page qui sommes-nous
+    {
+      url: `${baseUrl}/qui-sommes-nous`,
+      lastModified: '2026-12-27',
+      changeFrequency: 'yearly',
+      priority: 0.6,
+    },
     // Page philosophie
     {
       url: `${baseUrl}/philosophie`,

@@ -188,6 +188,11 @@ const jsonLd = {
     }
   ],
   "priceRange": "€€",
+  "founder": {
+    "@type": "Person",
+    "@id": "https://www.mg-events35.com/qui-sommes-nous#guillaume",
+    "name": "Guillaume"
+  },
   "sameAs": [
     "https://www.facebook.com/MGevents35/",
     "https://www.mariages.net/musique-mariage/mg-events-animation--e233666"
