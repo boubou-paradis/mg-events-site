@@ -26,7 +26,7 @@ export default function HomeHeader() {
   ];
 
   return (
-    <header inert={!affiche} className={`fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-[#c9a227]/10 transition-[transform,visibility] duration-300 ${affiche ? '' : '-translate-y-full invisible'}`}>
+    <header inert={!affiche} className={`hab hab-menu fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-[#c9a227]/10 transition-[transform,visibility] duration-300 ${affiche ? '' : '-translate-y-full invisible'}`}>
       <div className="max-w-7xl mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
@@ -79,7 +79,7 @@ export default function HomeHeader() {
 
             <a href="/blog" className="text-sm text-[#aaa] hover:text-[#c9a227] transition-colors">Blog</a>
             <a href="#contact" className="text-sm text-[#aaa] hover:text-[#c9a227] transition-colors">Contact</a>
-            <a href="/partenaires" className="btn-gold">
+            <a href="/partenaires" className="btn-outline">
               Partenaires
             </a>
             <a href="#contact" className="btn-gold">
@@ -117,7 +117,7 @@ export default function HomeHeader() {
 
               <a href="/blog" onClick={() => setIsOpen(false)} className="text-[#aaa] hover:text-[#c9a227] transition-colors py-2 border-t border-[#c9a227]/10 pt-4">Blog</a>
               <a href="#contact" onClick={() => setIsOpen(false)} className="text-[#aaa] hover:text-[#c9a227] transition-colors py-2">Contact</a>
-              <a href="/partenaires" onClick={() => setIsOpen(false)} className="btn-gold text-center mt-2">
+              <a href="/partenaires" onClick={() => setIsOpen(false)} className="btn-outline text-center mt-2">
                 Partenaires
               </a>
               <a href="#contact" className="btn-gold text-center mt-2">

@@ -78,6 +78,16 @@ export default function ContactSection() {
     }
   }, []);
 
+  // « Choisir cette formule » : le lien porte data-formule, reprise ici dans le devis
+  useEffect(() => {
+    const choisir = (e: MouseEvent) => {
+      const formule = (e.target as Element | null)?.closest<HTMLElement>('a[data-formule]')?.dataset.formule;
+      if (formule) setFormData((data) => ({ ...data, formule }));
+    };
+    document.addEventListener('click', choisir);
+    return () => document.removeEventListener('click', choisir);
+  }, []);
+
   // Nettoyage du widget au démontage du composant
   useEffect(() => {
     return () => {

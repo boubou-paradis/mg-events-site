@@ -6,8 +6,11 @@ import ContactSection from '@/components/home/ContactSection';
 import LightboxTrigger from '@/components/home/LightboxTrigger';
 import Faq from '@/components/Faq';
 import { photos } from '@/data/photos';
+import { polices } from '@/components/ouverture/polices';
+import Objet from '@/components/habillage/Objet';
+import './habillage.css';
 
-import { Mic2, PartyPopper, Lightbulb, Monitor, Star, Mail, MapPin, ChevronDown, Check, Quote, Cake, Music, Building2, GlassWater, Share2, HelpCircle, Sparkles, Zap, ShieldCheck, Flame, Headphones, Volume2, Disc3, Printer, ListMusic, Info, Phone, Heart, Palette, Lock } from 'lucide-react';
+import { Mic2, PartyPopper, Lightbulb, Monitor, Star, Mail, MapPin, ChevronDown, Check, Quote, Cake, Music, Building2, GlassWater, Share2, HelpCircle, Sparkles, Zap, ShieldCheck, Headphones, Volume2, Disc3, Printer, ListMusic, Info, Phone, Heart, Lock } from 'lucide-react';
 
 // ============ QUICK NAV ============
 function QuickNav() {
@@ -135,14 +138,14 @@ function About() {
 // ============ NOS SERVICES ============
 function NosServices() {
   const services = [
-    { icon: Mic2, title: 'DJ Animateur de mariage', description: 'Musique et animation de soirée orchestrées de A à Z, micro maîtrisé et lecture de la piste.', href: '/dj-mariage-bretagne' },
-    { icon: PartyPopper, title: 'Animation de soirée sur-mesure', description: 'Jeux, ambiance et temps forts rythmés pour fédérer tous vos invités de 7 à 77 ans.', href: '#experience' },
-    { icon: Volume2, title: 'Sonorisation & éclairage professionnel', description: 'Son haut de gamme calibré à chaque moment et mise en lumière adaptée à votre salle.', href: '#formules' },
-    { icon: Printer, title: 'Photobooth vintage', description: 'Cabine TSF années 60, impressions instantanées et souvenirs personnalisés pour vos invités.', href: '/photobooth-mariage' },
-    { icon: Monitor, title: 'Animations interactives AnimaJet', description: 'Quiz, blind test et photo mystère sur grand écran — notre plateforme conçue maison.', href: '#animajet' },
-    { icon: Flame, title: 'Effets spéciaux', description: 'Étincelles froides certifiées CE et fumée lourde pour une ouverture de bal spectaculaire.', href: '/etincelles-froides-mariage' },
-    { icon: Palette, title: 'Feu d\'Artifice de Jour', description: 'Jets de fumée colorée pour sublimer la sortie des mariés et la photo de groupe.', href: '/feu-artifice-jour' },
-    { icon: Phone, title: 'Livre d\'Or Audio', description: 'Téléphone rétro où vos invités laissent un message vocal à réécouter pour la vie.', href: '/livre-dor-audio' },
+    { objet: 'casque', title: 'DJ Animateur de mariage', description: 'Musique et animation de soirée orchestrées de A à Z, micro maîtrisé et lecture de la piste.', href: '/dj-mariage-bretagne' },
+    { objet: 'micro', title: 'Animation de soirée sur-mesure', description: 'Jeux, ambiance et temps forts rythmés pour fédérer tous vos invités de 7 à 77 ans.', href: '#experience' },
+    { objet: 'lyre', title: 'Sonorisation & éclairage professionnel', description: 'Son haut de gamme calibré à chaque moment et mise en lumière adaptée à votre salle.', href: '#formules' },
+    { objet: 'photobooth', title: 'Photobooth vintage', description: 'Cabine TSF années 60, impressions instantanées et souvenirs personnalisés pour vos invités.', href: '/photobooth-mariage' },
+    { objet: 'buzzer', title: 'Animations interactives AnimaJet', description: 'Quiz, blind test et photo mystère sur grand écran — notre plateforme conçue maison.', href: '#animajet' },
+    { objet: 'etincelles', title: 'Effets spéciaux', description: 'Étincelles froides certifiées CE et fumée lourde pour une ouverture de bal spectaculaire.', href: '/etincelles-froides-mariage' },
+    { objet: 'fumee', title: 'Feu d\'Artifice de Jour', description: 'Jets de fumée colorée pour sublimer la sortie des mariés et la photo de groupe.', href: '/feu-artifice-jour' },
+    { objet: 'telephone', title: 'Livre d\'Or Audio', description: 'Téléphone rétro où vos invités laissent un message vocal à réécouter pour la vie.', href: '/livre-dor-audio' },
   ];
 
   return (
@@ -158,18 +161,20 @@ function NosServices() {
           </p>
         </div>
 
-        <div className="rail grid sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+        <div className="services">
           {services.map((service) => (
             <Link
               key={service.title}
               href={service.href}
-              className="card-dark p-4 md:p-5 group hover:border-[#c9a227]/40 transition-all duration-300"
+              className="card-dark service group"
             >
-              <service.icon size={32} className="text-[#c9a227] mb-2" />
+              <Objet nom={service.objet} />
+              <span className="service-texte">
               <h3 className="text-white font-medium mb-2 group-hover:text-[#c9a227] transition-colors">
                 {service.title}
               </h3>
               <p className="text-[#888] text-sm leading-relaxed">{service.description}</p>
+              </span>
             </Link>
           ))}
         </div>
@@ -314,6 +319,7 @@ function ExperienceMusicale() {
 function Formules() {
   const formules = [
     {
+      id: 'eclat',
       name: 'Éclat d\'Amour',
       price: '1300',
       description: 'L\'essentiel pour une soirée réussie',
@@ -331,6 +337,7 @@ function Formules() {
       popular: false,
     },
     {
+      id: 'reve',
       name: 'Rêve en Blanc',
       price: '1590',
       description: 'Les effets de lumière et la première danse',
@@ -345,6 +352,7 @@ function Formules() {
       popular: true,
     },
     {
+      id: 'conte',
       name: 'Conte de Fées',
       price: '1790',
       description: 'L\'expérience complète et magique',
@@ -379,8 +387,8 @@ function Formules() {
           {formules.map((formule) => (
             <div
               key={formule.name}
-              className={`relative flex flex-col card-dark p-6 hover:border-[#c9a227]/40 transition-all duration-300 ${
-                formule.popular ? 'border-[#c9a227]/60' : ''
+              className={`formule relative flex flex-col card-dark p-6 hover:border-[#c9a227]/40 transition-all duration-300 ${
+                formule.popular ? 'vedette' : ''
               }`}
             >
               {formule.popular && (
@@ -412,6 +420,7 @@ function Formules() {
 
               <a
                 href="#contact"
+                data-formule={formule.id}
                 className={formule.popular ? 'btn-gold mt-auto w-full text-center block' : 'btn-outline mt-auto w-full text-center block'}
               >
                 Choisir cette formule
@@ -672,7 +681,7 @@ function Testimonials() {
         {/* Testimonial grid - 3 columns on large screens */}
         <div className="rail grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {testimonials.map((testimonial, index) => (
-            <div key={index} className="card-dark p-5 relative hover:border-[#c9a227]/40 transition-all duration-300">
+            <div key={index} className="avis card-dark p-5 relative hover:border-[#c9a227]/40 transition-all duration-300">
               <Quote size={24} className="absolute top-4 right-4 text-[#c9a227]/10" />
               {/* Stars */}
               <div className="flex mb-3">
@@ -777,7 +786,7 @@ function Photobooth() {
         </div>
 
         {/* Layout principal */}
-        <div className="grid lg:grid-cols-3 gap-6">
+        <div className="panneau grid lg:grid-cols-3 gap-6">
           {/* Photos à gauche */}
           <div className="lg:col-span-2 grid grid-cols-3 gap-3">
             {/* Main photo */}
@@ -1143,7 +1152,7 @@ function AutresEvenements() {
           </div>
 
           {/* Events Grid */}
-          <div className="lg:col-span-2 grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="evenements lg:col-span-2 grid grid-cols-2 sm:grid-cols-4 gap-3">
             {events.map((event, index) => (
               <Link key={index} href={event.href} className="card-dark p-4 text-center hover:border-[#c9a227]/40 transition-all duration-300">
                 <event.icon size={28} className="text-[#c9a227] mx-auto mb-2" />
@@ -1517,6 +1526,10 @@ export default function Home() {
       <HomeHeader />
       <main>
         <Hero />
+        <div className={`hab ${polices}`}>
+        <svg width="0" height="0" className="absolute" aria-hidden="true">
+          <linearGradient id="etoile-or" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff0c9" /><stop offset=".42" stopColor="#e8bf79" /><stop offset="1" stopColor="#a8742f" /></linearGradient>
+        </svg>
         <QuickNav />
         <About />
         <NosServices />
@@ -1530,8 +1543,11 @@ export default function Home() {
         <AutresEvenements />
         <ContactSection />
         <ZonesMariage />
+        </div>
       </main>
-      <Footer />
+      <div className={`hab ${polices}`}>
+        <Footer />
+      </div>
     </>
   );
 }
