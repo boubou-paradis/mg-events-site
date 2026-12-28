@@ -61,10 +61,10 @@ function Header() {
           {/* Logo */}
           <Link href="/" className="flex items-center">
             <Image
-              src="/images/logo.png"
+              src="/images/logo-mg-events.png"
               alt="MG Events Animation DJ Mariage Bretagne"
               width={240}
-              height={96}
+              height={151}
               sizes="(max-width: 768px) 200px, 240px"
               className="h-20 md:h-24 w-auto"
               priority
@@ -227,10 +227,10 @@ function Footer() {
           {/* Logo & Contact */}
           <div className="md:col-span-1">
             <Image
-              src="/images/logo.png"
+              src="/images/logo-mg-events.png"
               alt="MG Events Animation DJ Mariage Bretagne"
               width={120}
-              height={48}
+              height={76}
               className="h-12 w-auto mb-4"
             />
             <p className="text-[#888] text-sm mb-4">DJ animateur mariage en Bretagne, 25 ans d&apos;expérience.</p>

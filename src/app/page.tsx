@@ -1402,10 +1402,10 @@ function Footer() {
           {/* Logo & Contact */}
           <div className="md:col-span-1">
             <Image
-              src="/images/logo.png"
+              src="/images/logo-mg-events.png"
               alt="MG Events Animation DJ Mariage Bretagne"
               width={120}
-              height={48}
+              height={76}
               className="h-12 w-auto mb-4"
             />
             <p className="text-[#888] text-sm mb-4">DJ animateur mariage en Bretagne, 25 ans d&apos;expérience.</p>

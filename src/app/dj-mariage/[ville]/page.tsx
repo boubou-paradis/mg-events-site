@@ -158,7 +158,7 @@ function generateServiceSchema(city: City) {
     "serviceType": "DJ et animation de mariage",
     "provider": organizationRef,
     "name": `DJ Mariage ${city.name}`,
-    "image": "https://www.mg-events35.com/images/logo.png",
+    "image": "https://www.mg-events35.com/images/logo-mg-events.png",
     "description": `DJ animateur professionnel pour mariage à ${city.name} (${city.departmentCode}). Animation musicale, photobooth vintage, étincelles froides. 25 ans d'expérience. ${TRAVEL_RULE.short}`,
     "url": `https://www.mg-events35.com/dj-mariage/${city.slug}`,
     "areaServed": [
@@ -229,10 +229,10 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center">
               <Image
-                src="/images/logo.png"
+                src="/images/logo-mg-events.png"
                 alt="MG Events Animation DJ Mariage Bretagne"
                 width={200}
-                height={80}
+                height={126}
                 className="h-12 w-auto"
               />
             </Link>

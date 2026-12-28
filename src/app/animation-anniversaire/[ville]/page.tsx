@@ -123,7 +123,7 @@ function generateBirthdaySchema(city: City) {
     "serviceType": "DJ et animation d'anniversaire",
     "provider": organizationRef,
     "name": `Anniversaire ${city.name}`,
-    "image": "https://www.mg-events35.com/images/logo.png",
+    "image": "https://www.mg-events35.com/images/logo-mg-events.png",
     "description": `DJ animateur pour anniversaire à ${city.name}. Animation musicale, karaoké, photobooth. Fêtes privées mémorables.`,
     "url": `https://www.mg-events35.com/animation-anniversaire/${city.slug}`,
     "areaServed": { "@type": "City", "name": city.name },
@@ -171,10 +171,10 @@ export default async function AnimationAnniversaire({ params }: { params: Promis
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center">
               <Image
-                src="/images/logo.png"
+                src="/images/logo-mg-events.png"
                 alt="MG Events Animation"
                 width={200}
-                height={80}
+                height={126}
                 className="h-12 w-auto"
               />
             </Link>

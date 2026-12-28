@@ -44,7 +44,7 @@ html:has(.hab){scroll-padding-top:7rem}
 /* —— menu —— */
 .hab-menu.hab{background:none;border:0;backdrop-filter:none;padding:.6rem .75rem 0}
 .hab-menu>div{padding:.35rem 1.4rem;border-radius:12px;border:1px solid rgb(255 238 210/.14);border-top-color:rgb(255 236 200/.28);background:linear-gradient(180deg,#1b1815,#0e0d0c);box-shadow:0 10px 26px -10px #000}
-.hab-menu img{height:4.5rem;width:auto}
+.hab-menu img{height:3.5rem;width:auto}
 .hab-menu nav a:not(.btn-gold,.btn-outline),.hab-menu nav button{color:var(--ivoire);font-size:1rem}
 .hab-menu :is(.btn-gold,.btn-outline){min-height:2.75rem;padding:.55rem 1.25rem}
 .hab-menu .bg-\[\#1a1a1a\]{background:#1a1816;border-color:var(--filet);border-radius:12px}
@@ -136,7 +136,7 @@ html:has(.hab){scroll-padding-top:7rem}
 .hab :is(#zones,footer) .rounded-full,.hab #zones .card-dark .card-dark{border-radius:9px;background:linear-gradient(180deg,#211e1b,#141210);border-color:rgb(232 191 121/.26)}
 .hab #zones a.inline-flex{border-radius:10px;color:var(--ivoire);border-color:rgb(232 191 121/.7);background:linear-gradient(180deg,#24211e,#12110f)}
 .hab-menu{--x:0}
-@media(max-width:767px){.hab-menu img{height:3.9rem}.hab:not(.hab-int) section{padding-block:1.25rem}.hab .formule{padding:1.4rem 1.35rem 1.35rem}.hab .panneau{padding:.75rem}.hab .formule h3{font-size:2rem}}
+@media(max-width:767px){.hab-menu img{height:3rem}.hab:not(.hab-int) section{padding-block:1.25rem}.hab .formule{padding:1.4rem 1.35rem 1.35rem}.hab .panneau{padding:.75rem}.hab .formule h3{font-size:2rem}}
 @media(prefers-reduced-motion:reduce){.hab *,.hab *:before,.hab *:after{transition:none!important;animation:none!important}.hab :is(.btn-gold,.btn-outline):before{display:none}.hab button img{transform:none!important}}
 
 /* —— passe de finition —— */

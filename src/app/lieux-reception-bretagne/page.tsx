@@ -108,10 +108,10 @@ export default function LieuxReceptionBretagne() {
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center">
               <Image
-                src="/images/logo.png"
+                src="/images/logo-mg-events.png"
                 alt="MG Events Animation DJ Mariage Bretagne"
                 width={200}
-                height={80}
+                height={126}
                 className="h-12 w-auto"
               />
             </Link>

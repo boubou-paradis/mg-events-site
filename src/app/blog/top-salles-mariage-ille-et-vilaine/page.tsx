@@ -80,10 +80,10 @@ export default function Article() {
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center">
               <Image
-                src="/images/logo.png"
+                src="/images/logo-mg-events.png"
                 alt="MG Events Animation DJ Mariage Bretagne"
                 width={200}
-                height={80}
+                height={126}
                 className="h-12 w-auto"
               />
             </Link>
@@ -353,7 +353,7 @@ export default function Article() {
             "publisher": {
               "@type": "Organization",
               "name": "MG Events Animation",
-              "logo": { "@type": "ImageObject", "url": "https://www.mg-events35.com/images/logo.png" }
+              "logo": { "@type": "ImageObject", "url": "https://www.mg-events35.com/images/logo-mg-events.png" }
             },
             "datePublished": "2026-01-20",
             "dateModified": "2026-01-20",

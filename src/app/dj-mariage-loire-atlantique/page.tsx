@@ -83,7 +83,7 @@ const serviceSchema = {
   "serviceType": "DJ et animation de mariage",
   "provider": organizationRef,
   "name": "DJ Mariage Loire-Atlantique",
-  "image": "https://www.mg-events35.com/images/logo.png",
+  "image": "https://www.mg-events35.com/images/logo-mg-events.png",
   "description": "DJ animateur professionnel pour mariage en Loire-Atlantique (44). Animation musicale, photobooth vintage, étincelles froides à Nantes, Saint-Nazaire, La Baule. Basé à Bains-sur-Oust (35), près de Redon : les forfaits incluent jusqu'à 100 km aller-retour, au-delà 0,66 €/km précisés sur le devis.",
   "url": "https://www.mg-events35.com/dj-mariage-loire-atlantique",
   "areaServed": [
@@ -154,10 +154,10 @@ export default function DJMariageLoireAtlantique() {
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center">
               <Image
-                src="/images/logo.png"
+                src="/images/logo-mg-events.png"
                 alt="MG Events Animation DJ Mariage Bretagne"
                 width={200}
-                height={80}
+                height={126}
                 className="h-12 w-auto"
               />
             </Link>

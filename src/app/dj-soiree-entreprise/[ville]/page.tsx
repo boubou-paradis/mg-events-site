@@ -123,7 +123,7 @@ function generateEnterpriseSchema(city: City) {
     "serviceType": "DJ et animation de soirée d'entreprise",
     "provider": organizationRef,
     "name": `DJ Soirée Entreprise ${city.name}`,
-    "image": "https://www.mg-events35.com/images/logo.png",
+    "image": "https://www.mg-events35.com/images/logo-mg-events.png",
     "description": `DJ animateur pour soirée d'entreprise à ${city.name}. Animation corporate, team building, photobooth personnalisé. 25 ans d'expérience.`,
     "url": `https://www.mg-events35.com/dj-soiree-entreprise/${city.slug}`,
     "areaServed": [
@@ -174,10 +174,10 @@ export default async function DJSoireeEntreprise({ params }: { params: Promise<{
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center">
               <Image
-                src="/images/logo.png"
+                src="/images/logo-mg-events.png"
                 alt="MG Events Animation"
                 width={200}
-                height={80}
+                height={126}
                 className="h-12 w-auto"
               />
             </Link>

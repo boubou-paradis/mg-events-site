@@ -64,7 +64,7 @@ export default function BlogArticleShell({
     publisher: {
       '@type': 'Organization',
       name: 'MG Events Animation',
-      logo: { '@type': 'ImageObject', url: `${BASE}/images/logo.png` },
+      logo: { '@type': 'ImageObject', url: `${BASE}/images/logo-mg-events.png` },
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${BASE}/blog/${slug}` },
   };
