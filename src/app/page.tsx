@@ -6,9 +6,7 @@ import ContactSection from '@/components/home/ContactSection';
 import LightboxTrigger from '@/components/home/LightboxTrigger';
 import Faq from '@/components/Faq';
 import { photos } from '@/data/photos';
-import { polices } from '@/components/ouverture/polices';
 import Objet from '@/components/habillage/Objet';
-import './habillage.css';
 
 import { Mic2, PartyPopper, Lightbulb, Monitor, Star, Mail, MapPin, ChevronDown, Check, Quote, Cake, Music, Building2, GlassWater, Share2, HelpCircle, Sparkles, Zap, ShieldCheck, Headphones, Volume2, Disc3, Printer, ListMusic, Info, Phone, Heart, Lock } from 'lucide-react';
 
@@ -1526,7 +1524,7 @@ export default function Home() {
       <HomeHeader />
       <main>
         <Hero />
-        <div className={`hab ${polices}`}>
+        <div className="hab">
         <svg width="0" height="0" className="absolute" aria-hidden="true">
           <linearGradient id="etoile-or" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff0c9" /><stop offset=".42" stopColor="#e8bf79" /><stop offset="1" stopColor="#a8742f" /></linearGradient>
         </svg>
@@ -1545,7 +1543,7 @@ export default function Home() {
         <ZonesMariage />
         </div>
       </main>
-      <div className={`hab ${polices}`}>
+      <div className="hab">
         <Footer />
       </div>
     </>

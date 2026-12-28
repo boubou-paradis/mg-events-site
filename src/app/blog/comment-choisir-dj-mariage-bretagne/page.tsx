@@ -112,7 +112,7 @@ const faqSchema = {
 
 export default function Article() {
   return (
-    <div className="min-h-screen bg-[#0a0a0a]">
+    <div className="hab hab-int min-h-screen bg-[#0a0a0a]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />

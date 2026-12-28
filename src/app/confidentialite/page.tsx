@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function Confidentialite() {
   return (
-    <div className="min-h-screen bg-[#0a0a0a]">
+    <div className="hab hab-int min-h-screen bg-[#0a0a0a]">
       {/* Header */}
       <header className="border-b border-[#c9a227]/10">
         <div className="max-w-4xl mx-auto px-6 py-6">

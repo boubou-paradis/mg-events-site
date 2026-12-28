@@ -178,7 +178,7 @@ const faqs = [
 
 export default function DJMariageBretagne() {
   return (
-    <div className="min-h-screen bg-[#0a0a0a]">
+    <div className="hab hab-int min-h-screen bg-[#0a0a0a]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
@@ -534,7 +534,7 @@ export default function DJMariageBretagne() {
       <section className="py-10 bg-[#141414]">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-6">
-            Questions <span className="text-[#c9a227]">fréquentes</span> — DJ Mariage Bretagne
+            Questions <span className="text-[#c9a227]">fréquentes</span>&nbsp;— DJ Mariage Bretagne
           </h2>
           <Faq items={faqs} />
         </div>

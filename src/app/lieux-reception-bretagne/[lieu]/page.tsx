@@ -83,7 +83,7 @@ export default async function VenuePage({ params }: { params: Promise<{ lieu: st
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a]">
+    <div className="hab hab-int min-h-screen bg-[#0a0a0a]">
       {[placeSchema, serviceSchema, breadcrumbSchema, faqSchema].map((s, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
       ))}

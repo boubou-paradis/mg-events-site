@@ -211,7 +211,7 @@ const faqSchema = {
 
 export default function TarifsDjMariagePage() {
   return (
-    <div className="min-h-screen bg-[#0a0a0a]">
+    <div className="hab hab-int min-h-screen bg-[#0a0a0a]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
@@ -231,7 +231,7 @@ export default function TarifsDjMariagePage() {
           </Link>
 
           <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl text-white mb-6">
-            Tarif DJ mariage en <span className="text-[#c9a227]">Bretagne</span> : des prix transparents
+            Tarif DJ mariage en <span className="text-[#c9a227]">Bretagne</span>&nbsp;: des prix transparents
           </h1>
           <p className="text-[#aaa] text-lg leading-relaxed mb-5">
             Combien coûte un DJ de mariage ? Chez MG Events Animation, la réponse est affichée noir sur
@@ -271,7 +271,7 @@ export default function TarifsDjMariagePage() {
           {formules.map((formule) => (
             <div
               key={formule.name}
-              className={`card-dark p-6 flex flex-col ${formule.popular ? 'border-[#c9a227]/40' : ''}`}
+              className={`formule card-dark p-6 flex flex-col ${formule.popular ? 'vedette' : ''}`}
             >
               {formule.popular && (
                 <p className="text-xs text-[#c9a227] uppercase tracking-wider mb-2">La plus demandée</p>

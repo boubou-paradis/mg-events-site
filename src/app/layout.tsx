@@ -3,7 +3,10 @@ import Script from "next/script";
 import { Outfit, Playfair_Display } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
+import "./habillage.css";
+import "./interieur.css";
 import { organizationRef } from '@/lib/schema';
+import { polices } from '@/components/ouverture/polices';
 
 // Polices variables : sans option weight, next/font charge un seul fichier
 // par famille couvrant toutes les graisses (au lieu d'un fichier par graisse)
@@ -217,7 +220,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${outfit.variable} ${playfair.variable}`}>
+    <html lang="fr" className={`${outfit.variable} ${playfair.variable} ${polices}`}>
       <head>
         <meta name="google-site-verification" content="bG7T2SAL139z-XpkOLLwMcXnpU2_sT2Hcb04bJuOsDU" />
         <script

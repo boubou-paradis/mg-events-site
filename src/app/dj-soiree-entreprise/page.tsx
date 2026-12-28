@@ -108,7 +108,7 @@ export default function DjSoireeEntreprisePage() {
   const enterpriseCities = cities.filter((c) => c.forEnterprise);
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a]">
+    <div className="hab hab-int min-h-screen bg-[#0a0a0a]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
@@ -225,7 +225,7 @@ export default function DjSoireeEntreprisePage() {
           {formules.map((formule) => (
             <div
               key={formule.name}
-              className={`card-dark p-6 text-center ${formule.popular ? 'border-[#c9a227]/40' : ''}`}
+              className={`formule card-dark p-6 text-center ${formule.popular ? 'vedette' : ''}`}
             >
               {formule.popular && (
                 <p className="text-xs text-[#c9a227] uppercase tracking-wider mb-2">La plus demandée</p>

@@ -316,7 +316,7 @@ function Footer() {
 // ============ PAGE ============
 export default function PartenairesPage() {
   return (
-    <>
+    <div className="hab hab-int">
       <Header />
       <main className="pt-24 pb-8 bg-[#0a0a0a] min-h-screen">
         <div className="max-w-7xl mx-auto px-6">
@@ -445,6 +445,6 @@ export default function PartenairesPage() {
           })
         }}
       />
-    </>
+    </div>
   );
 }

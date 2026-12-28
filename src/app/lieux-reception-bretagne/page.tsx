@@ -80,7 +80,7 @@ const lieuxParDepartement = [
 
 export default function LieuxReceptionBretagne() {
   return (
-    <div className="min-h-screen bg-[#0a0a0a]">
+    <div className="hab hab-int min-h-screen bg-[#0a0a0a]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -243,7 +243,7 @@ export default function LieuxReceptionBretagne() {
       <section className="py-10 bg-[#141414]">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-4">
-            Pourquoi ces lieux nous font <span className="text-[#c9a227]">confiance</span> ?
+            Pourquoi ces lieux nous font <span className="text-[#c9a227]">confiance</span>&nbsp;?
           </h2>
           <p className="text-[#888] text-center mb-6 max-w-3xl mx-auto">
             Après 25 ans d&apos;expérience, nous avons développé

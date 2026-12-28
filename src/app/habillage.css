@@ -1,4 +1,4 @@
-/* Habillage de l'accueil, SOUS le premier écran. Tout est limité à .hab : ni l'ouverture ni les autres pages ne changent. */
+/* Habillage de l'accueil, SOUS le premier écran, et base commune des autres pages (.hab-int, voir interieur.css). L'ouverture n'est jamais concernée. */
 html:has(.hab){scroll-padding-top:7rem}
 .hab{
   --noir:#0c0b0b;--surface:#191715;--ivoire:#faf5eb;--or:#e8bf79;--reflet:#ffe4ac;--texte:#c9c1b4;--discret:#aaa193;--filet:rgb(232 191 121/.2);
@@ -6,7 +6,7 @@ html:has(.hab){scroll-padding-top:7rem}
   color:var(--ivoire);background:var(--noir)
 }
 .hab :is(section,footer,nav[aria-label="Navigation rapide"]){background-color:var(--noir)!important;border-color:rgb(232 191 121/.1)}
-.hab section{padding-block:1.85rem}
+.hab:not(.hab-int) section{padding-block:1.85rem}
 /* —— titres : la voix du premier écran —— */
 .hab .section-title{font-family:var(--cg),Georgia,serif;font-size:clamp(2.1rem,3.5vw,3.35rem);line-height:1.06;letter-spacing:-.018em;color:var(--ivoire);text-wrap:balance}
 .hab .section-title .text-gradient-gold{font-style:italic;background:none;-webkit-text-fill-color:currentColor;color:var(--or);letter-spacing:-.01em;padding-right:.06em}
@@ -136,7 +136,7 @@ html:has(.hab){scroll-padding-top:7rem}
 .hab :is(#zones,footer) .rounded-full,.hab #zones .card-dark .card-dark{border-radius:9px;background:linear-gradient(180deg,#211e1b,#141210);border-color:rgb(232 191 121/.26)}
 .hab #zones a.inline-flex{border-radius:10px;color:var(--ivoire);border-color:rgb(232 191 121/.7);background:linear-gradient(180deg,#24211e,#12110f)}
 .hab-menu{--x:0}
-@media(max-width:767px){.hab-menu img{height:3.9rem}.hab section{padding-block:1.25rem}.hab .formule{padding:1.4rem 1.35rem 1.35rem}.hab .panneau{padding:.75rem}.hab .formule h3{font-size:2rem}}
+@media(max-width:767px){.hab-menu img{height:3.9rem}.hab:not(.hab-int) section{padding-block:1.25rem}.hab .formule{padding:1.4rem 1.35rem 1.35rem}.hab .panneau{padding:.75rem}.hab .formule h3{font-size:2rem}}
 @media(prefers-reduced-motion:reduce){.hab *,.hab *:before,.hab *:after{transition:none!important;animation:none!important}.hab :is(.btn-gold,.btn-outline):before{display:none}.hab button img{transform:none!important}}
 
 /* —— passe de finition —— */

@@ -73,7 +73,7 @@ const link = 'text-[#c9a227] underline underline-offset-4';
 
 export default function QuiSommesNousPage() {
   return (
-    <div className="min-h-screen bg-[#0a0a0a]">
+    <div className="hab hab-int min-h-screen bg-[#0a0a0a]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SiteHeader />
       <main className="pt-24">

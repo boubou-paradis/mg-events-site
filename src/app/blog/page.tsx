@@ -192,7 +192,7 @@ const articles = [
 
 export default function Blog() {
   return (
-    <div className="min-h-screen bg-[#0a0a0a]">
+    <div className="hab hab-int min-h-screen bg-[#0a0a0a]">
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-[#c9a227]/10">
         <div className="max-w-7xl mx-auto px-6 py-2.5">
@@ -266,7 +266,7 @@ export default function Blog() {
 
                       {/* Title */}
                       <h2 className="font-[family-name:var(--font-display)] text-xl text-white mb-3 group-hover:text-[#c9a227] transition-colors">
-                        {article.title}
+                        {article.title.replace(/ ([:?!])/g, '\u00a0$1')}
                       </h2>
 
                       {/* Excerpt */}
@@ -293,7 +293,7 @@ export default function Blog() {
         <div className="max-w-4xl mx-auto px-6">
           <div className="card-dark p-6 border-[#c9a227]/30 text-center">
             <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mb-4">
-              Vous préparez votre mariage en <span className="text-[#c9a227]">Bretagne</span> ?
+              Vous préparez votre mariage en <span className="text-[#c9a227]">Bretagne</span>&nbsp;?
             </h2>
             <p className="text-[#888] mb-6">
               Découvrez nos formules d&apos;animation DJ et demandez votre devis personnalisé.

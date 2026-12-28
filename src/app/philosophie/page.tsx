@@ -207,7 +207,7 @@ export default function PhilosophiePage() {
   ];
 
   return (
-    <>
+    <div className="hab hab-int">
       <Header />
       <main className="min-h-screen bg-[#0a0a0a]">
         {/* HERO */}
@@ -442,6 +442,6 @@ export default function PhilosophiePage() {
           })
         }}
       />
-    </>
+    </div>
   );
 }

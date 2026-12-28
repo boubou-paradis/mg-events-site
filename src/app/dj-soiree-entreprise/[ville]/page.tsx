@@ -156,7 +156,7 @@ export default async function DJSoireeEntreprise({ params }: { params: Promise<{
   const enterpriseSchema = generateEnterpriseSchema(city);
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a]">
+    <div className="hab hab-int min-h-screen bg-[#0a0a0a]">
       {/* Schema.org BreadcrumbList */}
       <script
         type="application/ld+json"
@@ -346,7 +346,7 @@ export default async function DJSoireeEntreprise({ params }: { params: Promise<{
           </p>
           <div className="grid md:grid-cols-3 gap-6">
             {formules.map((formule, index) => (
-              <div key={index} className={`card-dark p-6 ${formule.popular ? 'border-[#c9a227]/40' : ''}`}>
+              <div key={index} className={`formule card-dark p-6 ${formule.popular ? 'vedette' : ''}`}>
                 {formule.popular && (
                   <span className="inline-block px-3 py-1 bg-[#c9a227] text-[#0a0a0a] text-xs font-semibold uppercase rounded-full mb-4">
                     Populaire

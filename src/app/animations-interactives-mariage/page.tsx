@@ -133,7 +133,7 @@ const howItWorks = [
 
 export default function AnimationsInteractivesMariage() {
   return (
-    <div className="min-h-screen bg-[#0a0a0a]">
+    <div className="hab hab-int min-h-screen bg-[#0a0a0a]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script
@@ -212,7 +212,7 @@ export default function AnimationsInteractivesMariage() {
       <section className="py-10 bg-[#0a0a0a]">
         <div className="max-w-4xl mx-auto px-6">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white mb-5">
-            Qu&apos;est-ce qu&apos;une <span className="text-[#c9a227]">animation interactive de mariage</span> ?
+            Qu&apos;est-ce qu&apos;une <span className="text-[#c9a227]">animation interactive de mariage</span>&nbsp;?
           </h2>
           <div className="prose prose-invert max-w-none text-[#aaa] leading-relaxed space-y-6">
             <p>
@@ -442,7 +442,7 @@ export default function AnimationsInteractivesMariage() {
       <section className="py-10 bg-[#141414]">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-6">
-            Questions <span className="text-[#c9a227]">fréquentes</span> — Animations interactives
+            Questions <span className="text-[#c9a227]">fréquentes</span>&nbsp;— Animations interactives
           </h2>
           <Faq items={pillarFaqs} />
         </div>

@@ -67,7 +67,7 @@ export default function ClusterPageShell({
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a]">
+    <div className="hab hab-int min-h-screen bg-[#0a0a0a]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       {extraSchemas.map((schema, i) => (
@@ -152,7 +152,7 @@ export default function ClusterPageShell({
       <section className="py-12 bg-gradient-to-b from-[#141414] to-[#0a0a0a]">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white mb-6">
-            Envie d&apos;un mariage <span className="text-[#c9a227]">vraiment interactif</span> ?
+            Envie d&apos;un mariage <span className="text-[#c9a227]">vraiment interactif</span>&nbsp;?
           </h2>
           <p className="text-[#888] mb-5">
             AnimaJet est inclus dans toutes nos formules DJ mariage. MG Events est basé à Bains-sur-Oust (35), près de Redon, et intervient

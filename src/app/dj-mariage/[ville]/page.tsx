@@ -211,7 +211,7 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
   const otherDepartments = departments.filter(d => d.code !== city.departmentCode);
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a]">
+    <div className="hab hab-int min-h-screen bg-[#0a0a0a]">
       {/* Schema.org BreadcrumbList */}
       <script
         type="application/ld+json"
@@ -328,7 +328,7 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
       <section className="py-10 bg-[#0a0a0a]">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white mb-5">
-            Se marier à <span className="text-[#c9a227]">{city.name}</span> : notre expertise locale
+            Se marier à <span className="text-[#c9a227]">{city.name}</span>&nbsp;: notre expertise locale
           </h2>
           <div className="prose prose-invert deux-colonnes max-w-none">
             {city.seoDescription.split('\n\n').map((paragraph, index) => (
@@ -367,7 +367,7 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
           </p>
           <div className="rail grid md:grid-cols-3 gap-4">
             {formules.map((formule, index) => (
-              <div key={index} className={`card-dark p-6 ${formule.popular ? 'border-[#c9a227]/40' : ''}`}>
+              <div key={index} className={`formule card-dark p-6 ${formule.popular ? 'vedette' : ''}`}>
                 {formule.popular && (
                   <span className="inline-block px-3 py-1 bg-[#c9a227] text-[#0a0a0a] text-xs font-semibold uppercase rounded-full mb-4">
                     Populaire
@@ -754,7 +754,7 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
       <section className="py-12 bg-gradient-to-b from-[#141414] to-[#0a0a0a]">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white mb-6">
-            Prêt à faire de votre mariage à {city.name} une <span className="text-[#c9a227]">fête inoubliable</span> ?
+            Prêt à faire de votre mariage à {city.name} une <span className="text-[#c9a227]">fête inoubliable</span>&nbsp;?
           </h2>
           <p className="text-[#888] mb-5">
             Contactez-nous pour discuter de votre projet et recevoir un devis personnalisé sous 24h.
