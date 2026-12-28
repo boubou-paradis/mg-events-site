@@ -68,7 +68,7 @@ const serviceSchema = {
   description:
     "Sonorisation complète de cérémonie laïque sur batterie : enceinte JBL, micros sans fil et cravate, table de mixage, 2 techniciens dédiés. 180€ TTC sur le lieu de réception.",
   provider: organizationRef,
-  areaServed: "Secteurs de l'Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Redon (35). Au-delà : sur étude et sur devis.",
+  areaServed: "Secteurs de l'Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Bains-sur-Oust (35). Au-delà : sur étude et sur devis.",
   offers: {
     '@type': 'Offer',
     price: '180',

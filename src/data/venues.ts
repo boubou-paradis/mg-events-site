@@ -33,7 +33,7 @@ export const venues: Venue[] = [
     department: 'Ille-et-Vilaine',
     departmentCode: '35',
     citySlug: 'redon',
-    distanceFromRedonKm: 25,
+    distanceFromRedonKm: 20,
     latitude: 47.8097,
     longitude: -1.9469,
     type: 'Manoir avec gîtes',
@@ -42,7 +42,7 @@ export const venues: Venue[] = [
     metaDescription:
       "DJ mariage au Manoir de la Perdrilais à Pipriac (35) : nous y avons animé un mariage en septembre 2026. Salle, logistique et conseils. Devis sous 24h.",
     intro:
-      "Le Manoir de la Perdrilais, à Pipriac, est à environ 25 km de notre base de Redon : c'est l'un des lieux de mariage les plus proches de chez nous. Nous y avons animé un mariage en septembre 2026.",
+      "Le Manoir de la Perdrilais, à Pipriac, est à environ 20 km de notre base de Bains-sur-Oust : c'est l'un des lieux de mariage les plus proches de chez nous. Nous y avons animé un mariage en septembre 2026.",
     about: [
       "Le manoir se trouve dans la campagne de Pipriac, au sud de l'Ille-et-Vilaine, entre Redon et Rennes. La réception se tient dans une ancienne laiterie restaurée du domaine, la salle Anne de Bretagne, à taille humaine.",
       "Gros atout pour un mariage sur deux jours : le domaine compte plusieurs gîtes de charme à quelques pas de la salle. Une bonne partie des invités dort sur place, ce qui change tout pour la soirée : personne ne surveille sa montre pour reprendre la route.",
@@ -61,12 +61,12 @@ export const venues: Venue[] = [
       {
         question: 'Avez-vous déjà animé un mariage au Manoir de la Perdrilais ?',
         answer:
-          "Oui, en septembre 2026. Nous connaissons le lieu, ses accès et sa salle. Pipriac est à environ 25 km de notre base de Redon, donc largement dans les 100 km aller-retour inclus dans nos forfaits.",
+          "Oui, en septembre 2026. Nous connaissons le lieu, ses accès et sa salle. Pipriac est à environ 20 km de notre base de Bains-sur-Oust, donc largement dans les 100 km aller-retour inclus dans nos forfaits.",
       },
       {
         question: 'Y a-t-il des frais de déplacement pour Pipriac ?',
         answer:
-          "Non : Pipriac est à environ 25 km de Redon, soit une cinquantaine de kilomètres aller-retour, inclus dans tous nos forfaits.",
+          "Non : Pipriac est à environ 20 km de Bains-sur-Oust, soit une quarantaine de kilomètres aller-retour, inclus dans tous nos forfaits.",
       },
     ],
   },
@@ -105,7 +105,7 @@ export const venues: Venue[] = [
       {
         question: 'Connaissez-vous le Domaine du Val de Caratel ?',
         answer:
-          "Oui, nous y avons animé un mariage en août 2026. Louisfert est à environ 60 km de notre base de Redon, dans la zone couverte par nos forfaits (100 km aller-retour inclus, puis 0,66 €/km précisé sur le devis).",
+          "Oui, nous y avons animé un mariage en août 2026. Louisfert est à environ 60 km de notre base de Bains-sur-Oust, dans la zone couverte par nos forfaits (100 km aller-retour inclus, puis 0,66 €/km précisé sur le devis).",
       },
       {
         question: 'Proposez-vous aussi la sonorisation de la cérémonie laïque ?',
@@ -122,7 +122,7 @@ export const venues: Venue[] = [
     department: 'Loire-Atlantique',
     departmentCode: '44',
     citySlug: 'nantes',
-    distanceFromRedonKm: 85,
+    distanceFromRedonKm: 100,
     latitude: 47.1977,
     longitude: -1.4167,
     type: 'Manoir des années 1920 dans les vignes',
@@ -152,9 +152,9 @@ export const venues: Venue[] = [
           "Oui, en juillet 2026, en lien avec la wedding planner Jardin de Vent. Nous avons installé la veille pour être prêts sans stress le jour J.",
       },
       {
-        question: 'Intervenez-vous près de Nantes depuis Redon ?',
+        question: 'Intervenez-vous près de Nantes depuis Bains-sur-Oust ?',
         answer:
-          "Oui : Haute-Goulaine est à environ 85 km de notre base de Redon. Les forfaits incluent 100 km aller-retour ; au-delà, 0,66 €/km, précisé à l'avance sur le devis.",
+          "Oui : Haute-Goulaine est à environ 100 km de notre base de Bains-sur-Oust. Les forfaits incluent 100 km aller-retour ; au-delà, 0,66 €/km, précisé à l'avance sur le devis.",
       },
     ],
   },

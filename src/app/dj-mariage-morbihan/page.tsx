@@ -47,7 +47,7 @@ const faqs = [
   },
   {
     question: 'Vous déplacez-vous à Vannes, Lorient et Auray ?',
-    answer: "MG Events est basé à Redon (35). Seuls les secteurs du Morbihan situés dans un rayon approximatif de 100 km autour de Redon relèvent de notre zone habituelle — Ploërmel (~50 km), Vannes (~60 km), Auray (~75 km), La Trinité-sur-Mer, Carnac, Sarzeau, Pontivy (~90 km) et le Golfe du Morbihan. Lorient, à environ 110 km, se situe au-delà : la prestation y est étudiée au cas par cas selon la date, la formule choisie et les contraintes logistiques. Les forfaits incluent jusqu'à 100 km aller-retour au départ de Redon ; la distance exacte est calculée selon l'adresse du lieu de réception et, au-delà, les kilomètres supplémentaires sont facturés 0,66 €/km sur le devis.",
+    answer: "MG Events est basé à Bains-sur-Oust (35), près de Redon. Seuls les secteurs du Morbihan situés dans un rayon approximatif de 100 km autour de Bains-sur-Oust relèvent de notre zone habituelle — Ploërmel (~40 km), Vannes (~70 km), Auray (~85 km), La Trinité-sur-Mer, Carnac, Sarzeau, Pontivy (~90 km) et le Golfe du Morbihan. Lorient, à environ 125 km, se situe au-delà : la prestation y est étudiée au cas par cas selon la date, la formule choisie et les contraintes logistiques. Les forfaits incluent jusqu'à 100 km aller-retour au départ de Bains-sur-Oust ; la distance exacte est calculée selon l'adresse du lieu de réception et, au-delà, les kilomètres supplémentaires sont facturés 0,66 €/km sur le devis.",
   },
   {
     question: 'Proposez-vous la sonorisation de cérémonie laïque ?',
@@ -91,7 +91,7 @@ const serviceSchema = {
   "provider": organizationRef,
   "name": "DJ Mariage Morbihan",
   "image": "https://www.mg-events35.com/images/logo.png",
-  "description": "DJ animateur professionnel pour mariage dans le Morbihan (56). Animation musicale, photobooth vintage, étincelles froides à Vannes, Lorient, Auray. Basé à Redon (35) : les forfaits incluent jusqu'à 100 km aller-retour, au-delà 0,66 €/km précisés sur le devis.",
+  "description": "DJ animateur professionnel pour mariage dans le Morbihan (56). Animation musicale, photobooth vintage, étincelles froides à Vannes, Lorient, Auray. Basé à Bains-sur-Oust (35), près de Redon : les forfaits incluent jusqu'à 100 km aller-retour, au-delà 0,66 €/km précisés sur le devis.",
   "url": "https://www.mg-events35.com/dj-mariage-morbihan",
   "areaServed": [
     { "@type": "City", "name": "Vannes" },
@@ -332,7 +332,7 @@ export default function DJMariageMorbihan() {
             <p className="text-sm text-[#e8e8ea] leading-relaxed">
               <span className="text-[#c9a227] font-semibold">*&nbsp;Frais de déplacement</span> — Tarifs incluant
               jusqu&apos;à <strong className="text-white">100&nbsp;km aller-retour</strong> au départ de
-              Redon&nbsp;(35). Au-delà, <strong className="text-white">0,66&nbsp;€/km</strong> supplémentaire,
+              Bains-sur-Oust&nbsp;(35). Au-delà, <strong className="text-white">0,66&nbsp;€/km</strong> supplémentaire,
               précisé sur le devis.
             </p>
           </div>
@@ -383,12 +383,12 @@ export default function DJMariageMorbihan() {
           <div className="max-w-3xl mx-auto mb-6 rounded-lg border border-[#c9a227]/40 bg-[#1a1a2e] px-5 py-4">
             <p className="text-sm text-[#e8e8ea] leading-relaxed">
               <span className="text-[#c9a227] font-semibold">Frais de déplacement</span> — Les forfaits incluent
-              jusqu&apos;à <strong className="text-white">100 km aller-retour</strong> au départ de Redon (35).
+              jusqu&apos;à <strong className="text-white">100 km aller-retour</strong> au départ de Bains-sur-Oust (35).
               Au-delà, <strong className="text-white">0,66 €/km</strong> supplémentaire, précisé sur le devis.
             </p>
             <p className="text-sm text-[#bdbdc4] leading-relaxed mt-3 pt-3 border-t border-[#c9a227]/20">
-              Seuls les secteurs du Morbihan situés dans un rayon approximatif de 100 km autour de Redon (Ploërmel, Vannes, Auray, Pontivy, La Trinité-sur-Mer) relèvent de notre zone
-              habituelle, entre 50 et 90 km de Redon ; Lorient (~110 km) est étudié au cas par cas. Aucun département n&apos;est couvert en totalité, ni comme zone habituelle, ni sans
+              Seuls les secteurs du Morbihan situés dans un rayon approximatif de 100 km autour de Bains-sur-Oust (Ploërmel, Vannes, Auray, Pontivy, La Trinité-sur-Mer) relèvent de notre zone
+              habituelle, entre 40 et 100 km de Bains-sur-Oust ; Lorient (~125 km) est étudié au cas par cas. Aucun département n&apos;est couvert en totalité, ni comme zone habituelle, ni sans
               frais de route : le calcul se fait sur la distance réelle jusqu&apos;à votre lieu de réception.
             </p>
           </div>
@@ -550,7 +550,7 @@ export default function DJMariageMorbihan() {
             DJ Mariage dans les <span className="text-[#c9a227]">villes du Morbihan</span>
           </h2>
           <p className="text-[#888] text-center mb-5 max-w-2xl mx-auto">
-            Nos pages dédiées aux principales villes du 56. Seuls les secteurs situés dans un rayon approximatif de 100 km autour de Redon relèvent de notre zone habituelle ; Lorient se situe au-delà : la prestation y est étudiée au cas par cas.
+            Nos pages dédiées aux principales villes du 56. Seuls les secteurs situés dans un rayon approximatif de 100 km autour de Bains-sur-Oust relèvent de notre zone habituelle ; Lorient se situe au-delà : la prestation y est étudiée au cas par cas.
           </p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
             <Link href="/dj-mariage/vannes" className="card-dark p-4 text-center group hover:border-[#c9a227]/40 transition-colors">

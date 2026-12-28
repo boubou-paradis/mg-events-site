@@ -73,7 +73,7 @@ const weddingServiceJsonLd = {
   "@type": "Service",
   "serviceType": "Wedding DJ & Animation",
   "name": "DJ Mariage & Animation de Soirée — MG Events Animation",
-  "description": "Animation musicale professionnelle pour mariages, au départ de Redon (35). De la cérémonie laïque à la soirée dansante : sonorisation, éclairage professionnel, photobooth vintage, étincelles froides, AnimaJet. 25 ans d'expérience. Déplacement inclus jusqu'à 100 km aller-retour au départ de Redon ; au-delà, 0,66 €/km indiqué sur le devis.",
+  "description": "Animation musicale professionnelle pour mariages, au départ de Bains-sur-Oust (35). De la cérémonie laïque à la soirée dansante : sonorisation, éclairage professionnel, photobooth vintage, étincelles froides, AnimaJet. 25 ans d'expérience. Déplacement inclus jusqu'à 100 km aller-retour au départ de Bains-sur-Oust ; au-delà, 0,66 €/km indiqué sur le devis.",
   "provider": organizationRef,
   "areaServed": [
     { "@type": "State", "name": "Bretagne" },

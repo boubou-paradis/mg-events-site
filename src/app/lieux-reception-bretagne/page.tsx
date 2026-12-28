@@ -140,7 +140,7 @@ export default function LieuxReceptionBretagne() {
           <p className="text-xl text-[#aaa] max-w-3xl mb-5">
             Châteaux, domaines, manoirs et demeures de caractère — une sélection de{' '}
             <strong className="text-white">{lieuxParDepartement.reduce((acc, d) => acc + d.lieux.length, 0)} lieux</strong>{' '}
-            dans les départements où MG Events Animation intervient. Basés à Redon (35), nous couvrons en priorité les secteurs de l&apos;Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un
+            dans les départements où MG Events Animation intervient. Basés à Bains-sur-Oust (35), près de Redon, nous couvrons en priorité les secteurs de l&apos;Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un
             rayon approximatif de 100 km ; au-delà, la prestation est étudiée au cas par cas et les frais de
             déplacement sont précisés sur le devis.
           </p>

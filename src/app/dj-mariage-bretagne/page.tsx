@@ -45,7 +45,7 @@ const serviceSchema = {
   provider: organizationRef,
   name: 'DJ Mariage Bretagne',
   image: 'https://www.mg-events35.com/images/logo.png',
-  description: 'DJ animateur professionnel pour mariage en Bretagne. Animation élégante sur mesure, sonorisation et éclairage professionnels. 25 ans d\'expérience dans les discothèques et mariages bretons. Basé à Redon (35) : les forfaits incluent jusqu\'à 100 km aller-retour, au-delà 0,66 €/km précisés sur le devis.',
+  description: 'DJ animateur professionnel pour mariage en Bretagne. Animation élégante sur mesure, sonorisation et éclairage professionnels. 25 ans d\'expérience dans les discothèques et mariages bretons. Basé à Bains-sur-Oust (35), près de Redon : les forfaits incluent jusqu\'à 100 km aller-retour, au-delà 0,66 €/km précisés sur le devis.',
   url: 'https://www.mg-events35.com/dj-mariage-bretagne',
   areaServed: [
     { '@type': 'AdministrativeArea', name: 'Bretagne' },
@@ -76,44 +76,44 @@ const breadcrumbSchema = {
 // "hors secteur" (trop loin de Redon, demandes non viables) — ne plus les réintroduire.
 const departmentGroups = [
   {
-    label: 'Notre secteur habituel — rayon approximatif de 100 km autour de Redon (35)',
-    note: "Secteurs de l'Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Redon. Aucun de ces départements n'est couvert dans sa totalité.",
+    label: 'Notre secteur habituel — rayon approximatif de 100 km autour de Bains-sur-Oust (35)',
+    note: "Secteurs de l'Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Bains-sur-Oust. Aucun de ces départements n'est couvert dans sa totalité.",
     departments: [
       {
         name: 'Morbihan — secteurs proches (56)',
         slug: 'morbihan',
         cities: ['Ploërmel', 'Vannes', 'Auray', 'La Trinité-sur-Mer', 'Pontivy'],
-        description: "Golfe du Morbihan, rivières d'Étel, châteaux et manoirs côtiers — 50 à 90 km de Redon",
+        description: "Golfe du Morbihan, rivières d'Étel, châteaux et manoirs côtiers — 40 à 100 km de Bains-sur-Oust",
       },
       {
         name: 'Ille-et-Vilaine — secteurs proches (35)',
         slug: 'ille-et-vilaine',
         cities: ['Redon', 'Rennes'],
-        description: 'Pays de Redon et métropole rennaise — 0 à 70 km de Redon',
+        description: 'Pays de Redon et métropole rennaise — jusqu’à 65 km de Bains-sur-Oust',
       },
       {
         name: 'Loire-Atlantique — secteurs proches (44)',
         slug: 'loire-atlantique',
         cities: ['Saint-Nazaire', 'Guérande', 'La Baule', 'Nantes'],
-        description: "Presqu'île guérandaise, estuaire de la Loire, vignoble nantais — 60 à 80 km de Redon",
+        description: "Presqu'île guérandaise, estuaire de la Loire, vignoble nantais — 60 à 85 km de Bains-sur-Oust",
       },
     ],
   },
   {
     label: 'Hors secteur habituel — sur étude et sur devis',
-    note: "Au-delà du rayon approximatif de 100 km autour de Redon, la prestation est étudiée au cas par cas selon la date, la formule choisie et les contraintes logistiques. Des frais de déplacement et, si nécessaire, d'hébergement sont précisés sur le devis.",
+    note: "Au-delà du rayon approximatif de 100 km autour de Bains-sur-Oust, la prestation est étudiée au cas par cas selon la date, la formule choisie et les contraintes logistiques. Des frais de déplacement et, si nécessaire, d'hébergement sont précisés sur le devis.",
     departments: [
       {
         name: 'Ille-et-Vilaine — secteurs éloignés (35)',
         slug: 'ille-et-vilaine',
         cities: ['Vitré', 'Fougères', 'Dinard', 'Saint-Malo'],
-        description: "Pays de Vitré, Marches de Bretagne, côte d'Émeraude — 110 à 140 km de Redon",
+        description: "Pays de Vitré, Marches de Bretagne, côte d'Émeraude — 100 à 135 km de Bains-sur-Oust",
       },
       {
         name: 'Morbihan — secteurs éloignés (56)',
         slug: 'morbihan',
         cities: ['Lorient'],
-        description: 'Pays de Lorient — environ 110 km de Redon',
+        description: 'Pays de Lorient — environ 125 km de Bains-sur-Oust',
       },
     ],
   },
@@ -152,11 +152,11 @@ const servicesInclus = [
 const faqs = [
   {
     question: 'Combien coûte un DJ mariage en Bretagne ?',
-    answer: 'Nos formules DJ mariage en Bretagne démarrent à 1300€ TTC (formule Éclat d\'Amour) et vont jusqu\'à 1790€ TTC (formule Conte de Fées avec photobooth inclus). Ces tarifs comprennent la sonorisation, l\'éclairage, l\'installation et le démontage. Le déplacement est inclus jusqu\'à 100 km aller-retour au départ de Redon (35), la distance exacte étant calculée selon l\'adresse du lieu de réception ; au-delà, 0,66 € du kilomètre, toujours indiqué sur le devis.',
+    answer: 'Nos formules DJ mariage en Bretagne démarrent à 1300€ TTC (formule Éclat d\'Amour) et vont jusqu\'à 1790€ TTC (formule Conte de Fées avec photobooth inclus). Ces tarifs comprennent la sonorisation, l\'éclairage, l\'installation et le démontage. Le déplacement est inclus jusqu\'à 100 km aller-retour au départ de Bains-sur-Oust (35), la distance exacte étant calculée selon l\'adresse du lieu de réception ; au-delà, 0,66 € du kilomètre, toujours indiqué sur le devis.',
   },
   {
     question: 'Dans quels départements intervenez-vous ?',
-    answer: "MG Events est basé à Redon (35) et intervient prioritairement dans les secteurs de l'Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Redon : Ploërmel, Vannes, Auray, Pontivy, Redon, Rennes, Saint-Nazaire, Guérande, La Baule, Nantes. Aucun de ces départements n'est couvert dans sa totalité. Le déplacement est inclus dans nos formules jusqu'à 100 km aller-retour au départ de Redon, la distance exacte étant calculée selon l'adresse du lieu de réception ; au-delà, les kilomètres supplémentaires sont facturés 0,66 € du kilomètre et figurent sur votre devis. Pour un lieu plus éloigné — Côtes-d'Armor, Lorient, nord et est de l'Ille-et-Vilaine — la prestation est étudiée au cas par cas selon la date, la formule et les contraintes logistiques : des frais de déplacement et, si nécessaire, d'hébergement sont précisés sur le devis.",
+    answer: "MG Events est basé à Bains-sur-Oust (35), près de Redon, et intervient prioritairement dans les secteurs de l'Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Bains-sur-Oust : Ploërmel, Vannes, Auray, Pontivy, Redon, Rennes, Saint-Nazaire, Guérande, La Baule, Nantes. Aucun de ces départements n'est couvert dans sa totalité. Le déplacement est inclus dans nos formules jusqu'à 100 km aller-retour au départ de Bains-sur-Oust, la distance exacte étant calculée selon l'adresse du lieu de réception ; au-delà, les kilomètres supplémentaires sont facturés 0,66 € du kilomètre et figurent sur votre devis. Pour un lieu plus éloigné — Côtes-d'Armor, Lorient, nord et est de l'Ille-et-Vilaine — la prestation est étudiée au cas par cas selon la date, la formule et les contraintes logistiques : des frais de déplacement et, si nécessaire, d'hébergement sont précisés sur le devis.",
   },
   {
     question: 'Qu\'est-ce qui vous différencie des autres DJ mariage en Bretagne ?',
@@ -401,11 +401,11 @@ export default function DJMariageBretagne() {
             Nos zones d&apos;intervention <span className="text-[#c9a227]">pour les mariages</span>
           </h2>
           <p className="text-[#888] text-center mb-6 max-w-3xl mx-auto">
-            MG Events est basé à <strong className="text-white">Redon (35)</strong> et intervient prioritairement dans
+            MG Events est basé à <strong className="text-white">Bains-sur-Oust (35)</strong>, près de Redon, et intervient prioritairement dans
             les secteurs de l&apos;Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon
-            approximatif de 100 km autour de Redon.{' '}
+            approximatif de 100 km autour de Bains-sur-Oust.{' '}
             <strong className="text-white">Les forfaits incluent jusqu&apos;à 100 km aller-retour</strong> au départ
-            de Redon, la distance exacte étant calculée selon l&apos;adresse du lieu de réception ; au-delà, 0,66 € du
+            de Bains-sur-Oust, la distance exacte étant calculée selon l&apos;adresse du lieu de réception ; au-delà, 0,66 € du
             kilomètre, indiqué sur le devis. Attention : les 100 km inclus sont un trajet aller-retour, pas un rayon.
           </p>
           {departmentGroups.map((group) => (
@@ -580,7 +580,7 @@ export default function DJMariageBretagne() {
             </Link>
             <Link href="/sonorisation-ceremonie-laique" className="card-dark p-5 group hover:border-[#c9a227]/40 transition-colors">
               <h3 className="text-white font-medium mb-2 group-hover:text-[#c9a227] transition-colors">Cérémonie laïque</h3>
-              <p className="text-[#888] text-sm">Sonorisation sur batterie et techniciens dédiés, au départ de Redon (35).</p>
+              <p className="text-[#888] text-sm">Sonorisation sur batterie et techniciens dédiés, au départ de Bains-sur-Oust (35).</p>
             </Link>
             <Link href="/fumee-lourde-mariage" className="card-dark p-5 group hover:border-[#c9a227]/40 transition-colors">
               <h3 className="text-white font-medium mb-2 group-hover:text-[#c9a227] transition-colors">Fumée lourde</h3>

@@ -198,7 +198,7 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <div className="text-xs text-[#8a8a8a] uppercase tracking-wider">Zone d&apos;intervention</div>
-                  <div className="text-white">Basés à Redon (35) — rayon approximatif de 100 km</div>
+                  <div className="text-white">Basés à Bains-sur-Oust (35), près de Redon — rayon approximatif de 100 km</div>
                 </div>
               </div>
             </div>
@@ -207,7 +207,7 @@ export default function ContactSection() {
             <div className="mt-5 rounded-lg border border-[#c9a227]/40 bg-[#1a1a2e] px-5 py-4">
               <p className="text-sm text-[#e8e8ea] leading-relaxed">
                 <span className="text-[#c9a227] font-semibold">Frais de déplacement</span> — MG Events est basé à
-                Redon&nbsp;(35). Les forfaits incluent jusqu&apos;à{' '}
+                Bains-sur-Oust (35), près de Redon. Les forfaits incluent jusqu&apos;à{' '}
                 <strong className="text-white">100&nbsp;km aller-retour</strong>. Au-delà, les frais de déplacement
                 sont calculés à <strong className="text-white">0,66&nbsp;€/km</strong> et précisés sur le devis.
               </p>
@@ -299,7 +299,7 @@ export default function ContactSection() {
                   aria-describedby="contact-location-help"
                 />
                 <p id="contact-location-help" className="text-xs text-[#8a8a8a] mt-2 leading-relaxed">
-                  MG Events est basé à Redon. Les forfaits incluent jusqu&apos;à 100 km aller-retour, la distance
+                  MG Events est basé à Bains-sur-Oust, près de Redon. Les forfaits incluent jusqu&apos;à 100 km aller-retour, la distance
                   exacte étant calculée selon l&apos;adresse du lieu de réception. Au-delà, les frais de déplacement
                   sont calculés à 0,66 €/km et précisés sur le devis.
                 </p>

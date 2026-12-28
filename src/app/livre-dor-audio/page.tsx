@@ -69,7 +69,7 @@ const serviceSchema = {
   description:
     "Location d'un téléphone rétro permettant aux invités de laisser des messages vocaux aux mariés. Souvenirs audio remis après le mariage. Inclus dans les formules DJ mariage MG Events ou en location seule.",
   provider: organizationRef,
-  areaServed: "Secteurs de l'Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Redon (35). Au-delà : sur étude et sur devis.",
+  areaServed: "Secteurs de l'Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Bains-sur-Oust (35). Au-delà : sur étude et sur devis.",
   offers: {
     '@type': 'Offer',
     price: '40',

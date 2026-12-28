@@ -22,7 +22,7 @@ const faqs = [
   {
     question: 'Combien coûte un DJ pour une soirée anniversaire ?',
     answer:
-      "Chez MG Events, une soirée anniversaire coûte de 600€ TTC (4h d'animation) à 1200€ TTC (formule VIP avec photobooth), déplacement inclus jusqu'à 100 km aller-retour depuis Redon. Le prix dépend surtout de la durée, de la taille de la salle et des animations choisies.",
+      "Chez MG Events, une soirée anniversaire coûte de 600€ TTC (4h d'animation) à 1200€ TTC (formule VIP avec photobooth), déplacement inclus jusqu'à 100 km aller-retour depuis Bains-sur-Oust. Le prix dépend surtout de la durée, de la taille de la salle et des animations choisies.",
   },
   {
     question: "Quel budget pour un DJ de soirée d'entreprise ?",
@@ -37,7 +37,7 @@ const faqs = [
   {
     question: 'Les frais de déplacement sont-ils inclus ?',
     answer:
-      "Oui jusqu'à 100 km aller-retour au départ de Redon. Au-delà, 0,66 €/km, toujours indiqué noir sur blanc dans le devis.",
+      "Oui jusqu'à 100 km aller-retour au départ de Bains-sur-Oust. Au-delà, 0,66 €/km, toujours indiqué noir sur blanc dans le devis.",
   },
   {
     question: 'Un DJ très bon marché, est-ce une bonne idée ?',
@@ -108,7 +108,7 @@ export default function Article() {
         </table>
       </div>
       <p>
-        Dans les trois cas, le déplacement est inclus jusqu&apos;à 100 km aller-retour au départ de Redon
+        Dans les trois cas, le déplacement est inclus jusqu&apos;à 100 km aller-retour au départ de Bains-sur-Oust
         (Rennes, Vannes, Nantes, Ploërmel…), puis 0,66 €/km. Le détail de chaque formule est sur nos
         pages <Link href="/dj-anniversaire-bretagne" className={link}>DJ anniversaire</Link>,{' '}
         <Link href="/dj-soiree-entreprise" className={link}>DJ soirée d&apos;entreprise</Link> et{' '}

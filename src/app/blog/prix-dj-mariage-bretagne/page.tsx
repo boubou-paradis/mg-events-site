@@ -76,7 +76,7 @@ export default function Article() {
         Chez MG Events Animation, DJ basé à Bains-sur-Oust près de Redon, une prestation de mariage coûte
         de <strong className="text-white">1300€ à 1790€ TTC</strong> selon la formule. Elle comprend la
         sonorisation, l&apos;éclairage et les animations interactives. Le déplacement est inclus
-        jusqu&apos;à 100 km aller-retour au départ de Redon, puis facturé 0,66 €/km. D&apos;un DJ à
+        jusqu&apos;à 100 km aller-retour au départ de Bains-sur-Oust, puis facturé 0,66 €/km. D&apos;un DJ à
         l&apos;autre, l&apos;écart de prix vient surtout de cinq éléments : la durée de présence, le
         matériel, les animations, les options et la distance.
       </p>

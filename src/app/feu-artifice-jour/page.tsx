@@ -68,7 +68,7 @@ const serviceSchema = {
   description:
     "Tir de jets de fumée colorée, déclenché de façon synchronisée lors d'un mariage. Effet spectaculaire en plein jour, idéal pour la fin de cérémonie laïque, la sortie des mariés et la photo de groupe. Nouveauté MG Events, sur demande. Important : il s'agit d'une option complémentaire, proposée exclusivement aux clients ayant réservé une formule DJ ou animation MG Events. Ce service n'est pas disponible seul, ni en location ni en installation indépendante.",
   provider: organizationRef,
-  areaServed: "Secteurs de l'Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Redon (35). Au-delà : sur étude et sur devis.",
+  areaServed: "Secteurs de l'Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Bains-sur-Oust (35). Au-delà : sur étude et sur devis.",
   offers: {
     '@type': 'Offer',
     price: '180',

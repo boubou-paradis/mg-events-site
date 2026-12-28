@@ -2,7 +2,7 @@
 
 /**
  * Zone commerciale :
- *  - 'prioritaire' : secteur d'environ 100 km autour de Redon (35), où MG Events
+ *  - 'prioritaire' : secteur d'environ 100 km autour de Bains-sur-Oust (35), où MG Events
  *    intervient habituellement. ATTENTION : ce n'est PAS la distance incluse dans
  *    les forfaits (100 km ALLER-RETOUR, soit ~50 km aller — voir TRAVEL_RULE).
  *  - 'etendue' : au-delà du secteur habituel. Prestation possible, mais étudiée
@@ -17,9 +17,9 @@ export type CityZone = 'prioritaire' | 'etendue';
 export const TRAVEL_RULE = {
   includedRoundTripKm: 100,
   extraKmPrice: '0,66 €/km',
-  base: 'Redon (35)',
-  short: 'Déplacement inclus jusqu’à 100 km aller-retour au départ de Redon (35). Au-delà, les kilomètres supplémentaires sont facturés 0,66 €/km et indiqués clairement sur le devis.',
-  asterisk: '* Tarifs incluant jusqu’à 100 km aller-retour au départ de Redon. Au-delà, 0,66 €/km supplémentaire, précisé sur le devis.',
+  base: 'Bains-sur-Oust (35)',
+  short: 'Déplacement inclus jusqu’à 100 km aller-retour au départ de Bains-sur-Oust (35). Au-delà, les kilomètres supplémentaires sont facturés 0,66 €/km et indiqués clairement sur le devis.',
+  asterisk: '* Tarifs incluant jusqu’à 100 km aller-retour au départ de Bains-sur-Oust. Au-delà, 0,66 €/km supplémentaire, précisé sur le devis.',
   outsideArea: 'Pour les lieux situés en dehors de notre zone habituelle, les prestations sont étudiées au cas par cas selon la date, la formule choisie et les contraintes logistiques. Des frais de déplacement et, si nécessaire, d’hébergement sont précisés sur le devis.',
   /**
    * À rappeler partout où une distance approximative est citée : les distances
@@ -40,7 +40,7 @@ export interface City {
   longitude: number;
   population?: string;
   /**
-   * Distance routière approximative Redon → ville, en km (trajet aller).
+   * Distance routière approximative Bains-sur-Oust → ville, en km (trajet aller).
    * Sert à classer la ville en zone prioritaire ou étendue, et à afficher un
    * discours honnête sur le déplacement. Ne pas confondre avec les 100 km A/R
    * inclus dans les forfaits.
@@ -87,7 +87,7 @@ export const cities: City[] = [
     latitude: 48.1173,
     longitude: -1.6778,
     population: '220 000',
-    distanceFromRedonKm: 70,
+    distanceFromRedonKm: 65,
     zone: 'prioritaire',
     // Test CTR 28/08/2026 ("DJ Mariage Rennes") sans effet mesurable. Nov. 2026 :
     // retour à "DJ & Animation" pour la requête "animation mariage rennes"
@@ -109,7 +109,7 @@ Au-delà de la soirée dansante, nous proposons la sonorisation de cérémonie l
 
 Avec 25 ans d'expérience de DJ, nous avons constitué un réseau de partenaires de confiance dans la métropole : photographes, vidéastes, wedding planners, traiteurs. Cette connaissance de l'écosystème local garantit une coordination parfaite le jour J, et souvent des recommandations croisées qui facilitent l'organisation.
 
-Concrètement, un mariage rennais avec MG Events, c'est : un rendez-vous de préparation personnalisé pour construire votre programme musical et le timing de votre soirée, une coordination avec votre traiteur et votre photographe, une animation élégante et sur mesure de la cérémonie laïque à la soirée dansante — avec cet équilibre musical entre les générations qui est notre marque de fabrique depuis plus de 25 ans. Le vin d'honneur en musique douce, le repas en fond sonore élégant, puis l'explosion de la piste de danse : chaque moment de votre journée est pensé. Quel budget pour un DJ mariage à Rennes ? Nos formules démarrent à 1300€ TTC (formule Éclat d'Amour), 1590€ pour la formule Rêve en Blanc, et 1790€ pour la formule Conte de Fées incluant le photobooth vintage TSF. Des tarifs transparents, sans surprise : les forfaits incluent jusqu'à 100 km aller-retour au départ de Redon (35), et les kilomètres supplémentaires éventuels sont facturés 0,66 €/km, indiqués noir sur blanc sur votre devis.`,
+Concrètement, un mariage rennais avec MG Events, c'est : un rendez-vous de préparation personnalisé pour construire votre programme musical et le timing de votre soirée, une coordination avec votre traiteur et votre photographe, une animation élégante et sur mesure de la cérémonie laïque à la soirée dansante — avec cet équilibre musical entre les générations qui est notre marque de fabrique depuis plus de 25 ans. Le vin d'honneur en musique douce, le repas en fond sonore élégant, puis l'explosion de la piste de danse : chaque moment de votre journée est pensé. Quel budget pour un DJ mariage à Rennes ? Nos formules démarrent à 1300€ TTC (formule Éclat d'Amour), 1590€ pour la formule Rêve en Blanc, et 1790€ pour la formule Conte de Fées incluant le photobooth vintage TSF. Des tarifs transparents, sans surprise : les forfaits incluent jusqu'à 100 km aller-retour au départ de Bains-sur-Oust (35), et les kilomètres supplémentaires éventuels sont facturés 0,66 €/km, indiqués noir sur blanc sur votre devis.`,
     localHighlights: [
       'Capitale bretonne : le plus grand choix de domaines, châteaux et manoirs de la région',
       'TGV Paris-Rennes en 1h25 — accessibilité maximale pour vos invités nationaux',
@@ -148,7 +148,7 @@ Concrètement, un mariage rennais avec MG Events, c'est : un rendez-vous de pré
     latitude: 48.6493,
     longitude: -2.0049,
     population: '46 000',
-    distanceFromRedonKm: 140,
+    distanceFromRedonKm: 130,
     zone: 'etendue',
     seoDescription: `Saint-Malo, cité corsaire emblématique de la Côte d'Émeraude, offre un décor de mariage absolument unique en France. Les remparts séculaires, les plages de sable fin et la vue sur la baie créent une atmosphère romantique incomparable. Un mariage à Saint-Malo, c'est la promesse de photos exceptionnelles avec la mer en toile de fond et d'une ambiance iodée qui marque les esprits.
 
@@ -185,7 +185,7 @@ Notre expérience de DJ mariage à Saint-Malo nous a appris à composer avec les
     latitude: 48.3525,
     longitude: -1.1987,
     population: '20 000',
-    distanceFromRedonKm: 130,
+    distanceFromRedonKm: 115,
     zone: 'etendue',
     seoDescription: `Fougères possède l'un des plus impressionnants châteaux médiévaux d'Europe, véritable joyau des Marches de Bretagne. Cette forteresse du XIe siècle et son quartier médiéval offrent un cadre de mariage féerique pour les couples amoureux d'histoire. La ville haute avec ses maisons à colombages et la ville basse dominée par les tours du château créent une atmosphère de conte de fées.
 
@@ -219,7 +219,7 @@ Nous intervenons régulièrement dans le pays fougerais et connaissons les spéc
     latitude: 48.1244,
     longitude: -1.2125,
     population: '18 000',
-    distanceFromRedonKm: 110,
+    distanceFromRedonKm: 100,
     zone: 'etendue',
     seoDescription: `Vitré, classée "Petite Cité de Caractère" et "Plus Beaux Détours de France", offre un patrimoine médiéval remarquablement préservé. Son château triangulaire unique, ses ruelles pavées et ses maisons à pans de bois créent un décor de mariage hors du temps. La ville a conservé son authenticité avec plus de 100 maisons médiévales et Renaissance formant un ensemble architectural exceptionnel.
 
@@ -259,7 +259,7 @@ En tant que DJ mariage expérimenté à Vitré, nous apprécions particulièreme
 
 Le pays de Redon offre un cadre bucolique préservé avec ses marais, ses prairies et ses chemins de halage le long des canaux de Bretagne. Les domaines locaux, souvent d'anciennes propriétés de négociants en sel ou en vin, combinent élégance discrète et tarifs plus accessibles que sur la côte. C'est l'endroit parfait pour un mariage champêtre authentique dans un cadre de châteaux, domaines et demeures de caractère, loin de l'agitation des grandes villes.
 
-Installés à Bains-sur-Oust, commune voisine de Redon, nous jouons ici à domicile. Notre connaissance intime du territoire, des salles de réception et des prestataires locaux nous permet de vous accompagner avec une expertise de proximité inégalée. Nous intervenons régulièrement à Redon, Allaire, Saint-Nicolas-de-Redon, Guémené-Penfao, Pipriac, Grand-Fougeray et dans tous les villages alentour. La distance exacte est calculée selon l'adresse du lieu de réception : les forfaits incluent jusqu'à 100 km aller-retour au départ de Redon, et les kilomètres supplémentaires éventuels sont facturés 0,66 €/km, indiqués sur le devis.
+Installés à Bains-sur-Oust, commune voisine de Redon, nous jouons ici à domicile. Notre connaissance intime du territoire, des salles de réception et des prestataires locaux nous permet de vous accompagner avec une expertise de proximité inégalée. Nous intervenons régulièrement à Redon, Allaire, Saint-Nicolas-de-Redon, Guémené-Penfao, Pipriac, Grand-Fougeray et dans tous les villages alentour. La distance exacte est calculée selon l'adresse du lieu de réception : les forfaits incluent jusqu'à 100 km aller-retour au départ de Bains-sur-Oust, et les kilomètres supplémentaires éventuels sont facturés 0,66 €/km, indiqués sur le devis.
 
 AnimaJet, que nous avons conçu et développé, permet à vos invités de jouer depuis leur téléphone : quiz en direct, blind test, partage de photos sur grand écran et roue de la destinée. Des animations qui fédèrent toutes les générations. Avec 25 ans d'expérience DJ, de la cérémonie laïque à la soirée dansante, nous vous garantissons une animation élégante et sur mesure, avec une coordination parfaite avec vos autres prestataires.`,
     localHighlights: [
@@ -330,7 +330,7 @@ Un mariage à Dinard demande une expertise particulière : gestion des cocktails
     latitude: 47.2184,
     longitude: -1.5536,
     population: '320 000',
-    distanceFromRedonKm: 80,
+    distanceFromRedonKm: 85,
     zone: 'prioritaire',
     seoDescription: `Nantes, métropole créative et dynamique, combine patrimoine historique et effervescence contemporaine. L'ancien duché de Bretagne offre un choix incomparable de lieux de réception : châteaux des bords de l'Erdre, domaines viticoles du Muscadet, manoirs du vignoble nantais. La ville elle-même propose des espaces atypiques comme les Machines de l'Île ou des salles avec vue sur la Loire.
 
@@ -439,7 +439,7 @@ Un mariage à La Baule exige un DJ à la hauteur du cadre. Notre expérience des
     latitude: 47.3283,
     longitude: -2.4286,
     population: '16 000',
-    distanceFromRedonKm: 70,
+    distanceFromRedonKm: 65,
     zone: 'prioritaire',
     seoDescription: `Guérande, cité médiévale ceinte de remparts intacts, offre un décor de mariage digne d'un conte de fées. Ses ruelles pavées, ses échoppes d'artisans et sa collégiale Saint-Aubin créent une atmosphère hors du temps. À quelques kilomètres, les marais salants et leurs reflets argentés composent des paysages uniques pour des photos de mariage inoubliables.
 
@@ -475,7 +475,7 @@ Notre connaissance du territoire guérandais nous permet de vous conseiller sur 
     latitude: 47.6559,
     longitude: -2.7603,
     population: '55 000',
-    distanceFromRedonKm: 60,
+    distanceFromRedonKm: 70,
     zone: 'prioritaire',
     seoDescription: `Vannes, porte d'entrée du Golfe du Morbihan, est l'une des destinations de mariage les plus prisées de Bretagne Sud. Ses remparts fleuris, ses maisons à colombages, son port de plaisance et la "petite mer" aux 40 îles composent un décor romantique unique. Chercher un DJ mariage à Vannes, c'est chercher un professionnel qui connaît vraiment le territoire, ses domaines face au Golfe et l'exigence d'une clientèle habituée aux belles réceptions.
 
@@ -485,9 +485,9 @@ En tant que DJ animateur à Vannes, notre rôle va bien au-delà de la musique. 
 
 Notre prestation comprend une sonorisation professionnelle haut de gamme, calibrée pour chaque moment — fond sonore feutré pendant le repas, son puissant et maîtrisé pour enflammer le dancefloor — et un éclairage sur mesure adapté à votre salle (lyres, wash LED, effets). La sonorisation de mariage à Vannes doit composer avec des lieux variés : terrasses ventées face au Golfe, salles en pierre à l'acoustique délicate, domaines en extérieur. Notre matériel et notre installation s'adaptent à chaque configuration.
 
-DJ Morbihan de proximité, nous intervenons régulièrement à Vannes et dans le Morbihan Sud et Centre : Auray, Ploërmel, Pontivy, Locminé, Sarzeau, le Golfe et la presqu'île de Rhuys. Vannes est à une heure environ de notre base de Redon, ce qui fait de nous un partenaire naturel pour l'animation mariage dans le secteur vannetais.
+DJ Morbihan de proximité, nous intervenons régulièrement à Vannes et dans le Morbihan Sud et Centre : Auray, Ploërmel, Pontivy, Locminé, Sarzeau, le Golfe et la presqu'île de Rhuys. Vannes est à une heure environ de notre base de Bains-sur-Oust, ce qui fait de nous un partenaire naturel pour l'animation mariage dans le secteur vannetais.
 
-Notre plateforme AnimaJet, que nous avons conçue et développée nous-mêmes, ajoute une dimension participative rare : quiz interactif en direct, photo mystère sur grand écran, blind test live, partage de photos. Au-delà de la soirée dansante, nous proposons la sonorisation de cérémonie laïque (180€) avec deux techniciens dédiés, idéale pour les cérémonies en extérieur face au Golfe. Quel budget pour un DJ mariage à Vannes ? Nos formules démarrent à 1300€ TTC (Éclat d'Amour), 1590€ (Rêve en Blanc) et 1790€ (Conte de Fées avec photobooth vintage). Tarifs transparents : les forfaits incluent jusqu'à 100 km aller-retour au départ de Redon (35), et au-delà les kilomètres supplémentaires sont facturés 0,66 €/km, précisés sur le devis.`,
+Notre plateforme AnimaJet, que nous avons conçue et développée nous-mêmes, ajoute une dimension participative rare : quiz interactif en direct, photo mystère sur grand écran, blind test live, partage de photos. Au-delà de la soirée dansante, nous proposons la sonorisation de cérémonie laïque (180€) avec deux techniciens dédiés, idéale pour les cérémonies en extérieur face au Golfe. Quel budget pour un DJ mariage à Vannes ? Nos formules démarrent à 1300€ TTC (Éclat d'Amour), 1590€ (Rêve en Blanc) et 1790€ (Conte de Fées avec photobooth vintage). Tarifs transparents : les forfaits incluent jusqu'à 100 km aller-retour au départ de Bains-sur-Oust (35), et au-delà les kilomètres supplémentaires sont facturés 0,66 €/km, précisés sur le devis.`,
     localHighlights: [
       'Golfe du Morbihan : "petite mer" aux paysages féeriques et domaines face à l\'eau',
       'Domaines face au Golfe avec couchers de soleil spectaculaires',
@@ -527,7 +527,7 @@ Notre plateforme AnimaJet, que nous avons conçue et développée nous-mêmes, a
     latitude: 47.7485,
     longitude: -3.3700,
     population: '57 000',
-    distanceFromRedonKm: 110,
+    distanceFromRedonKm: 125,
     zone: 'etendue',
     seoDescription: `Lorient, ville aux cinq ports, mêle patrimoine maritime et modernité avec caractère. Reconstruite après la guerre, elle a su préserver des trésors aux alentours : le château de Locguénolé à Hennebont, les plages sauvages de Guidel et Ploemeur, les rias mystérieuses de la rivière d'Étel. Un mariage lorientais, c'est l'authenticité bretonne sans les foules touristiques.
 
@@ -598,7 +598,7 @@ Un mariage à Pontivy, c'est choisir le cœur battant de la Bretagne. Nous appr�
     latitude: 47.6706,
     longitude: -2.9922,
     population: '14 000',
-    distanceFromRedonKm: 75,
+    distanceFromRedonKm: 85,
     zone: 'prioritaire',
     seoDescription: `Auray, avec son port de Saint-Goustan aux maisons à colombages et sa position stratégique entre Vannes et la presqu'île de Quiberon, séduit les couples amoureux d'authenticité. La rivière d'Auray, les alignements mégalithiques de Carnac à deux pas, la basilique de Sainte-Anne-d'Auray pour les mariages religieux : le pays d'Auray offre une richesse patrimoniale exceptionnelle.
 
@@ -632,7 +632,7 @@ Notre expérience de DJ mariage à Auray et dans le pays carnacois nous a appris
     latitude: 47.5853,
     longitude: -3.0297,
     population: '1 600',
-    distanceFromRedonKm: 85,
+    distanceFromRedonKm: 100,
     zone: 'prioritaire',
     seoDescription: `La Trinité-sur-Mer, port de plaisance mythique de la voile française et terre d'Éric Tabarly, offre un cadre de mariage rare où l'élégance nautique rencontre la douceur du Morbihan. Les coques blanches alignées dans la baie, les terrasses face à la rivière de Crac'h et le célèbre pont de Kerisper composent un décor chic et lumineux, idéal pour un mariage bord de mer raffiné.
 
@@ -662,7 +662,7 @@ Notre expérience de DJ mariage à La Trinité-sur-Mer et dans le pays d'Auray n
     // Nov. 2026 : "dj ploermel" 227 impr., pos 13,8-20 (requête plus large que mariage).
     metaTitle: 'DJ Ploërmel · Mariage & soirées · Avis 5★ · Dès 1300€',
     metaDescription:
-      'DJ à Ploërmel, Josselin et Lac au Duc (56) : mariages, anniversaires et soirées privées à 50 km de notre base. Jeux interactifs AnimaJet. Devis sous 24h.',
+      'DJ à Ploërmel, Josselin et Lac au Duc (56) : mariages, anniversaires et soirées privées à 40 km de notre base. Jeux interactifs AnimaJet. Devis sous 24h.',
     department: 'Morbihan',
     departmentCode: '56',
     departmentSlug: 'morbihan',
@@ -670,13 +670,13 @@ Notre expérience de DJ mariage à La Trinité-sur-Mer et dans le pays d'Auray n
     latitude: 47.9314,
     longitude: -2.3969,
     population: '10 000',
-    distanceFromRedonKm: 50,
+    distanceFromRedonKm: 40,
     zone: 'prioritaire',
     seoDescription: `Ploërmel, cœur historique du centre Bretagne aux portes de la forêt de Brocéliande, offre aux couples un cadre de mariage entre légende arthurienne et nature préservée. Sa vieille ville médiévale — maisons à pans de bois, horloge astronomique, vitraux de l'église Saint-Armel — et la proximité immédiate du Lac au Duc, le plus grand plan d'eau intérieur du Morbihan, en font une destination de réception aussi romantique qu'authentique.
 
 Le pays de Ploërmel concentre quelques-uns des lieux les plus emblématiques de Bretagne intérieure. Le Château de Josselin, forteresse médiévale dominant l'Oust à un quart d'heure, compte parmi les plus beaux décors de mariage de la région. Les rives boisées du Lac au Duc, le golf et les domaines de Taupont et Loyat, ou encore les manoirs nichés en lisière de Brocéliande proposent des cadres variés — du château de caractère à la réception champêtre face à l'eau.
 
-DJ mariage à Ploërmel, c'est savoir composer avec ces lieux singuliers : l'acoustique des grandes salles de château, les contraintes des réceptions en extérieur au bord du lac, l'ambiance intimiste des domaines de campagne. Ploërmel se situe à environ 50 km de notre base. La distance exacte est calculée selon l'adresse du lieu de réception. Les forfaits incluent jusqu'à 100 km aller-retour ; les kilomètres supplémentaires sont facturés 0,66 €/km. Nous intervenons également à Josselin, Malestroit, Guer, Mauron et La Gacilly.
+DJ mariage à Ploërmel, c'est savoir composer avec ces lieux singuliers : l'acoustique des grandes salles de château, les contraintes des réceptions en extérieur au bord du lac, l'ambiance intimiste des domaines de campagne. Ploërmel se situe à environ 40 km de notre base. La distance exacte est calculée selon l'adresse du lieu de réception. Les forfaits incluent jusqu'à 100 km aller-retour ; les kilomètres supplémentaires sont facturés 0,66 €/km. Nous intervenons également à Josselin, Malestroit, Guer, Mauron et La Gacilly.
 
 Au-delà de la soirée dansante, nous adaptons nos animations à l'esprit du lieu : sets variété et hits internationaux pour faire danser toutes les générations, touches de musique bretonne et fest-noz revisité chères au centre Bretagne, et notre plateforme AnimaJet (quiz interactif, photo mystère, blind test live) pour une réception participative. Avec 25 ans d'expérience derrière les platines, nous lisons la piste de danse et adaptons la programmation en temps réel.
 
@@ -685,7 +685,7 @@ DJ à Ploërmel, on ne fait pas que des mariages : anniversaires de 30, 40 ou 50
       'Lac au Duc : plus grand plan d\'eau du Morbihan, cadre nature pour réceptions au bord de l\'eau',
       'Château de Josselin à 15 min : décor médiéval d\'exception sur l\'Oust',
       'Aux portes de Brocéliande : l\'imaginaire arthurien pour un mariage féérique',
-      'À environ 50 km de notre base de Redon : l\'un de nos secteurs d\'intervention les plus proches',
+      'À environ 40 km de notre base de Bains-sur-Oust : l\'un de nos secteurs d\'intervention les plus proches',
     ],
     nearbyCommunes: ['Josselin', 'Taupont', 'Loyat', 'Campénéac', 'Guer', 'Malestroit', 'Mauron', 'La Gacilly', 'Guégon'],
     weddingVenues: [
@@ -722,7 +722,7 @@ export const getCitiesByDepartment = (departmentCode: string): City[] => {
   return cities.filter(city => city.departmentCode === departmentCode);
 };
 
-/** Villes du secteur habituel (~100 km autour de Redon), triées par proximité. */
+/** Villes du secteur habituel (~100 km autour de Bains-sur-Oust), triées par proximité. */
 export const getPriorityCities = (): City[] =>
   cities.filter(city => city.zone === 'prioritaire').sort((a, b) => a.distanceFromRedonKm - b.distanceFromRedonKm);
 

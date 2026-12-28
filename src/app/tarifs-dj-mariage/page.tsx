@@ -137,7 +137,7 @@ const faqs = [
   {
     question: 'Y a-t-il des frais de déplacement ?',
     answer:
-      "Oui, au-delà d'une certaine distance. Nos formules incluent le déplacement jusqu'à 100 km aller-retour au départ de Redon (Ille-et-Vilaine) — soit environ 50 km à l'aller et 50 km au retour. Au-delà, les kilomètres supplémentaires sont facturés 0,66 € du kilomètre. Attention : aucun département n'est couvert en totalité sans frais, le calcul se fait toujours sur la distance réelle jusqu'à votre lieu de réception. Le devis indique le montant exact, sans surprise.",
+      "Oui, au-delà d'une certaine distance. Nos formules incluent le déplacement jusqu'à 100 km aller-retour au départ de Bains-sur-Oust (Ille-et-Vilaine) — soit environ 50 km à l'aller et 50 km au retour. Au-delà, les kilomètres supplémentaires sont facturés 0,66 € du kilomètre. Attention : aucun département n'est couvert en totalité sans frais, le calcul se fait toujours sur la distance réelle jusqu'à votre lieu de réception. Le devis indique le montant exact, sans surprise.",
   },
   {
     question: "Jusqu'à quelle heure le DJ anime-t-il la soirée ?",
@@ -157,13 +157,13 @@ const serviceSchema = {
   name: 'Prestation DJ mariage en Bretagne — formules et tarifs',
   serviceType: 'DJ mariage, animation de soirée, sonorisation et éclairage',
   description:
-    "Formules DJ mariage transparentes de 1300€ à 1790€ TTC en Bretagne : sonorisation, éclairage, animations interactives, fumée lourde, étincelles froides, photobooth vintage. Déplacement inclus jusqu'à 100 km aller-retour au départ de Redon (35) ; au-delà, 0,66 €/km indiqué sur le devis.",
+    "Formules DJ mariage transparentes de 1300€ à 1790€ TTC en Bretagne : sonorisation, éclairage, animations interactives, fumée lourde, étincelles froides, photobooth vintage. Déplacement inclus jusqu'à 100 km aller-retour au départ de Bains-sur-Oust (35) ; au-delà, 0,66 €/km indiqué sur le devis.",
   provider: {
     '@type': 'LocalBusiness',
     name: 'MG Events Animation',
     telephone: '+33648106166',
     url: BASE,
-    areaServed: "Secteurs de l'Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Redon (35). Au-delà : sur étude et sur devis.",
+    areaServed: "Secteurs de l'Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Bains-sur-Oust (35). Au-delà : sur étude et sur devis.",
   },
   offers: [
     {
@@ -240,8 +240,8 @@ export default function TarifsDjMariagePage() {
             surprise le jour J : les frais de déplacement éventuels sont chiffrés à l&apos;avance sur le devis.
           </p>
           <p className="text-[#888] text-sm leading-relaxed mb-5">
-            MG Events est basé à <strong className="text-white">Redon (35)</strong>. Les forfaits incluent
-            jusqu&apos;à <strong className="text-white">100 km aller-retour</strong> au départ de Redon ; au-delà, les
+            MG Events est basé à <strong className="text-white">Bains-sur-Oust (35)</strong>, près de Redon. Les forfaits incluent
+            jusqu&apos;à <strong className="text-white">100 km aller-retour</strong> au départ de Bains-sur-Oust ; au-delà, les
             kilomètres supplémentaires sont facturés <strong className="text-white">0,66 €/km</strong> et indiqués
             clairement sur le devis.
           </p>
@@ -300,7 +300,7 @@ export default function TarifsDjMariagePage() {
           <p className="text-sm text-[#e8e8ea] leading-relaxed">
             <span className="text-[#c9a227] font-semibold">*&nbsp;Frais de déplacement</span> — Tarifs incluant
             jusqu&apos;à <strong className="text-white">100&nbsp;km aller-retour</strong> au départ de
-            Redon&nbsp;(35), la distance exacte étant calculée selon l&apos;adresse du lieu de réception. Au-delà,{' '}
+            Bains-sur-Oust&nbsp;(35), la distance exacte étant calculée selon l&apos;adresse du lieu de réception. Au-delà,{' '}
             <strong className="text-white">0,66&nbsp;€/km</strong> supplémentaire, précisé
             sur le devis.
           </p>
@@ -361,7 +361,7 @@ export default function TarifsDjMariagePage() {
               'Animations interactives AnimaJet (quiz, photo-live)',
               'Coordination avec traiteur, photographe et témoins',
               'Groupe WhatsApp dédié avec les témoins',
-              'Déplacement jusqu’à 100 km aller-retour au départ de Redon (35) — au-delà, 0,66 €/km sur devis',
+              'Déplacement jusqu’à 100 km aller-retour au départ de Bains-sur-Oust (35) — au-delà, 0,66 €/km sur devis',
             ]}
           />
         </div>

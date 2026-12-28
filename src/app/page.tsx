@@ -93,9 +93,9 @@ function About() {
                 événementielle sur-mesure — de la cérémonie laïque au dernier morceau de la nuit.
               </p>
               <p>
-                <strong className="text-white">MG Events est basé à Redon (35)</strong> et intervient prioritairement
+                <strong className="text-white">MG Events est basé à Bains-sur-Oust (35), près de Redon,</strong> et intervient prioritairement
                 dans les <strong className="text-white">secteurs de l&apos;Ille-et-Vilaine, de la Loire-Atlantique et
-                du Morbihan situés dans un rayon approximatif de 100 km autour de Redon</strong> : Ploërmel, Vannes,
+                du Morbihan situés dans un rayon approximatif de 100 km autour de Bains-sur-Oust</strong> : Ploërmel, Vannes,
                 Auray, Pontivy, Redon, Rennes, Saint-Nazaire, Guérande, La Baule, Nantes. Pour un lieu plus éloigné,
                 écrivez-nous : nous étudions la demande au cas par cas et chiffrons le déplacement sur le devis.
               </p>
@@ -425,7 +425,7 @@ function Formules() {
           <p className="text-sm text-[#e8e8ea] leading-relaxed">
             <span className="text-[#c9a227] font-semibold">*&nbsp;Frais de déplacement</span> — Tarifs incluant
             jusqu&apos;à <strong className="text-white">100&nbsp;km aller-retour</strong> au départ de
-            Redon&nbsp;(35), la distance exacte étant calculée selon l&apos;adresse du lieu de réception. Au-delà,{' '}
+            Bains-sur-Oust&nbsp;(35), la distance exacte étant calculée selon l&apos;adresse du lieu de réception. Au-delà,{' '}
             <strong className="text-white">0,66&nbsp;€/km</strong> supplémentaire, précisé
             sur le devis.
           </p>
@@ -1196,7 +1196,7 @@ function ZonesMariage() {
     { label: 'Loire-Atlantique (44)', href: '/dj-mariage-loire-atlantique', sousEtude: false },
   ];
 
-  // Villes situées dans le rayon approximatif de 100 km autour de Redon, triées
+  // Villes situées dans le rayon approximatif de 100 km autour de Bains-sur-Oust, triées
   // par distance routière approximative. Le maillage site-wide de la page
   // d'accueil est volontairement concentré ici pour limiter la dilution
   // géographique ; les villes plus lointaines (Vitré, Lorient, Saint-Malo…)
@@ -1241,13 +1241,13 @@ function ZonesMariage() {
             Votre DJ Mariage <span className="text-gradient-gold">autour de Redon</span>
           </h2>
           <p className="text-[#888] max-w-5xl mx-auto">
-            MG Events est basé à <strong className="text-white">Redon (35)</strong> et intervient prioritairement dans
+            MG Events est basé à <strong className="text-white">Bains-sur-Oust (35)</strong>, près de Redon, et intervient prioritairement dans
             les secteurs de l&apos;Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon
-            approximatif de 100 km autour de Redon.
+            approximatif de 100 km autour de Bains-sur-Oust.
           </p>
           <p className="text-[#8a8a8a] text-sm max-w-5xl mx-auto mt-3">
             Les forfaits incluent jusqu&apos;à <strong className="text-white">100 km aller-retour</strong> au départ de
-            Redon. La distance exacte est calculée selon l&apos;adresse du lieu de réception ; au-delà,{' '}
+            Bains-sur-Oust. La distance exacte est calculée selon l&apos;adresse du lieu de réception ; au-delà,{' '}
             <strong className="text-white">0,66 €/km</strong> supplémentaire, précisé sur le devis.
           </p>
         </div>
@@ -1375,7 +1375,7 @@ function Footer() {
     { label: 'Loire-Atlantique', href: '/dj-mariage-loire-atlantique' },
   ];
 
-  // Maillage site-wide recentré sur le rayon approximatif de 100 km autour de Redon.
+  // Maillage site-wide recentré sur le rayon approximatif de 100 km autour de Bains-sur-Oust.
   const villesMariage = [
     { name: 'Redon', slug: 'redon' },
     { name: 'Ploërmel', slug: 'ploermel' },
@@ -1502,7 +1502,7 @@ function Footer() {
             © {new Date().getFullYear()} MG Events Animation - DJ Mariage Bretagne - Tous droits réservés
           </p>
           <p className="text-xs text-[#8a8a8a]">
-            Basés à Redon (35) • Redon • Ploërmel • Vannes • Saint-Nazaire • Rennes • Nantes
+            Basés à Bains-sur-Oust (35), près de Redon • Redon • Ploërmel • Vannes • Saint-Nazaire • Rennes • Nantes
           </p>
         </div>
       </div>

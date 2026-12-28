@@ -43,7 +43,7 @@ const faqs = [
   },
   {
     question: 'Vous déplacez-vous à Saint-Malo, Fougères et Vitré ?',
-    answer: "MG Events est basé à Redon (35). Seuls les secteurs de l'Ille-et-Vilaine situés dans un rayon approximatif de 100 km autour de Redon relèvent de notre zone habituelle : Redon, Rennes et leurs environs. Vitré (~110 km), Fougères (~130 km), Dinard (~135 km) et Saint-Malo (~140 km) se situent au-delà : la prestation y est étudiée au cas par cas selon la date, la formule choisie et les contraintes logistiques. Des frais de déplacement et, si nécessaire, d'hébergement sont précisés sur le devis.",
+    answer: "MG Events est basé à Bains-sur-Oust (35), près de Redon. Seuls les secteurs de l'Ille-et-Vilaine situés dans un rayon approximatif de 100 km autour de Bains-sur-Oust relèvent de notre zone habituelle : Redon, Rennes et leurs environs. Vitré (~100 km), Fougères (~115 km), Saint-Malo (~130 km) et Dinard (~135 km) se situent en limite ou au-delà : la prestation y est étudiée au cas par cas selon la date, la formule choisie et les contraintes logistiques. Des frais de déplacement et, si nécessaire, d'hébergement sont précisés sur le devis.",
   },
   {
     question: 'Proposez-vous la sonorisation de cérémonie laïque ?',
@@ -84,7 +84,7 @@ const serviceSchema = {
   "provider": organizationRef,
   "name": "DJ Mariage Ille-et-Vilaine",
   "image": "https://www.mg-events35.com/images/logo.png",
-  "description": "DJ animateur professionnel pour mariage en Ille-et-Vilaine (35). Animation musicale, photobooth vintage, étincelles froides. 25 ans d'expérience. Basé à Redon (35) : les forfaits incluent jusqu'à 100 km aller-retour, au-delà 0,66 €/km précisés sur le devis.",
+  "description": "DJ animateur professionnel pour mariage en Ille-et-Vilaine (35). Animation musicale, photobooth vintage, étincelles froides. 25 ans d'expérience. Basé à Bains-sur-Oust (35), près de Redon : les forfaits incluent jusqu'à 100 km aller-retour, au-delà 0,66 €/km précisés sur le devis.",
   "url": "https://www.mg-events35.com/dj-mariage-ille-et-vilaine",
   "areaServed": [
     { "@type": "City", "name": "Rennes" },
@@ -190,7 +190,7 @@ export default function DJMariageIlleEtVilaine() {
               </h2>
               <p className="text-[#888] leading-relaxed mb-5">
                 Vous cherchez un <strong className="text-white">DJ animateur pour votre mariage en Ille-et-Vilaine (35)</strong> ?
-                MG Events Animation est basé à <strong className="text-white">Redon (35)</strong>. Seuls les <strong className="text-white">secteurs du 35 situés dans un rayon approximatif de 100 km autour de Redon</strong> relèvent de notre zone habituelle — <span className="text-[#c9a227]">Redon, Rennes</span> et leurs environs. Au-delà (<span className="text-[#c9a227]">Vitré, Fougères, Dinard, Saint-Malo</span>), la prestation est étudiée au cas par cas.
+                MG Events Animation est basé à <strong className="text-white">Bains-sur-Oust (35)</strong>, près de Redon. Seuls les <strong className="text-white">secteurs du 35 situés dans un rayon approximatif de 100 km autour de Bains-sur-Oust</strong> relèvent de notre zone habituelle — <span className="text-[#c9a227]">Redon, Rennes</span> et leurs environs. Au-delà (<span className="text-[#c9a227]">Vitré, Fougères, Dinard, Saint-Malo</span>), la prestation est étudiée au cas par cas.
                 mais aussi <span className="text-[#c9a227]">Redon, Dinard, Cancale, Dol-de-Bretagne, Bruz, Cesson-Sévigné, Betton, Chantepie,
                 Saint-Grégoire, Pacé, Le Rheu, Montfort-sur-Meu</span> et toute la côte d&apos;Émeraude.
               </p>
@@ -340,7 +340,7 @@ export default function DJMariageIlleEtVilaine() {
             <p className="text-sm text-[#e8e8ea] leading-relaxed">
               <span className="text-[#c9a227] font-semibold">*&nbsp;Frais de déplacement</span> — Tarifs incluant
               jusqu&apos;à <strong className="text-white">100&nbsp;km aller-retour</strong> au départ de
-              Redon&nbsp;(35). Au-delà, <strong className="text-white">0,66&nbsp;€/km</strong> supplémentaire,
+              Bains-sur-Oust&nbsp;(35). Au-delà, <strong className="text-white">0,66&nbsp;€/km</strong> supplémentaire,
               précisé sur le devis.
             </p>
           </div>
@@ -391,12 +391,12 @@ export default function DJMariageIlleEtVilaine() {
           <div className="max-w-3xl mx-auto mb-6 rounded-lg border border-[#c9a227]/40 bg-[#1a1a2e] px-5 py-4">
             <p className="text-sm text-[#e8e8ea] leading-relaxed">
               <span className="text-[#c9a227] font-semibold">Frais de déplacement</span> — Les forfaits incluent
-              jusqu&apos;à <strong className="text-white">100 km aller-retour</strong> au départ de Redon (35).
+              jusqu&apos;à <strong className="text-white">100 km aller-retour</strong> au départ de Bains-sur-Oust (35).
               Au-delà, <strong className="text-white">0,66 €/km</strong> supplémentaire, précisé sur le devis.
             </p>
             <p className="text-sm text-[#bdbdc4] leading-relaxed mt-3 pt-3 border-t border-[#c9a227]/20">
-              Seuls les secteurs du 35 situés dans un rayon approximatif de 100 km autour de Redon relèvent de notre zone habituelle (Redon, Rennes). Le reste du département —
-              Vitré, Fougères, Dinard, Saint-Malo, à 110-140 km de Redon — est en dehors : la prestation y est étudiée au cas
+              Seuls les secteurs du 35 situés dans un rayon approximatif de 100 km autour de Bains-sur-Oust relèvent de notre zone habituelle (Redon, Rennes). Le reste du département —
+              Vitré, Fougères, Dinard, Saint-Malo, à 100-135 km de Bains-sur-Oust — est en dehors : la prestation y est étudiée au cas
               par cas, avec les frais de déplacement précisés sur le devis. Aucun département n&apos;est couvert en
               totalité sans frais de route.
             </p>
@@ -559,7 +559,7 @@ export default function DJMariageIlleEtVilaine() {
             DJ Mariage dans les <span className="text-[#c9a227]">villes d&apos;Ille-et-Vilaine</span>
           </h2>
           <p className="text-[#888] text-center mb-5 max-w-2xl mx-auto">
-            Nos pages dédiées aux principales villes du 35. Seuls les secteurs situés dans un rayon approximatif de 100 km autour de Redon relèvent de notre zone habituelle ; Vitré, Fougères, Dinard et Saint-Malo se situent au-delà : la prestation y est étudiée au cas par cas.
+            Nos pages dédiées aux principales villes du 35. Seuls les secteurs situés dans un rayon approximatif de 100 km autour de Bains-sur-Oust relèvent de notre zone habituelle ; Vitré, Fougères, Dinard et Saint-Malo se situent au-delà : la prestation y est étudiée au cas par cas.
           </p>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
             <Link href="/dj-mariage/rennes" className="card-dark p-4 text-center group hover:border-[#c9a227]/40 transition-colors">

@@ -36,7 +36,7 @@ const faqs = [
   {
     question: 'Animez-vous les anniversaires en Bretagne ?',
     answer:
-      "Oui : anniversaires adultes (30, 40, 50, 60 ans et plus), fêtes de famille et soirées privées font partie de nos prestations régulières. Basés à Redon (35), nous intervenons prioritairement dans les secteurs de l'Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Redon, avec tout le matériel son et lumière. Les forfaits incluent jusqu'à 100 km aller-retour, la distance exacte étant calculée selon l'adresse du lieu de réception ; au-delà, 0,66 €/km, précisé sur le devis.",
+      "Oui : anniversaires adultes (30, 40, 50, 60 ans et plus), fêtes de famille et soirées privées font partie de nos prestations régulières. Basés à Bains-sur-Oust (35), près de Redon, nous intervenons prioritairement dans les secteurs de l'Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Bains-sur-Oust, avec tout le matériel son et lumière. Les forfaits incluent jusqu'à 100 km aller-retour, la distance exacte étant calculée selon l'adresse du lieu de réception ; au-delà, 0,66 €/km, précisé sur le devis.",
   },
   {
     question: "Comment gérez-vous une soirée avec plusieurs générations d'invités ?",
@@ -73,7 +73,7 @@ const serviceSchema = {
   description:
     "DJ animateur pour anniversaires adultes et soirées privées en Bretagne : sonorisation, éclairage, animations interactives personnalisées, photobooth vintage.",
   provider: organizationRef,
-  areaServed: "Secteurs de l'Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Redon (35). Au-delà : sur étude et sur devis.",
+  areaServed: "Secteurs de l'Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Bains-sur-Oust (35). Au-delà : sur étude et sur devis.",
 };
 
 const breadcrumbSchema = {
@@ -261,7 +261,7 @@ export default function DjAnniversaireBretagnePage() {
             <li><strong className="text-white">La taille de la salle et le nombre d&apos;invités</strong>, qui fixent la sonorisation et l&apos;éclairage nécessaires.</li>
             <li><strong className="text-white">Les animations</strong> : quiz personnalisé, blind test, photo live sur écran.</li>
             <li><strong className="text-white">Les options</strong> : photobooth, Livre d&apos;Or Audio, étincelles froides pour le gâteau.</li>
-            <li><strong className="text-white">La distance</strong> : déplacement inclus jusqu&apos;à 100 km aller-retour depuis Redon, puis 0,66 €/km.</li>
+            <li><strong className="text-white">La distance</strong> : déplacement inclus jusqu&apos;à 100 km aller-retour depuis Bains-sur-Oust, puis 0,66 €/km.</li>
           </ul>
           <p>
             Nos formules anniversaire vont de <strong className="text-white">600€ TTC</strong> (4h d&apos;animation) à <strong className="text-white">1200€ TTC</strong> (formule VIP avec photobooth), déplacement inclus jusqu&apos;à 100 km aller-retour. Méfiez-vous des tarifs très bas qui n&apos;incluent ni le matériel ni la préparation : un DJ qui
@@ -278,7 +278,7 @@ export default function DjAnniversaireBretagnePage() {
         </SectionTitle>
         <Prose>
           <p>
-            Basés à Redon, nous animons très régulièrement des anniversaires dans tout le 35 : Rennes et sa
+            Basés à Bains-sur-Oust, près de Redon, nous animons très régulièrement des anniversaires dans tout le 35 : Rennes et sa
             métropole, Vitré, Fougères, Saint-Malo, Bain-de-Bretagne, Guichen… mais aussi en Morbihan
             (Ploërmel, Vannes, Lorient) et en Loire-Atlantique (Nantes, Guérande, Châteaubriant). Salle
             des fêtes, longère privée, restaurant ou gîte : on s&apos;adapte au lieu, y compris pour les
@@ -300,8 +300,8 @@ export default function DjAnniversaireBretagnePage() {
           Anniversaires <span className="text-[#c9a227]">autour de Redon</span>
         </SectionTitle>
         <p className="text-[#888] mb-6">
-          Basés à Redon (35), nous animons vos anniversaires et soirées privées prioritairement dans un rayon approximatif
-          de 100 km. Les forfaits incluent jusqu&apos;à 100 km aller-retour au départ de Redon, la distance exacte étant calculée selon l&apos;adresse du lieu de réception ; au-delà, 0,66 €/km,
+          Basés à Bains-sur-Oust (35), près de Redon, nous animons vos anniversaires et soirées privées prioritairement dans un rayon approximatif
+          de 100 km. Les forfaits incluent jusqu&apos;à 100 km aller-retour au départ de Bains-sur-Oust, la distance exacte étant calculée selon l&apos;adresse du lieu de réception ; au-delà, 0,66 €/km,
           précisé sur le devis.
         </p>
         <div className="flex flex-wrap gap-3">

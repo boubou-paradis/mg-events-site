@@ -68,7 +68,7 @@ const serviceSchema = {
   description:
     "Photobooth vintage TSF années 60 avec appareil reflex, écran tactile 15 pouces et 150 impressions incluses. Inclus dans la formule Conte de Fées ou en location à 240€.",
   provider: organizationRef,
-  areaServed: "Secteurs de l'Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Redon (35). Au-delà : sur étude et sur devis.",
+  areaServed: "Secteurs de l'Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Bains-sur-Oust (35). Au-delà : sur étude et sur devis.",
   offers: {
     '@type': 'Offer',
     price: '240',

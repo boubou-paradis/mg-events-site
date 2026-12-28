@@ -39,11 +39,11 @@ const formules = [
 const faqs = [
   {
     question: 'Quel est le prix d\'un DJ mariage à Nantes ?',
-    answer: 'Nos formules DJ mariage en Loire-Atlantique démarrent à 1300€ TTC (formule Éclat d\'Amour) et vont jusqu\'à 1790€ TTC (formule Conte de Fées avec photobooth inclus). Ces tarifs incluent la sonorisation, l\'éclairage, l\'installation et le démontage. Le déplacement est inclus jusqu\'à 100 km aller-retour au départ de Redon (35), la distance exacte étant calculée selon l\'adresse du lieu de réception ; au-delà, 0,66 € du kilomètre, toujours indiqué sur le devis.',
+    answer: 'Nos formules DJ mariage en Loire-Atlantique démarrent à 1300€ TTC (formule Éclat d\'Amour) et vont jusqu\'à 1790€ TTC (formule Conte de Fées avec photobooth inclus). Ces tarifs incluent la sonorisation, l\'éclairage, l\'installation et le démontage. Le déplacement est inclus jusqu\'à 100 km aller-retour au départ de Bains-sur-Oust (35), la distance exacte étant calculée selon l\'adresse du lieu de réception ; au-delà, 0,66 € du kilomètre, toujours indiqué sur le devis.',
   },
   {
     question: 'Vous déplacez-vous à La Baule et Saint-Nazaire ?',
-    answer: 'Nous sommes basés à Redon (35), à environ 60 km de Saint-Nazaire, 70 km de Guérande et 80 km de Nantes : le nord de la Loire-Atlantique fait partie de notre secteur d\'intervention habituel. Nous intervenons aussi à La Baule, Pornichet, Pornic, Ancenis, Châteaubriant ou Clisson. Les forfaits incluent 100 km aller-retour au départ de Redon ; au-delà, 0,66 €/km, indiqué sur le devis.',
+    answer: 'Nous sommes basés à Bains-sur-Oust (35), près de Redon, à environ 60 km de Saint-Nazaire, 65 km de Guérande et 85 km de Nantes : le nord de la Loire-Atlantique fait partie de notre secteur d\'intervention habituel. Nous intervenons aussi à La Baule, Pornichet, Pornic, Ancenis, Châteaubriant ou Clisson. Les forfaits incluent 100 km aller-retour au départ de Bains-sur-Oust ; au-delà, 0,66 €/km, indiqué sur le devis.',
   },
   {
     question: 'Proposez-vous la sonorisation de cérémonie laïque ?',
@@ -84,7 +84,7 @@ const serviceSchema = {
   "provider": organizationRef,
   "name": "DJ Mariage Loire-Atlantique",
   "image": "https://www.mg-events35.com/images/logo.png",
-  "description": "DJ animateur professionnel pour mariage en Loire-Atlantique (44). Animation musicale, photobooth vintage, étincelles froides à Nantes, Saint-Nazaire, La Baule. Basé à Redon (35) : les forfaits incluent jusqu'à 100 km aller-retour, au-delà 0,66 €/km précisés sur le devis.",
+  "description": "DJ animateur professionnel pour mariage en Loire-Atlantique (44). Animation musicale, photobooth vintage, étincelles froides à Nantes, Saint-Nazaire, La Baule. Basé à Bains-sur-Oust (35), près de Redon : les forfaits incluent jusqu'à 100 km aller-retour, au-delà 0,66 €/km précisés sur le devis.",
   "url": "https://www.mg-events35.com/dj-mariage-loire-atlantique",
   "areaServed": [
     { "@type": "City", "name": "Nantes" },
@@ -190,8 +190,8 @@ export default function DJMariageLoireAtlantique() {
               </h2>
               <p className="text-[#888] leading-relaxed mb-5">
                 Vous cherchez un <strong className="text-white">DJ animateur pour votre mariage en Loire-Atlantique (44)</strong> ?
-                MG Events Animation est basé à <strong className="text-white">Redon (35)</strong>, aux portes du 44 :
-                les secteurs du 44 situés dans un rayon approximatif de 100 km autour de Redon relèvent de notre zone habituelle —{' '}
+                MG Events Animation est basé à <strong className="text-white">Bains-sur-Oust (35)</strong>, près de Redon, aux portes du 44 :
+                les secteurs du 44 situés dans un rayon approximatif de 100 km autour de Bains-sur-Oust relèvent de notre zone habituelle —{' '}
                 <span className="text-[#c9a227]">Saint-Nazaire, Guérande, La Baule, Nantes</span>, mais aussi{' '}
                 <span className="text-[#c9a227]">Pornichet, Le Croisic, Pornic, Clisson, Ancenis, Vertou, Rezé,
                 Orvault, Carquefou, Châteaubriant</span> et le vignoble nantais.
@@ -336,7 +336,7 @@ export default function DJMariageLoireAtlantique() {
             <p className="text-sm text-[#e8e8ea] leading-relaxed">
               <span className="text-[#c9a227] font-semibold">*&nbsp;Frais de déplacement</span> — Tarifs incluant
               jusqu&apos;à <strong className="text-white">100&nbsp;km aller-retour</strong> au départ de
-              Redon&nbsp;(35). Au-delà, <strong className="text-white">0,66&nbsp;€/km</strong> supplémentaire,
+              Bains-sur-Oust&nbsp;(35). Au-delà, <strong className="text-white">0,66&nbsp;€/km</strong> supplémentaire,
               précisé sur le devis.
             </p>
           </div>
@@ -387,7 +387,7 @@ export default function DJMariageLoireAtlantique() {
           <div className="max-w-3xl mx-auto mb-6 rounded-lg border border-[#c9a227]/40 bg-[#1a1a2e] px-5 py-4">
             <p className="text-sm text-[#e8e8ea] leading-relaxed">
               <span className="text-[#c9a227] font-semibold">Frais de déplacement</span> — Les forfaits incluent
-              jusqu&apos;à <strong className="text-white">100 km aller-retour</strong> au départ de Redon (35).
+              jusqu&apos;à <strong className="text-white">100 km aller-retour</strong> au départ de Bains-sur-Oust (35).
               Au-delà, <strong className="text-white">0,66 €/km</strong> supplémentaire, précisé sur le devis. Aucun
               département n&apos;est couvert en totalité sans frais : le calcul se fait sur la distance réelle
               jusqu&apos;à votre lieu de réception.
@@ -545,7 +545,7 @@ export default function DJMariageLoireAtlantique() {
             DJ Mariage dans les <span className="text-[#c9a227]">villes de Loire-Atlantique</span>
           </h2>
           <p className="text-[#888] text-center mb-5 max-w-2xl mx-auto">
-            Nos pages dédiées aux principales villes du 44. Seuls les secteurs situés dans un rayon approximatif de 100 km autour de Redon relèvent de notre zone habituelle — le département n&apos;est pas couvert en totalité.
+            Nos pages dédiées aux principales villes du 44. Seuls les secteurs situés dans un rayon approximatif de 100 km autour de Bains-sur-Oust relèvent de notre zone habituelle — le département n&apos;est pas couvert en totalité.
           </p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
             <Link href="/dj-mariage/nantes" className="card-dark p-4 text-center group hover:border-[#c9a227]/40 transition-colors">

@@ -115,7 +115,7 @@ export default async function VenuePage({ params }: { params: Promise<{ lieu: st
             </span>
             <span className="card-dark px-3 py-1.5 inline-flex items-center gap-1.5 text-[#aaa]">
               <Car size={14} className="text-[#c9a227]" />
-              Environ {venue.distanceFromRedonKm} km de Redon
+              Environ {venue.distanceFromRedonKm} km de Bains-sur-Oust
             </span>
           </div>
           <p className="text-lg text-[#aaa] leading-relaxed mb-5">{venue.intro}</p>

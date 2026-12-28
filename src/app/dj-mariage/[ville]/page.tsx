@@ -30,8 +30,8 @@ export async function generateMetadata({ params }: { params: Promise<{ ville: st
   // ni à un déplacement inclus : la description par défaut le dit explicitement.
   const defaultDescription =
     city.zone === 'prioritaire'
-      ? `DJ animateur mariage à ${city.name} (${city.departmentCode}) — Avis 5★, formules dès 1300€ TTC. Basés ${city.distanceFromRedonKm ? `à Redon (35), à ~${city.distanceFromRedonKm} km` : 'dans le pays de Redon'}. Devis gratuit sous 24h ✓`
-      : `DJ animateur mariage à ${city.name} (${city.departmentCode}) — formules dès 1300€ TTC. Basés à Redon (35), à ~${city.distanceFromRedonKm} km : intervention sur étude, frais de route précisés sur le devis.`;
+      ? `DJ animateur mariage à ${city.name} (${city.departmentCode}) — Avis 5★, formules dès 1300€ TTC. Basés ${city.distanceFromRedonKm ? `à Bains-sur-Oust (35), à ~${city.distanceFromRedonKm} km` : 'à Bains-sur-Oust, tout près'}. Devis gratuit sous 24h ✓`
+      : `DJ animateur mariage à ${city.name} (${city.departmentCode}) — formules dès 1300€ TTC. Basés à Bains-sur-Oust (35), à ~${city.distanceFromRedonKm} km : sur étude, frais de route indiqués au devis.`;
 
   return {
     title: city.metaTitle ?? `DJ ${city.name.length > 9 ? '' : '& Animation '}Mariage ${city.name} · Avis 5★ · Dès 1300€`,
@@ -80,15 +80,15 @@ function generateCityFaqs(city: City) {
   return [
     {
       question: `Quel est le prix d'un DJ mariage à ${city.name} ?`,
-      answer: `Nos formules DJ mariage à ${city.name} démarrent à 1300€ TTC (formule Éclat d'Amour) et vont jusqu'à 1790€ TTC (formule Conte de Fées avec photobooth). Ces tarifs incluent l'installation et le démontage, ainsi que le déplacement jusqu'à 100 km aller-retour au départ de Redon (35). ${TRAVEL_RULE.exactDistance} Au-delà de 100 km aller-retour, les kilomètres supplémentaires sont facturés 0,66 €/km et indiqués clairement sur le devis${
-        prioritaire ? '.' : ` — ${city.name} se situant à environ ${city.distanceFromRedonKm} km de Redon, des frais de route s'ajoutent au prix de la formule.`
+      answer: `Nos formules DJ mariage à ${city.name} démarrent à 1300€ TTC (formule Éclat d'Amour) et vont jusqu'à 1790€ TTC (formule Conte de Fées avec photobooth). Ces tarifs incluent l'installation et le démontage, ainsi que le déplacement jusqu'à 100 km aller-retour au départ de Bains-sur-Oust (35). ${TRAVEL_RULE.exactDistance} Au-delà de 100 km aller-retour, les kilomètres supplémentaires sont facturés 0,66 €/km et indiqués clairement sur le devis${
+        prioritaire ? '.' : ` — ${city.name} se situant à environ ${city.distanceFromRedonKm} km de Bains-sur-Oust, des frais de route s'ajoutent au prix de la formule.`
       }`,
     },
     {
       question: `Vous déplacez-vous à ${city.name} et ses environs ?`,
       answer: prioritaire
-        ? `Oui. ${city.distanceFromRedonKm ? `${city.name} se situe à environ ${city.distanceFromRedonKm} km de Redon (35), où nous sommes basés` : 'Nous sommes installés à Bains-sur-Oust, commune voisine de Redon'} : c'est notre secteur d'intervention habituel. Nous intervenons également dans les communes environnantes : ${city.nearbyCommunes.join(', ')}. ${TRAVEL_RULE.exactDistance} Les forfaits incluent jusqu'à 100 km aller-retour au départ de Redon ; au-delà, les kilomètres supplémentaires sont facturés 0,66 €/km et figurent sur le devis.`
-        : `MG Events est basé à Redon (35), à environ ${city.distanceFromRedonKm} km de ${city.name}. Ce secteur se situe en dehors de notre zone d'intervention habituelle : une prestation à ${city.name} ou dans les communes voisines (${city.nearbyCommunes.slice(0, 6).join(', ')}) est étudiée au cas par cas selon la date, la formule retenue et les contraintes logistiques. ${TRAVEL_RULE.exactDistance} Les frais de déplacement — et si nécessaire d'hébergement — sont indiqués clairement sur le devis.`,
+        ? `Oui. ${city.distanceFromRedonKm ? `${city.name} se situe à environ ${city.distanceFromRedonKm} km de Bains-sur-Oust (35), près de Redon, où nous sommes basés` : 'Nous sommes installés à Bains-sur-Oust, commune voisine de Redon'} : c'est notre secteur d'intervention habituel. Nous intervenons également dans les communes environnantes : ${city.nearbyCommunes.join(', ')}. ${TRAVEL_RULE.exactDistance} Les forfaits incluent jusqu'à 100 km aller-retour au départ de Bains-sur-Oust ; au-delà, les kilomètres supplémentaires sont facturés 0,66 €/km et figurent sur le devis.`
+        : `MG Events est basé à Bains-sur-Oust (35), près de Redon, à environ ${city.distanceFromRedonKm} km de ${city.name}. Ce secteur se situe en dehors de notre zone d'intervention habituelle : une prestation à ${city.name} ou dans les communes voisines (${city.nearbyCommunes.slice(0, 6).join(', ')}) est étudiée au cas par cas selon la date, la formule retenue et les contraintes logistiques. ${TRAVEL_RULE.exactDistance} Les frais de déplacement — et si nécessaire d'hébergement — sont indiqués clairement sur le devis.`,
     },
     {
       question: 'Proposez-vous la sonorisation de cérémonie laïque ?',
@@ -268,7 +268,7 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
                 {city.zone === 'prioritaire' ? (
                   <>
                     {' '}{city.distanceFromRedonKm ? (
-                      <>MG Events Animation est basé à <strong className="text-white">Redon (35)</strong>, à environ {city.distanceFromRedonKm} km de {city.name}</>
+                      <>MG Events Animation est basé à <strong className="text-white">Bains-sur-Oust (35)</strong>, près de Redon, à environ {city.distanceFromRedonKm} km de {city.name}</>
                     ) : (
                       <>MG Events Animation est installé à <strong className="text-white">Bains-sur-Oust</strong>, commune voisine de Redon</>
                     )} : vous êtes dans notre secteur d&apos;intervention
@@ -277,7 +277,7 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
                   </>
                 ) : (
                   <>
-                    {' '}MG Events Animation est basé à <strong className="text-white">Redon (35)</strong>, à environ{' '}
+                    {' '}MG Events Animation est basé à <strong className="text-white">Bains-sur-Oust (35)</strong>, près de Redon, à environ{' '}
                     {city.distanceFromRedonKm} km de {city.name}. Ce secteur se situe en dehors de notre zone
                     d&apos;intervention habituelle : une prestation y est <strong className="text-white">étudiée au cas
                     par cas</strong>, selon la date, la formule retenue et les contraintes de déplacement. Les frais
@@ -391,10 +391,10 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
             <p className="text-sm text-[#e8e8ea] leading-relaxed">
               <span className="text-[#c9a227] font-semibold">*&nbsp;Frais de déplacement</span> — Tarifs incluant
               jusqu&apos;à <strong className="text-white">100&nbsp;km aller-retour</strong> au départ de
-              Redon&nbsp;(35), la distance exacte étant calculée selon l&apos;adresse du lieu de réception. Au-delà,{' '}
+              Bains-sur-Oust&nbsp;(35), la distance exacte étant calculée selon l&apos;adresse du lieu de réception. Au-delà,{' '}
               <strong className="text-white">0,66&nbsp;€/km</strong> supplémentaire, précisé sur le devis.
               {city.zone === 'etendue' && (
-                <> {city.name} étant à environ {city.distanceFromRedonKm}&nbsp;km de Redon, des frais de route
+                <> {city.name} étant à environ {city.distanceFromRedonKm}&nbsp;km de Bains-sur-Oust, des frais de route
                 s&apos;appliquent et sont chiffrés avec vous avant toute réservation.</>
               )}
             </p>
@@ -531,10 +531,10 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
             DJ Mariage à <span className="text-[#c9a227]">{city.name}</span> et environs
           </h2>
           <p className="text-[#888] text-center mb-5 max-w-3xl mx-auto">
-            MG Events est basé à <strong className="text-white">Redon (35)</strong> et intervient prioritairement dans
-            un rayon approximatif de 100 km autour de Redon.
+            MG Events est basé à <strong className="text-white">Bains-sur-Oust (35)</strong>, près de Redon, et intervient prioritairement dans
+            un rayon approximatif de 100 km autour de Bains-sur-Oust.
             {city.distanceFromRedonKm > 0 && (
-              <> {city.name} se situe à environ <strong className="text-white">{city.distanceFromRedonKm} km</strong> de notre base.</>
+              <> {city.name} se situe à environ <strong className="text-white">{city.distanceFromRedonKm} km</strong> de notre base de Bains-sur-Oust.</>
             )}
           </p>
 
@@ -543,7 +543,7 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
             <p className="text-sm text-[#e8e8ea] leading-relaxed">
               <span className="text-[#c9a227] font-semibold">Frais de déplacement</span> —{' '}
               <strong className="text-white">Les forfaits incluent jusqu&apos;à 100 km aller-retour</strong> au départ
-              de Redon&nbsp;(35). La distance exacte est calculée selon l&apos;adresse du lieu de réception. Au-delà,
+              de Bains-sur-Oust&nbsp;(35). La distance exacte est calculée selon l&apos;adresse du lieu de réception. Au-delà,
               les kilomètres supplémentaires sont facturés{' '}
               <strong className="text-white">0,66&nbsp;€/km</strong> et indiqués clairement sur le devis.
             </p>
@@ -571,7 +571,7 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
             <div className="card-dark p-6 mt-6">
               <h3 className="text-[#c9a227] font-medium mb-4 flex items-center gap-2">
                 <MapPin size={18} />
-                Notre secteur d&apos;intervention habituel, autour de Redon
+                Notre secteur d&apos;intervention habituel, autour de Bains-sur-Oust
               </h3>
               <div className="flex flex-wrap gap-2">
                 {getPriorityCities()
@@ -687,7 +687,7 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
             Nous intervenons aussi dans les départements voisins
           </h2>
           <p className="text-[#888] text-center mb-5 max-w-2xl mx-auto text-sm">
-            Secteur habituel : secteurs de l&apos;Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Redon (35) — jamais un département entier. Au-delà, la prestation est étudiée au cas par cas
+            Secteur habituel : secteurs de l&apos;Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Bains-sur-Oust (35) — jamais un département entier. Au-delà, la prestation est étudiée au cas par cas
             et les frais de déplacement sont précisés sur le devis.
           </p>
           <div className="flex flex-wrap justify-center gap-4">

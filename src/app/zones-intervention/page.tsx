@@ -13,21 +13,21 @@ export const metadata: Metadata = {
   // Intention "zone d'intervention / déplacement" — volontairement PAS "DJ mariage Bretagne",
   // qui reste réservé à /dj-mariage-bretagne.
   title: 'Zones d\'intervention : où nous nous déplaçons',
-  description: 'Basés à Redon (35), nous animons dans un rayon d\'environ 100 km : 35, 44 et 56. Forfaits incluant 100 km aller-retour, puis 0,66 €/km.',
+  description: 'Basés à Bains-sur-Oust (35), près de Redon, nous animons à environ 100 km à la ronde (35, 44, 56). Forfaits : 100 km aller-retour inclus.',
   alternates: {
     canonical: 'https://www.mg-events35.com/zones-intervention',
   },
   openGraph: {
     images: ['https://www.mg-events35.com/images/og-default.jpg'],
     title: 'Nos zones d\'intervention et nos frais de déplacement',
-    description: 'Basés à Redon (35) : secteurs de l\'Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan dans un rayon approximatif de 100 km. Au-delà : sur étude et sur devis.',
+    description: 'Basés à Bains-sur-Oust (35), près de Redon : secteurs de l\'Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan dans un rayon approximatif de 100 km. Au-delà : sur étude et sur devis.',
     url: 'https://www.mg-events35.com/zones-intervention',
   },
 };
 
-// Départements ordonnés par proximité réelle avec Redon (35).
+// Départements ordonnés par proximité réelle avec Bains-sur-Oust (35).
 // Recentrage géo juillet 2026 : Finistère (29) et Mayenne (53) retirés
-// (trop loin de Redon) — ne plus les réintroduire ici.
+// (trop loin de Bains-sur-Oust) — ne plus les réintroduire ici.
 const departments = [
   { name: 'Morbihan', code: '56', slug: 'morbihan' },
   { name: 'Loire-Atlantique', code: '44', slug: 'loire-atlantique' },
@@ -73,15 +73,15 @@ export default function ZonesIntervention() {
             Nos zones <span className="text-[#c9a227]">d&apos;intervention</span>
           </h1>
           <p className="text-xl text-[#aaa] max-w-3xl mb-4">
-            MG Events Animation est basé à <strong className="text-white">Redon (35)</strong> et intervient
+            MG Events Animation est basé à <strong className="text-white">Bains-sur-Oust (35)</strong>, près de Redon, et intervient
             prioritairement dans les <strong className="text-white">secteurs de l&apos;Ille-et-Vilaine, de la
-            Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Redon</strong>.
+            Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Bains-sur-Oust</strong>.
             Aucun de ces départements n&apos;est couvert dans sa totalité.
           </p>
           <p className="text-[#888] max-w-3xl mb-6">
             Attention à ne pas confondre les deux notions : ce rayon approximatif de 100 km est notre{' '}
             <em>zone commerciale</em>. Côté tarif, <strong className="text-white">les forfaits incluent jusqu&apos;à
-            100 km aller-retour</strong> au départ de Redon (soit environ 50 km aller et 50 km retour). La distance
+            100 km aller-retour</strong> au départ de Bains-sur-Oust (soit environ 50 km aller et 50 km retour). La distance
             exacte est calculée selon l&apos;adresse du lieu de réception ; au-delà, les kilomètres supplémentaires
             sont facturés <strong className="text-white">0,66 €/km</strong> et indiqués clairement sur le devis.
           </p>
@@ -112,10 +112,10 @@ export default function ZonesIntervention() {
             <p className="text-[#aaa] max-w-3xl mb-5">
               MG Events intervient principalement dans les <strong className="text-white">secteurs de
               l&apos;Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km
-              autour de Redon (35)</strong> — et non dans ces départements en totalité. C&apos;est là que nous animons
+              autour de Bains-sur-Oust (35)</strong> — et non dans ces départements en totalité. C&apos;est là que nous animons
               le plus grand nombre de mariages, que nous connaissons le mieux les salles et les prestataires, et que
               nous sommes le plus réactifs. Les distances ci-dessous sont des distances routières approximatives
-              depuis Redon, données à titre indicatif : la distance retenue au devis est toujours celle de
+              depuis Bains-sur-Oust, données à titre indicatif : la distance retenue au devis est toujours celle de
               l&apos;adresse exacte du lieu de réception.
             </p>
 
@@ -133,7 +133,7 @@ export default function ZonesIntervention() {
                     </span>
                   </span>
                   <span className="text-[#666] text-xs shrink-0">
-                    {city.distanceFromRedonKm === 0 ? 'notre base' : `~${city.distanceFromRedonKm} km`}
+                    {city.distanceFromRedonKm === 0 ? 'tout près de chez nous' : `~${city.distanceFromRedonKm} km`}
                   </span>
                 </Link>
               ))}
@@ -171,7 +171,7 @@ export default function ZonesIntervention() {
                   100 km aller-retour
                 </p>
                 <p className="text-[#aaa] text-sm leading-relaxed">
-                  Au départ de Redon (35), soit environ 50 km à l&apos;aller et 50 km au retour. Ce n&apos;est pas un
+                  Au départ de Bains-sur-Oust (35), soit environ 50 km à l&apos;aller et 50 km au retour. Ce n&apos;est pas un
                   rayon de 100 km : c&apos;est bien le trajet total aller-retour. La distance exacte est calculée
                   selon l&apos;adresse du lieu de réception — aucune ville n&apos;est comprise d&apos;office.
                 </p>
@@ -187,7 +187,7 @@ export default function ZonesIntervention() {
             </div>
             <p className="text-[#888] text-sm mt-6">
               Aucun département n&apos;est couvert en totalité, ni comme zone habituelle, ni au forfait de base : le
-              calcul se fait toujours sur la distance réelle entre Redon et l&apos;adresse de votre lieu de réception.
+              calcul se fait toujours sur la distance réelle entre Bains-sur-Oust et l&apos;adresse de votre lieu de réception.
             </p>
           </div>
         </div>
@@ -210,7 +210,7 @@ export default function ZonesIntervention() {
               secteurs, mais un déplacement reste possible quand le projet s&apos;y prête.
             </p>
             <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-2 text-[#888] text-sm mb-5 max-w-3xl">
-              {['la date et la disponibilité', 'la formule retenue', 'la distance réelle depuis Redon', 'les horaires de début et de fin', 'les contraintes logistiques et l\'accès à la salle', 'l\'éventuel besoin d\'hébergement de l\'équipe'].map((critere) => (
+              {['la date et la disponibilité', 'la formule retenue', 'la distance réelle depuis Bains-sur-Oust', 'les horaires de début et de fin', 'les contraintes logistiques et l\'accès à la salle', 'l\'éventuel besoin d\'hébergement de l\'équipe'].map((critere) => (
                 <li key={critere} className="flex items-start gap-2">
                   <span className="text-[#c9a227] mt-0.5">•</span>
                   {critere}
@@ -218,7 +218,7 @@ export default function ZonesIntervention() {
               ))}
             </ul>
 
-            <p className="text-[#888] text-sm mb-4">Secteurs concernés (distance routière approximative depuis Redon) :</p>
+            <p className="text-[#888] text-sm mb-4">Secteurs concernés (distance routière approximative depuis Bains-sur-Oust) :</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {getExtendedCities().map((city) => (
                 <Link
@@ -247,7 +247,7 @@ export default function ZonesIntervention() {
             Nos pages <span className="text-[#c9a227]">par département</span>
           </h2>
           <p className="text-[#888] text-center mb-6 max-w-2xl mx-auto text-sm">
-            Les départements sont classés par proximité réelle avec Redon. « Secteurs proches » signifie qu&apos;une
+            Les départements sont classés par proximité réelle avec Bains-sur-Oust. « Secteurs proches » signifie qu&apos;une
             partie seulement du département se situe dans le rayon approximatif de 100 km — jamais le département
             entier.
           </p>
@@ -345,7 +345,7 @@ export default function ZonesIntervention() {
           </h2>
           <p className="text-[#888] text-center mb-5 max-w-2xl mx-auto">
             Des pages approfondies avec contenu local, salles et FAQ spécifiques — en priorité les villes de notre
-            rayon approximatif de 100 km autour de Redon.
+            rayon approximatif de 100 km autour de Bains-sur-Oust.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             {getPriorityCities()

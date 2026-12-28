@@ -58,7 +58,7 @@ const faqs = [
   {
     question: "Jusqu'où vous déplacez-vous pour les soirées d'entreprise ?",
     answer:
-      "Nous sommes basés à Redon (35) et intervenons prioritairement dans les secteurs de l'Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Redon : Vannes, Rennes, Nantes, Saint-Nazaire, Ploërmel et leurs environs. Les forfaits incluent 100 km aller-retour au départ de Redon ; au-delà, 0,66 €/km, précisé sur le devis. Pour un lieu plus éloigné, la prestation est étudiée au cas par cas.",
+      "Nous sommes basés à Bains-sur-Oust (35), près de Redon, et intervenons prioritairement dans les secteurs de l'Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Bains-sur-Oust : Vannes, Rennes, Nantes, Saint-Nazaire, Ploërmel et leurs environs. Les forfaits incluent 100 km aller-retour au départ de Bains-sur-Oust ; au-delà, 0,66 €/km, précisé sur le devis. Pour un lieu plus éloigné, la prestation est étudiée au cas par cas.",
   },
   {
     question: "Comment se passe la préparation d'une soirée d'entreprise ?",
@@ -75,7 +75,7 @@ const serviceSchema = {
   description:
     "Animation professionnelle de soirées d'entreprise en Bretagne : sonorisation, éclairage, animations interactives AnimaJet, photobooth personnalisé au logo. Formules de 800€ à 1600€.",
   provider: organizationRef,
-  areaServed: "Secteurs de l'Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Redon (35). Au-delà : sur étude et sur devis.",
+  areaServed: "Secteurs de l'Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Bains-sur-Oust (35). Au-delà : sur étude et sur devis.",
   offers: formules.map((f) => ({
     '@type': 'Offer',
     name: `Formule ${f.name}`,
@@ -263,8 +263,8 @@ export default function DjSoireeEntreprisePage() {
           Soirées d&apos;entreprise <span className="text-[#c9a227]">autour de Redon</span>
         </SectionTitle>
         <p className="text-[#888] mb-6">
-          Basés à Redon (35), nous animons vos événements d&apos;entreprise prioritairement dans un rayon approximatif
-          de 100 km. Les forfaits incluent jusqu&apos;à 100 km aller-retour au départ de Redon, la distance exacte étant calculée selon l&apos;adresse du lieu de réception ; au-delà,
+          Basés à Bains-sur-Oust (35), près de Redon, nous animons vos événements d&apos;entreprise prioritairement dans un rayon approximatif
+          de 100 km. Les forfaits incluent jusqu&apos;à 100 km aller-retour au départ de Bains-sur-Oust, la distance exacte étant calculée selon l&apos;adresse du lieu de réception ; au-delà,
           0,66 €/km, précisé sur le devis.
         </p>
         <div className="flex flex-wrap gap-3">
