@@ -53,15 +53,16 @@ export interface City {
   // template dynamique fournit les valeurs par défaut.
   metaTitle?: string;
   metaDescription?: string;
-  // Contenu SEO unique par ville
-  seoDescription: string; // 2-3 paragraphes uniques sur les mariages dans cette ville
-  localHighlights: string[]; // Points forts locaux (3-4 bullet points)
+  // Textes locaux. Absents pour les villes rédigées dans data/villesLocales.ts
+  seoDescription?: string;
+  localHighlights?: string[];
   nearbyCommunes: string[];
   weddingVenues: {
     nom: string;
     ville: string;
     type: string;
     description?: string; // Description du lieu
+    lien?: string; // page du site consacrée à ce lieu
   }[];
   testimonials: {
     author: string;
@@ -95,38 +96,10 @@ export const cities: City[] = [
     metaTitle: 'DJ & Animation Mariage Rennes · Avis 5★ · Dès 1300€',
     metaDescription:
       'DJ et animation mariage à Rennes (35) : soirée sur-mesure, quiz et blind test AnimaJet, photobooth. Avis 5★, formules dès 1300€ TTC. Devis gratuit sous 24h ✓',
-    seoDescription: `Rennes, capitale de la Bretagne, est la métropole de référence pour les mariages haut de gamme dans le Grand Ouest. Avec son patrimoine historique, son accessibilité exceptionnelle (TGV Paris-Rennes en 1h25) et une offre de domaines et châteaux parmi les plus denses de France, la métropole rennaise séduit chaque année des centaines de couples de toute la région — et au-delà.
-
-Chercher un DJ mariage à Rennes, c'est chercher quelqu'un qui connaît vraiment le territoire. Les salles ont chacune leurs contraintes acoustiques : la pierre apparente du Manoir de la Begaudière réverbère différemment des volumes contemporains du Florian. Le Domaine de Cicé-Blossac, à Bruz, avec son golf 18 trous et ses jardins à la française, est l'un des lieux les plus prisés du 35 — et nous y avons animé de nombreuses soirées. Chaque fois, nous arrivons avec une installation adaptée à l'espace, jamais du matériel "générique".
-
-L'offre de lieux de réception autour de Rennes est remarquable : châteaux Renaissance des Marches de Bretagne, manoirs du pays rennais cachés dans les vallons, domaines champêtres de la forêt de Rennes, salles contemporaines en périphérie de la métropole. Le Château de Montmuran (classé Monument Historique), le Domaine de Tizé à Thorigné-Fouillard avec ses étangs, ou encore le Château du Bois Guy à Parigné dans son écrin de forêt privée — chaque lieu raconte une histoire différente et mérite une animation à sa hauteur.
-
-Rennes, c'est aussi une ville vivante avec une scène culturelle forte. Les couples rennais ont souvent des attentes musicales éclectiques : electro, rock alternatif, variété française, bretonne revisitée, hits des 80s et 90s... Notre répertoire couvre tous ces univers. Et avec notre expérience de 25 ans en discothèque, nous savons lire une piste de danse et adapter la programmation en temps réel — pas seulement suivre une playlist figée.
-
-Notre plateforme AnimaJet, que nous avons conçue et développée nous-mêmes, ajoute une dimension participative à votre mariage à Rennes : quiz interactif en direct, photos mystère partagées sur grand écran, blind test live, roue de la destinée... Des animations qui font vraiment partie du souvenir du mariage.
-
-Au-delà de la soirée dansante, nous proposons la sonorisation de cérémonie laïque (à 180€), idéale pour les cérémonies en extérieur au Domaine de Cicé-Blossac ou dans les jardins des manoirs rennais. Deux techniciens dédiés, retransmission en direct des musiques que vous avez choisies, sonorisation discrète mais puissante.
-
-Avec 25 ans d'expérience de DJ, nous avons constitué un réseau de partenaires de confiance dans la métropole : photographes, vidéastes, wedding planners, traiteurs. Cette connaissance de l'écosystème local garantit une coordination parfaite le jour J, et souvent des recommandations croisées qui facilitent l'organisation.
-
-Concrètement, un mariage rennais avec MG Events, c'est : un rendez-vous de préparation personnalisé pour construire votre programme musical et le timing de votre soirée, une coordination avec votre traiteur et votre photographe, une animation élégante et sur mesure de la cérémonie laïque à la soirée dansante — avec cet équilibre musical entre les générations qui est notre marque de fabrique depuis plus de 25 ans. Le vin d'honneur en musique douce, le repas en fond sonore élégant, puis l'explosion de la piste de danse : chaque moment de votre journée est pensé. Quel budget pour un DJ mariage à Rennes ? Nos formules démarrent à 1300€ TTC (formule Éclat d'Amour), 1590€ pour la formule Rêve en Blanc, et 1790€ pour la formule Conte de Fées incluant le photobooth vintage TSF. Des tarifs transparents, sans surprise : les forfaits incluent jusqu'à 100 km aller-retour au départ de Bains-sur-Oust (35), et les kilomètres supplémentaires éventuels sont facturés 0,66 €/km, indiqués noir sur blanc sur votre devis.`,
-    localHighlights: [
-      'Capitale bretonne : le plus grand choix de domaines, châteaux et manoirs de la région',
-      'TGV Paris-Rennes en 1h25 — accessibilité maximale pour vos invités nationaux',
-      'Tradition bretonne intégrée : sets fest-noz revisités sur demande',
-      'Réseau partenaires premium : photographes, traiteurs, fleuristes rennais recommandés',
-      'À 45 min de Fougères, Vitré, Saint-Malo — idéal pour un mariage en Ille-et-Vilaine',
-    ],
     nearbyCommunes: ['Cesson-Sévigné', 'Bruz', 'Chantepie', 'Saint-Jacques-de-la-Lande', 'Pacé', 'Betton', 'Saint-Grégoire', 'Vezin-le-Coquet', 'Le Rheu', 'Montfort-sur-Meu', 'Acigné', 'Chartres-de-Bretagne', 'Thorigné-Fouillard', 'Vern-sur-Seiche', 'Corps-Nuds', 'Noyal-sur-Vilaine', 'Liffré'],
     weddingVenues: [
-      { nom: 'Domaine de Cicé-Blossac', ville: 'Bruz', type: 'Domaine & Golf', description: 'Golf 18 trous et jardins à la française — le lieu le plus demandé du 35' },
-      { nom: 'Manoir de la Begaudière', ville: 'Rennes', type: 'Manoir XVIIe', description: 'Manoir historique avec parc arboré en plein cœur de Rennes' },
-      { nom: 'Château du Bois Guy', ville: 'Parigné', type: 'Château', description: 'Château romantique avec étang et forêt privée, 45 min de Rennes' },
-      { nom: 'Domaine de Tizé', ville: 'Thorigné-Fouillard', type: 'Domaine', description: 'Domaine avec étangs et espaces verts à 15 min du centre de Rennes' },
-      { nom: 'Château de Montmuran', ville: 'Les Iffs', type: 'Château historique', description: 'Château médiéval classé Monument Historique, 30 min de Rennes' },
-      { nom: 'Le Florian', ville: 'Rennes', type: 'Salle de réception', description: 'Grande capacité, équipements modernes, parking — pour les grands mariages' },
-      { nom: 'Manoir du Plessis', ville: 'Cesson-Sévigné', type: 'Manoir & Jardins', description: 'Manoir de caractère à 10 min de Rennes, cadre intime et verdoyant' },
-      { nom: 'Château de la Ballue', ville: 'Bazouges-la-Pérouse', type: 'Château historique', description: 'Château du XVIIe avec jardins labyrinthiques à la française, 45 min de Rennes' },
+      { nom: 'Domaine de Cicé-Blossac', ville: 'Bruz', type: 'Domaine & golf' },
+      { nom: 'Château du Bois Guy', ville: 'Parigné', type: 'Château' },
     ],
     testimonials: [
       { author: 'Morane & Kevin', text: "Merci à Guillaume et Laurence pour leur superbe prestation à notre mariage à Rennes ! Les invités ont été conquis et ont enflammé le dancefloor toute la nuit.", venue: 'Domaine de Cicé-Blossac' },
@@ -255,26 +228,10 @@ En tant que DJ mariage expérimenté à Vitré, nous apprécions particulièreme
     population: '10 000',
     distanceFromRedonKm: 0,
     zone: 'prioritaire',
-    seoDescription: `Redon, au confluent de la Vilaine et de l'Oust, est une ville d'eau au patrimoine fluvial unique en Bretagne. L'ancienne abbaye bénédictine Saint-Sauveur, le port de plaisance et les quais bordés de maisons d'armateurs créent une atmosphère paisible et romantique. Cette position de carrefour, aux confins de trois départements (Ille-et-Vilaine, Morbihan, Loire-Atlantique), en fait un lieu de réception idéal pour rassembler famille et amis de toute la région.
-
-Le pays de Redon offre un cadre bucolique préservé avec ses marais, ses prairies et ses chemins de halage le long des canaux de Bretagne. Les domaines locaux, souvent d'anciennes propriétés de négociants en sel ou en vin, combinent élégance discrète et tarifs plus accessibles que sur la côte. C'est l'endroit parfait pour un mariage champêtre authentique dans un cadre de châteaux, domaines et demeures de caractère, loin de l'agitation des grandes villes.
-
-Installés à Bains-sur-Oust, commune voisine de Redon, nous jouons ici à domicile. Notre connaissance intime du territoire, des salles de réception et des prestataires locaux nous permet de vous accompagner avec une expertise de proximité inégalée. Nous intervenons régulièrement à Redon, Allaire, Saint-Nicolas-de-Redon, Guémené-Penfao, Pipriac, Grand-Fougeray et dans tous les villages alentour. La distance exacte est calculée selon l'adresse du lieu de réception : les forfaits incluent jusqu'à 100 km aller-retour au départ de Bains-sur-Oust, et les kilomètres supplémentaires éventuels sont facturés 0,66 €/km, indiqués sur le devis.
-
-AnimaJet, que nous avons conçu et développé, permet à vos invités de jouer depuis leur téléphone : quiz en direct, blind test, partage de photos sur grand écran et roue de la destinée. Des animations qui fédèrent toutes les générations. Avec 25 ans d'expérience DJ, de la cérémonie laïque à la soirée dansante, nous vous garantissons une animation élégante et sur mesure, avec une coordination parfaite avec vos autres prestataires.`,
-    localHighlights: [
-      'Notre base : nous sommes installés à Bains-sur-Oust, commune voisine de Redon',
-      'Carrefour de 3 départements (35, 56, 44) : idéal pour rassembler vos invités',
-      'Cadre fluvial unique avec canaux, marais et chemins de halage préservés',
-      'Tarifs des domaines plus accessibles que sur la côte, cadre authentique garanti',
-    ],
     nearbyCommunes: ['Guichen', 'Bain-de-Bretagne', 'Grand-Fougeray', 'Pipriac', 'Saint-Nicolas-de-Redon', 'Allaire', 'Bains-sur-Oust', 'Guémené-Penfao', 'Herbignac', 'La Chapelle-de-Brain', 'Malansac', 'Saint-Just'],
     weddingVenues: [
-      { nom: 'Abbaye Saint-Sauveur', ville: 'Redon', type: 'Lieu historique', description: 'Abbaye bénédictine du IXe siècle avec cloître roman' },
-      { nom: 'Domaine de la Vilaine', ville: 'Redon', type: 'Domaine', description: 'Propriété au bord de la Vilaine avec parc arboré' },
-      { nom: 'Manoir de la Molière', ville: 'Allaire', type: 'Manoir & Étang', description: 'Manoir entouré d\'étangs, cadre romantique préservé' },
-      { nom: 'Domaine du Bois d\'Amont', ville: 'Saint-Nicolas-de-Redon', type: 'Domaine champêtre', description: 'Domaine champêtre avec prairie et grange rénovée' },
-      { nom: 'La Ferme de la Bouvardière', ville: 'Pipriac', type: 'Ferme de caractère', description: 'Ferme bretonne rénovée avec salle de réception en pierres' },
+      { nom: 'Manoir de la Perdrilais', ville: 'Pipriac', type: 'Manoir avec gîtes', lien: '/lieux-reception-bretagne/manoir-de-la-perdrilais-pipriac' },
+      { nom: 'Les Chalets de l’Oust', ville: 'Quelneuc', type: 'Salle et chalets' },
     ],
     testimonials: [
       { author: 'Claire & Antoine', text: "Superbe prestation pour notre mariage au bord de la Vilaine. Guillaume et Laurence ont créé une ambiance parfaite du vin d'honneur jusqu'à la fermeture. Merci MG Events !" },
@@ -477,32 +434,11 @@ Notre connaissance du territoire guérandais nous permet de vous conseiller sur 
     population: '55 000',
     distanceFromRedonKm: 70,
     zone: 'prioritaire',
-    seoDescription: `Vannes, porte d'entrée du Golfe du Morbihan, est l'une des destinations de mariage les plus prisées de Bretagne Sud. Ses remparts fleuris, ses maisons à colombages, son port de plaisance et la "petite mer" aux 40 îles composent un décor romantique unique. Chercher un DJ mariage à Vannes, c'est chercher un professionnel qui connaît vraiment le territoire, ses domaines face au Golfe et l'exigence d'une clientèle habituée aux belles réceptions.
-
-La région vannetaise regorge de lieux d'exception. Le Domaine de Rochevilaine à Billiers, les châteaux et manoirs d'Arradon, de Séné et de la presqu'île de Rhuys, les domaines du pays de Vannes accueillent des mariages dans des cadres à couper le souffle. La lumière du Golfe, changeante au fil des marées, garantit des photos inoubliables — et une animation mariage à Vannes à la hauteur de ces décors.
-
-En tant que DJ animateur à Vannes, notre rôle va bien au-delà de la musique. Nous orchestrons toute l'animation de votre soirée : prise de parole au micro avec justesse, coordination des temps forts (entrée des mariés, discours, jeux, ouverture de bal), lecture de la piste de danse en temps réel grâce à 25 ans d'expérience en discothèque. Un vrai animateur de soirée qui fédère vos invités de 7 à 77 ans, sans jamais forcer l'ambiance.
-
-Notre prestation comprend une sonorisation professionnelle haut de gamme, calibrée pour chaque moment — fond sonore feutré pendant le repas, son puissant et maîtrisé pour enflammer le dancefloor — et un éclairage sur mesure adapté à votre salle (lyres, wash LED, effets). La sonorisation de mariage à Vannes doit composer avec des lieux variés : terrasses ventées face au Golfe, salles en pierre à l'acoustique délicate, domaines en extérieur. Notre matériel et notre installation s'adaptent à chaque configuration.
-
-DJ Morbihan de proximité, nous intervenons régulièrement à Vannes et dans le Morbihan Sud et Centre : Auray, Ploërmel, Pontivy, Locminé, Sarzeau, le Golfe et la presqu'île de Rhuys. Vannes est à une heure environ de notre base de Bains-sur-Oust, ce qui fait de nous un partenaire naturel pour l'animation mariage dans le secteur vannetais.
-
-Notre plateforme AnimaJet, que nous avons conçue et développée nous-mêmes, ajoute une dimension participative rare : quiz interactif en direct, photo mystère sur grand écran, blind test live, partage de photos. Au-delà de la soirée dansante, nous proposons la sonorisation de cérémonie laïque (180€) avec deux techniciens dédiés, idéale pour les cérémonies en extérieur face au Golfe. Quel budget pour un DJ mariage à Vannes ? Nos formules démarrent à 1300€ TTC (Éclat d'Amour), 1590€ (Rêve en Blanc) et 1790€ (Conte de Fées avec photobooth vintage). Tarifs transparents : les forfaits incluent jusqu'à 100 km aller-retour au départ de Bains-sur-Oust (35), et au-delà les kilomètres supplémentaires sont facturés 0,66 €/km, précisés sur le devis.`,
-    localHighlights: [
-      'Golfe du Morbihan : "petite mer" aux paysages féeriques et domaines face à l\'eau',
-      'Domaines face au Golfe avec couchers de soleil spectaculaires',
-      'Centre médiéval préservé pour cérémonie civile à la mairie',
-      'Sonorisation adaptée aux terrasses ventées et salles en pierre du Golfe',
-      'DJ Morbihan de proximité : Auray, Lorient, Ploërmel, Pontivy',
-    ],
     nearbyCommunes: ['Arradon', 'Séné', 'Theix-Noyalo', 'Ploeren', 'Plescop', 'Saint-Avé', 'Meucon', 'Sarzeau', 'Baden', 'Le Bono', 'Elven', 'Grand-Champ'],
     weddingVenues: [
-      { nom: 'Domaine de Rochevilaine', ville: 'Billiers', type: 'Domaine vue mer', description: 'Relais & Châteaux avec spa et falaises face à l\'océan' },
-      { nom: 'Château de Kerlarec', ville: 'Arradon', type: 'Château', description: 'Château romantique avec vue panoramique sur le Golfe' },
-      { nom: 'Manoir de Kerhuel', ville: 'Pluneret', type: 'Manoir', description: 'Manoir breton authentique avec parc et étang' },
-      { nom: 'Château de Suscinio', ville: 'Sarzeau', type: 'Château ducal', description: 'Château médiéval face aux marais de la presqu\'île de Rhuys' },
-      { nom: 'Domaine de Kerguéhennec', ville: 'Bignan', type: 'Domaine & Parc', description: 'Château classique avec parc de sculptures, 30 min de Vannes' },
-      { nom: 'Île-aux-Moines', ville: 'Golfe du Morbihan', type: 'Réception sur île', description: 'Réception insulaire accessible en bateau, cadre exceptionnel' },
+      { nom: 'Domaine de Rochevilaine', ville: 'Billiers', type: 'Domaine vue mer' },
+      { nom: 'Domaine du Liziec', ville: 'Vannes', type: 'Hôtel & orangerie' },
+      { nom: 'Domaine Le Mezo', ville: 'Ploeren', type: 'Château & parc' },
     ],
     testimonials: [
       { author: 'Anaïs & Romain', text: "Mariage magique dans le Golfe du Morbihan. L'ambiance créée par MG Events était exceptionnelle, un vrai DJ animateur qui a fait danser tout le monde !" },
@@ -672,26 +608,11 @@ Notre expérience de DJ mariage à La Trinité-sur-Mer et dans le pays d'Auray n
     population: '10 000',
     distanceFromRedonKm: 40,
     zone: 'prioritaire',
-    seoDescription: `Ploërmel, cœur historique du centre Bretagne aux portes de la forêt de Brocéliande, offre aux couples un cadre de mariage entre légende arthurienne et nature préservée. Sa vieille ville médiévale — maisons à pans de bois, horloge astronomique, vitraux de l'église Saint-Armel — et la proximité immédiate du Lac au Duc, le plus grand plan d'eau intérieur du Morbihan, en font une destination de réception aussi romantique qu'authentique.
-
-Le pays de Ploërmel concentre quelques-uns des lieux les plus emblématiques de Bretagne intérieure. Le Château de Josselin, forteresse médiévale dominant l'Oust à un quart d'heure, compte parmi les plus beaux décors de mariage de la région. Les rives boisées du Lac au Duc, le golf et les domaines de Taupont et Loyat, ou encore les manoirs nichés en lisière de Brocéliande proposent des cadres variés — du château de caractère à la réception champêtre face à l'eau.
-
-DJ mariage à Ploërmel, c'est savoir composer avec ces lieux singuliers : l'acoustique des grandes salles de château, les contraintes des réceptions en extérieur au bord du lac, l'ambiance intimiste des domaines de campagne. Ploërmel se situe à environ 40 km de notre base. La distance exacte est calculée selon l'adresse du lieu de réception. Les forfaits incluent jusqu'à 100 km aller-retour ; les kilomètres supplémentaires sont facturés 0,66 €/km. Nous intervenons également à Josselin, Malestroit, Guer, Mauron et La Gacilly.
-
-Au-delà de la soirée dansante, nous adaptons nos animations à l'esprit du lieu : sets variété et hits internationaux pour faire danser toutes les générations, touches de musique bretonne et fest-noz revisité chères au centre Bretagne, et notre plateforme AnimaJet (quiz interactif, photo mystère, blind test live) pour une réception participative. Avec 25 ans d'expérience derrière les platines, nous lisons la piste de danse et adaptons la programmation en temps réel.
-
-DJ à Ploërmel, on ne fait pas que des mariages : anniversaires de 30, 40 ou 50 ans, fêtes de famille et soirées privées en salle des fêtes ou en longère autour du Lac au Duc font aussi partie de nos prestations, avec le même matériel et les mêmes jeux interactifs.`,
-    localHighlights: [
-      'Lac au Duc : plus grand plan d\'eau du Morbihan, cadre nature pour réceptions au bord de l\'eau',
-      'Château de Josselin à 15 min : décor médiéval d\'exception sur l\'Oust',
-      'Aux portes de Brocéliande : l\'imaginaire arthurien pour un mariage féérique',
-      'À environ 40 km de notre base de Bains-sur-Oust : l\'un de nos secteurs d\'intervention les plus proches',
-    ],
     nearbyCommunes: ['Josselin', 'Taupont', 'Loyat', 'Campénéac', 'Guer', 'Malestroit', 'Mauron', 'La Gacilly', 'Guégon'],
     weddingVenues: [
-      { nom: 'Château de Josselin', ville: 'Josselin', type: 'Château médiéval', description: 'Forteresse classée dominant l\'Oust, l\'un des plus beaux châteaux de Bretagne' },
-      { nom: 'Le Roi Arthur', ville: 'Ploërmel', type: 'Hôtel & Golf', description: 'Hôtel-spa et golf au bord du Lac au Duc, réceptions face à l\'eau' },
-      { nom: 'Château de Crévy', ville: 'La Chapelle-Caro', type: 'Château', description: 'Château de caractère et parc à proximité de Malestroit' },
+      { nom: 'Le Roi Arthur', ville: 'Ploërmel', type: 'Hôtel & golf, Lac au Duc' },
+      { nom: 'Château Ville Voisin', ville: 'Augan', type: 'Château' },
+      { nom: 'Manoir de la Fresnaye', ville: 'Réminiac', type: 'Manoir' },
     ],
     testimonials: [
       { author: 'Anaïs & Gwendal', text: "Mariage magique au bord du Lac au Duc à Ploërmel. Guillaume a su faire danser nos invités de 7 à 77 ans, merci MG Events !" },

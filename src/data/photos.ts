@@ -37,6 +37,11 @@ export const photos = {
   plouegat: p('platines-plafond-bois-plouegat-moysan-2025', 'Plouégat-Moysan', 'Salle au plafond de bois vue depuis les platines'),
   club: p('scene-club-sportif-rieux-2026', 'Rieux', 'Grande scène éclairée pour la soirée d’un club sportif'),
   carentoir: p('scene-turquoise-carentoir-2025', 'Carentoir', 'Scène éclairée en turquoise pour une soirée'),
+  stVincentTables: p('longues-tables-dorees-saint-vincent-sur-oust', 'Saint-Vincent-sur-Oust', 'Longues tables dressées face à la scène éclairée'),
+  stVincentRegie: p('regie-doree-saint-vincent-sur-oust', 'Saint-Vincent-sur-Oust', 'Régie DJ, totems dorés et projecteurs vintage'),
+  brucTables: p('longues-tables-violet-bruc-sur-aff-2024', 'Bruc-sur-Aff', 'Salle à haute charpente éclairée en violet, tables dressées'),
+  nivillacPlatines: p('salle-magenta-platines-nivillac-2024', 'Nivillac', 'Salle blanche éclairée en magenta, vue depuis les platines'),
+  pluherlin: p('anniversaire-dj-booth-pluherlin-2024', 'Pluherlin', 'Régie DJ lumineuse et chiffres géants 18 et 20'),
   neon: p('neon-photobooth-saint-jean-la-poterie-2026', 'Saint-Jean-la-Poterie', 'Photobooth et son néon lumineux'),
 } as const;
 
@@ -44,10 +49,10 @@ const P = photos;
 
 /** Photos prises dans la ville ou, le plus souvent, dans son secteur. */
 export const photosParVille: Record<string, Photo[]> = {
-  redon: [P.rieux, P.bruc, P.nivillac, P.loheac],
+  redon: [P.bruc, P.rieux, P.nivillac, P.loheac],
   ploermel: [P.taupontTables, P.lizio, P.josselin, P.taupontMur],
-  rennes: [P.plelan, P.bouexiere, P.guignenTable, P.loheac],
-  vannes: [P.josselin, P.nivillac, P.carnac, P.rieux],
+  rennes: [P.bouexiere, P.plelan, P.guignenTable, P.loheac],
+  vannes: [P.carnac, P.pluherlin, P.josselin, P.lizio],
   auray: [P.carnac, P.josselin, P.taupontRegie, P.lizio],
   'la-trinite-sur-mer': [P.carnac, P.lizio, P.nivillac, P.josselin],
   lorient: [P.carnac, P.taupontRegie, P.josselin, P.taupontTables],

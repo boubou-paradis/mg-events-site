@@ -9,6 +9,8 @@ import { organizationRef } from '@/lib/schema';
 import PhotosPrestations from '@/components/PhotosPrestations';
 import { photosParVille, photosParDepartement } from '@/data/photos';
 import Faq from '@/components/Faq';
+import { villesLocales } from '@/data/villesLocales';
+import { SoireesLocales, TrajetLocal } from '@/components/VilleLocale';
 
 // Génération statique de toutes les pages ville
 export async function generateStaticParams() {
@@ -202,8 +204,9 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
     notFound();
   }
 
-  const faqs = generateCityFaqs(city);
-  const toutesFaqs = [...faqs, ...musicFaqs];
+  // Villes rédigées à la main : contenu propre, sans les blocs communs à toutes les pages.
+  const local = villesLocales[city.slug];
+  const toutesFaqs = local ? local.faqs : [...generateCityFaqs(city), ...musicFaqs];
   const photosVille = photosParVille[city.slug] ?? photosParDepartement.bretagne;
   const breadcrumbSchema = generateBreadcrumbSchema(city);
   const serviceSchema = generateServiceSchema(city);
@@ -261,8 +264,14 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
                 DJ Mariage <span className="text-[#c9a227]">{city.name}</span>
               </h1>
               <h2 className="text-xl text-[#aaa] mb-6">
-                Votre animation de mariage à {city.name} et ses environs
+                {local ? local.sousTitre : <>Votre animation de mariage à {city.name} et ses environs</>}
               </h2>
+              {local ? (
+                local.intro.map((texte) => (
+                  <p key={texte} className="text-[#aaa] leading-relaxed mb-5">{texte}</p>
+                ))
+              ) : (
+              <>
               <p className="text-[#888] leading-relaxed mb-5">
                 Vous cherchez un <strong className="text-white">DJ pour votre mariage à {city.name}</strong> ?
                 {city.zone === 'prioritaire' ? (
@@ -291,6 +300,8 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
                 grâce à <span className="text-[#c9a227]">AnimaJet</span>, la plateforme que nous avons conçue et développée, un photobooth vintage,
                 et des effets spectaculaires (fumée lourde, étincelles froides certifiées CE).
               </p>
+              </>
+              )}
               <div className="flex flex-wrap gap-4">
                 <Link href="/#contact" className="btn-gold inline-flex items-center gap-2">
                   <Mail size={18} />
@@ -318,6 +329,10 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
         </div>
       </section>
 
+      {local ? (
+        <SoireesLocales contenu={local} />
+      ) : (
+      <>
       {/* Photos réelles du secteur */}
       <PhotosPrestations
         photos={photosVille}
@@ -331,7 +346,7 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
             Se marier à <span className="text-[#c9a227]">{city.name}</span>&nbsp;: notre expertise locale
           </h2>
           <div className="prose prose-invert deux-colonnes max-w-none">
-            {city.seoDescription.split('\n\n').map((paragraph, index) => (
+            {city.seoDescription?.split('\n\n').map((paragraph, index) => (
               <p key={index} className="text-[#aaa] leading-relaxed mb-4">
                 {paragraph}
               </p>
@@ -345,7 +360,7 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
               Pourquoi choisir {city.name} pour votre mariage ?
             </h3>
             <ul className="grid lg:grid-cols-2 gap-3">
-              {city.localHighlights.map((highlight, index) => (
+              {city.localHighlights?.map((highlight, index) => (
                 <li key={index} className="flex items-start gap-3 text-[#aaa]">
                   <Check size={18} className="text-[#c9a227] shrink-0 mt-1" />
                   <span>{highlight}</span>
@@ -355,6 +370,9 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
           </div>
         </div>
       </section>
+
+      </>
+      )}
 
       {/* Formules */}
       <section className="py-10 bg-[#0a0a0a]">
@@ -402,6 +420,8 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
         </div>
       </section>
 
+      {!local && (
+      <>
       {/* Services inclus */}
       <section className="py-10 bg-[#141414]">
         <div className="max-w-7xl mx-auto px-6">
@@ -441,6 +461,8 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
           </div>
         </div>
       </section>
+      </>
+      )}
 
       {/* Animations signature */}
       <section className="py-10 bg-[#0a0a0a]">
@@ -501,7 +523,7 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
         <section className="py-10 bg-[#0a0a0a]">
           <div className="max-w-7xl mx-auto px-6">
             <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-4">
-              Lieux de mariage populaires à <span className="text-[#c9a227]">{city.name}</span>
+              {local ? 'Où se marier près de' : 'Lieux de mariage populaires à'} <span className="text-[#c9a227]">{city.name}</span>
             </h2>
             <p className="text-[#888] text-center mb-6 max-w-3xl mx-auto">
               Quelques <strong className="text-white">lieux de réception</strong> pour un mariage à {city.name} et aux alentours.
@@ -514,7 +536,7 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
                     <MapPin size={18} className="text-[#c9a227]" />
                   </div>
                   <div>
-                    <h3 className="text-white font-medium text-sm">{lieu.nom}</h3>
+                    <h3 className="text-white font-medium text-sm">{lieu.lien ? <Link href={lieu.lien} className="underline hover:text-[#c9a227]">{lieu.nom}</Link> : lieu.nom}</h3>
                     <p className="text-[#888] text-xs">{lieu.ville} • {lieu.type}</p>
                   </div>
                 </div>
@@ -524,6 +546,10 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
         </section>
       )}
 
+      {local ? (
+        <TrajetLocal ville={city.name} contenu={local} />
+      ) : (
+      <>
       {/* Zones d'intervention & frais de déplacement */}
       <section className="py-10 bg-[#0a0a0a]">
         <div className="max-w-7xl mx-auto px-6">
@@ -597,6 +623,8 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
           )}
         </div>
       </section>
+      </>
+      )}
 
       {/* Témoignages */}
       {city.testimonials.length > 0 && (
