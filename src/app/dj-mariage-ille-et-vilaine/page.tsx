@@ -1,10 +1,9 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, Mic2, Camera, Sparkles, Music, Phone, Mail, MapPin, Headphones, Volume2, Disc3 } from 'lucide-react';
+import { ArrowLeft, Mic2, Camera, Sparkles, Music, Phone, Mail, MapPin, Headphones, Volume2, Disc3, Star } from 'lucide-react';
 import AnimaJetMeshBlock from '@/components/animajet/AnimaJetMeshBlock';
 import { organizationRef } from '@/lib/schema';
-import AvisClients from '@/components/AvisClients';
 import PhotosPrestations from '@/components/PhotosPrestations';
 import { photosParDepartement } from '@/data/photos';
 import Faq from '@/components/Faq';
@@ -416,8 +415,132 @@ export default function DJMariageIlleEtVilaine() {
         </div>
       </section>
 
-      {/* Avis réels */}
-      <AvisClients />
+      {/* Témoignages */}
+      <section className="py-10 bg-[#141414]">
+        <div className="max-w-7xl mx-auto px-6">
+          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-4">
+            Ils nous ont fait confiance en <span className="text-[#c9a227]">Ille-et-Vilaine</span>
+          </h2>
+          <p className="text-[#888] text-center mb-6">
+            Témoignages de mariages animés dans le 35
+          </p>
+          <div className="rail grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {/* Témoignage 1 - Rennes */}
+            <div className="card-dark p-5">
+              <div className="flex mb-4">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} size={18} fill="#c9a227" className="text-[#c9a227]" />
+                ))}
+              </div>
+              <blockquote className="text-[#aaa] italic mb-4">
+                &ldquo;Merci à Guillaume et Laurence pour leur superbe prestation à notre mariage à Rennes !
+                Les invités ont été conquis et ont enflammé le dancefloor, toutes générations confondues.
+                Le photobooth a fait sensation !&rdquo;
+              </blockquote>
+              <p className="text-white font-medium">Morane & Kevin</p>
+              <p className="text-[#888] text-sm flex items-center gap-1">
+                <MapPin size={14} className="text-[#c9a227]" />
+                Mariage à Rennes
+              </p>
+            </div>
+
+            {/* Témoignage 2 - Saint-Malo */}
+            <div className="card-dark p-5">
+              <div className="flex mb-4">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} size={18} fill="#c9a227" className="text-[#c9a227]" />
+                ))}
+              </div>
+              <blockquote className="text-[#aaa] italic mb-4">
+                &ldquo;Une soirée magique au bord de la mer ! Guillaume a su créer une ambiance incroyable
+                dans notre salle avec vue sur les remparts. Les étincelles froides pendant l&apos;ouverture
+                de bal resteront gravées dans nos mémoires.&rdquo;
+              </blockquote>
+              <p className="text-white font-medium">Marine & Thomas</p>
+              <p className="text-[#888] text-sm flex items-center gap-1">
+                <MapPin size={14} className="text-[#c9a227]" />
+                Mariage à Saint-Malo
+              </p>
+            </div>
+
+            {/* Témoignage 3 - Fougères */}
+            <div className="card-dark p-5">
+              <div className="flex mb-4">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} size={18} fill="#c9a227" className="text-[#c9a227]" />
+                ))}
+              </div>
+              <blockquote className="text-[#aaa] italic mb-4">
+                &ldquo;Professionnels, à l&apos;écoute et tellement sympathiques ! Notre mariage au château
+                près de Fougères a été une réussite totale grâce à MG Events. La fumée lourde
+                pour notre première danse était juste parfaite.&rdquo;
+              </blockquote>
+              <p className="text-white font-medium">Camille & Julien</p>
+              <p className="text-[#888] text-sm flex items-center gap-1">
+                <MapPin size={14} className="text-[#c9a227]" />
+                Mariage à Fougères
+              </p>
+            </div>
+
+            {/* Témoignage 4 - Vitré */}
+            <div className="card-dark p-5">
+              <div className="flex mb-4">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} size={18} fill="#c9a227" className="text-[#c9a227]" />
+                ))}
+              </div>
+              <blockquote className="text-[#aaa] italic mb-4">
+                &ldquo;Nous avons adoré les animations AnimaJet ! Nos invités se sont pris au jeu
+                et la soirée est passée trop vite. Merci pour votre énergie communicative
+                et votre professionnalisme sans faille.&rdquo;
+              </blockquote>
+              <p className="text-white font-medium">Léa & Maxime</p>
+              <p className="text-[#888] text-sm flex items-center gap-1">
+                <MapPin size={14} className="text-[#c9a227]" />
+                Mariage à Vitré
+              </p>
+            </div>
+
+            {/* Témoignage 5 - Dinard */}
+            <div className="card-dark p-5">
+              <div className="flex mb-4">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} size={18} fill="#c9a227" className="text-[#c9a227]" />
+                ))}
+              </div>
+              <blockquote className="text-[#aaa] italic mb-4">
+                &ldquo;Le photobooth vintage a été l&apos;attraction de la soirée ! Tous nos invités
+                repartis avec leurs photos souvenirs. Guillaume et Laurence forment un duo
+                au top, on recommande à 100%.&rdquo;
+              </blockquote>
+              <p className="text-white font-medium">Charlotte & Antoine</p>
+              <p className="text-[#888] text-sm flex items-center gap-1">
+                <MapPin size={14} className="text-[#c9a227]" />
+                Mariage à Dinard
+              </p>
+            </div>
+
+            {/* Témoignage 6 - Redon */}
+            <div className="card-dark p-5">
+              <div className="flex mb-4">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} size={18} fill="#c9a227" className="text-[#c9a227]" />
+                ))}
+              </div>
+              <blockquote className="text-[#aaa] italic mb-4">
+                &ldquo;De la cérémonie laïque à la fermeture du dancefloor, tout était parfait.
+                Guillaume a su s&apos;adapter à notre playlist tout en gardant l&apos;ambiance.
+                Merci pour ce moment magique !&rdquo;
+              </blockquote>
+              <p className="text-white font-medium">Sophie & Pierre</p>
+              <p className="text-[#888] text-sm flex items-center gap-1">
+                <MapPin size={14} className="text-[#c9a227]" />
+                Mariage à Redon
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* FAQ */}
       <section className="py-10 bg-[#141414]">

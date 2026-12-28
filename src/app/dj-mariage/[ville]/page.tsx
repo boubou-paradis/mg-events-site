@@ -598,6 +598,41 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
         </div>
       </section>
 
+      {/* Témoignages */}
+      {city.testimonials.length > 0 && (
+        <section className="py-10 bg-[#141414]">
+          <div className="max-w-7xl mx-auto px-6">
+            <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-4">
+              Ils nous ont fait confiance à <span className="text-[#c9a227]">{city.name}</span>
+            </h2>
+            <p className="text-[#888] text-center mb-6">
+              Témoignages de mariages animés à {city.name} et environs
+            </p>
+            <div className="rail grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {city.testimonials.map((testimonial, index) => (
+                <div key={index} className="card-dark p-5">
+                  <div className="flex mb-4">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} size={18} fill="#c9a227" className="text-[#c9a227]" />
+                    ))}
+                  </div>
+                  <blockquote className="text-[#aaa] italic mb-4">
+                    &ldquo;{testimonial.text}&rdquo;
+                  </blockquote>
+                  <p className="text-white font-medium">{testimonial.author}</p>
+                  {testimonial.venue && (
+                    <p className="text-[#888] text-sm flex items-center gap-1">
+                      <MapPin size={14} className="text-[#c9a227]" />
+                      {testimonial.venue}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* FAQ */}
       <section className="py-10 bg-[#141414]">
         <div className="max-w-7xl mx-auto px-6">

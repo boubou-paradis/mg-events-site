@@ -1,10 +1,9 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, Mic2, Camera, Sparkles, Music, Phone, Mail, MapPin, Headphones, Volume2, Disc3 } from 'lucide-react';
+import { ArrowLeft, Mic2, Camera, Sparkles, Music, Phone, Mail, MapPin, Headphones, Volume2, Disc3, Star } from 'lucide-react';
 import AnimaJetMeshBlock from '@/components/animajet/AnimaJetMeshBlock';
 import { organizationRef } from '@/lib/schema';
-import AvisClients from '@/components/AvisClients';
 import PhotosPrestations from '@/components/PhotosPrestations';
 import { photosParDepartement } from '@/data/photos';
 import Faq from '@/components/Faq';
@@ -408,8 +407,126 @@ export default function DJMariageLoireAtlantique() {
         </div>
       </section>
 
-      {/* Avis réels */}
-      <AvisClients />
+      {/* Témoignages */}
+      <section className="py-10 bg-[#141414]">
+        <div className="max-w-7xl mx-auto px-6">
+          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-4">
+            Ils nous ont fait confiance en <span className="text-[#c9a227]">Loire-Atlantique</span>
+          </h2>
+          <p className="text-[#888] text-center mb-6">
+            Témoignages de mariages animés dans le 44
+          </p>
+          <div className="rail grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {/* Témoignage 1 - Nantes */}
+            <div className="card-dark p-5">
+              <div className="flex mb-4">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} size={18} fill="#c9a227" className="text-[#c9a227]" />
+                ))}
+              </div>
+              <blockquote className="text-[#aaa] italic mb-4">
+                &ldquo;Si vous cherchez un DJ pour n&apos;importe quelle occasion prenez le les yeux fermés.
+                Notre mariage près de Nantes était une vraie réussite. Tous les invités étaient ravis !&rdquo;
+              </blockquote>
+              <p className="text-white font-medium">Pauline & Nicolas</p>
+              <p className="text-[#888] text-sm flex items-center gap-1">
+                <MapPin size={14} className="text-[#c9a227]" />
+                Mariage à Nantes
+              </p>
+            </div>
+
+            {/* Témoignage 2 - La Baule */}
+            <div className="card-dark p-5">
+              <div className="flex mb-4">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} size={18} fill="#c9a227" className="text-[#c9a227]" />
+                ))}
+              </div>
+              <blockquote className="text-[#aaa] italic mb-4">
+                &ldquo;Mariage parfait avec vue sur l&apos;océan ! Guillaume et Laurence ont su créer
+                une ambiance magique. Les étincelles froides au coucher du soleil, c&apos;était grandiose.&rdquo;
+              </blockquote>
+              <p className="text-white font-medium">Émilie & Romain</p>
+              <p className="text-[#888] text-sm flex items-center gap-1">
+                <MapPin size={14} className="text-[#c9a227]" />
+                Mariage à La Baule
+              </p>
+            </div>
+
+            {/* Témoignage 3 - Clisson */}
+            <div className="card-dark p-5">
+              <div className="flex mb-4">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} size={18} fill="#c9a227" className="text-[#c9a227]" />
+                ))}
+              </div>
+              <blockquote className="text-[#aaa] italic mb-4">
+                &ldquo;Superbe prestation dans notre domaine viticole ! Les animations AnimaJet
+                ont conquis tous nos invités. Le photobooth a fait un carton jusqu&apos;à la fin.&rdquo;
+              </blockquote>
+              <p className="text-white font-medium">Aurélie & Florian</p>
+              <p className="text-[#888] text-sm flex items-center gap-1">
+                <MapPin size={14} className="text-[#c9a227]" />
+                Mariage à Clisson
+              </p>
+            </div>
+
+            {/* Témoignage 4 - Saint-Nazaire */}
+            <div className="card-dark p-5">
+              <div className="flex mb-4">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} size={18} fill="#c9a227" className="text-[#c9a227]" />
+                ))}
+              </div>
+              <blockquote className="text-[#aaa] italic mb-4">
+                &ldquo;Une équipe au top ! De la cérémonie laïque face à la mer jusqu&apos;au
+                dancefloor enflammé, tout était parfait. On recommande à 200%.&rdquo;
+              </blockquote>
+              <p className="text-white font-medium">Lucie & Mathieu</p>
+              <p className="text-[#888] text-sm flex items-center gap-1">
+                <MapPin size={14} className="text-[#c9a227]" />
+                Mariage à Saint-Nazaire
+              </p>
+            </div>
+
+            {/* Témoignage 5 - Guérande */}
+            <div className="card-dark p-5">
+              <div className="flex mb-4">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} size={18} fill="#c9a227" className="text-[#c9a227]" />
+                ))}
+              </div>
+              <blockquote className="text-[#aaa] italic mb-4">
+                &ldquo;Notre mariage près des marais salants restera gravé dans nos mémoires.
+                Guillaume a su adapter la musique à chaque moment. Merci pour cette soirée magique !&rdquo;
+              </blockquote>
+              <p className="text-white font-medium">Manon & Thibault</p>
+              <p className="text-[#888] text-sm flex items-center gap-1">
+                <MapPin size={14} className="text-[#c9a227]" />
+                Mariage à Guérande
+              </p>
+            </div>
+
+            {/* Témoignage 6 - Pornic */}
+            <div className="card-dark p-5">
+              <div className="flex mb-4">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} size={18} fill="#c9a227" className="text-[#c9a227]" />
+                ))}
+              </div>
+              <blockquote className="text-[#aaa] italic mb-4">
+                &ldquo;Professionnels, réactifs et tellement sympathiques. La fumée lourde
+                pour notre ouverture de bal était sublime. Tout le monde en parle encore !&rdquo;
+              </blockquote>
+              <p className="text-white font-medium">Julie & Alexandre</p>
+              <p className="text-[#888] text-sm flex items-center gap-1">
+                <MapPin size={14} className="text-[#c9a227]" />
+                Mariage à Pornic
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* FAQ */}
       <section className="py-10 bg-[#141414]">

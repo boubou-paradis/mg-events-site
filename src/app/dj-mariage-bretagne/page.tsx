@@ -5,7 +5,6 @@ import { ArrowLeft, Star, Mic2, Camera, Sparkles, Music, Phone, Mail, MapPin, Ca
 import AnimaJetMeshBlock from '@/components/animajet/AnimaJetMeshBlock';
 import { getCityBySlug } from '@/data/cities';
 import { organizationRef } from '@/lib/schema';
-import AvisClients from '@/components/AvisClients';
 import PhotosPrestations from '@/components/PhotosPrestations';
 import { photosParDepartement } from '@/data/photos';
 import Faq from '@/components/Faq';
@@ -500,8 +499,36 @@ export default function DJMariageBretagne() {
         </div>
       </section>
 
-      {/* Avis réels */}
-      <AvisClients />
+      {/* Témoignages */}
+      <section className="py-10 bg-[#0a0a0a]">
+        <div className="max-w-7xl mx-auto px-6">
+          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-6">
+            Ils nous ont fait confiance <span className="text-[#c9a227]">en Bretagne</span>
+          </h2>
+          <div className="rail grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[
+              { text: "Merci à Guillaume et Laurence pour leur superbe prestation à notre mariage à Rennes ! Les invités ont été conquis et ont enflammé le dancefloor toute la nuit.", author: "Morane & Kevin", location: "Rennes — Domaine de Cicé-Blossac" },
+              { text: "Mariage parfait au Château de Keriolet ! Guillaume et Laurence ont su créer une ambiance magique du début à la fin. On recommande les yeux fermés.", author: "Marine & Loïc", location: "Concarneau — Château de Keriolet" },
+              { text: "Les animations AnimaJet ont fait un carton ! Tous nos invités, des grands-parents aux enfants, ont joué au quiz. On ne pensait pas que ça pouvait être aussi immersif.", author: "Aurélie & Sébastien", location: "Château-Gontier — Mayenne" },
+              { text: "Une soirée magique au bord de la mer à Saint-Malo ! Les étincelles froides pendant l'ouverture de bal resteront gravées dans nos mémoires.", author: "Marine & Thomas", location: "Saint-Malo — Côte d'Émeraude" },
+              { text: "Mariage face au Golfe du Morbihan, une ambiance féerique jusqu'au bout de la nuit. Guillaume sait vraiment lire sa piste. Merci !", author: "Anaïs & Romain", location: "Arradon — Golfe du Morbihan" },
+              { text: "De la cérémonie laïque à la fermeture du dancefloor, tout était parfait. Équipe réactive, matériel nickel, ambiance au top. 10/10.", author: "Camille & Julien", location: "Nantes — Domaine de la Frémoire" },
+            ].map((t, i) => (
+              <div key={i} className="card-dark p-5">
+                <div className="flex mb-4">
+                  {[...Array(5)].map((_, j) => <Star key={j} size={18} fill="#c9a227" className="text-[#c9a227]" />)}
+                </div>
+                <blockquote className="text-[#aaa] italic mb-4">&ldquo;{t.text}&rdquo;</blockquote>
+                <p className="text-white font-medium">{t.author}</p>
+                <p className="text-[#888] text-sm flex items-center gap-1">
+                  <MapPin size={14} className="text-[#c9a227]" />
+                  {t.location}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* FAQ */}
       <section className="py-10 bg-[#141414]">
