@@ -37,7 +37,7 @@ export default function MentionsLegales() {
             <div className="card-dark p-6 space-y-2">
               <p className="text-white font-medium text-lg">MG Events Animation</p>
               <p>Guillaume Morel</p>
-              <p>10 Lan Lande des Couëdies</p>
+              <p>10 La Lande des Couëdies</p>
               <p>35600 Bains-sur-Oust</p>
               <div className="pt-4 border-t border-[#c9a227]/10 mt-4 space-y-2">
                 <p><span className="text-[#888]">SIRET :</span> 499 112 308 00030</p>

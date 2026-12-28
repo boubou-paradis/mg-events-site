@@ -52,7 +52,7 @@ export default function Confidentialite() {
             <div className="card-dark p-6 space-y-2">
               <p className="text-white font-medium">MG Events Animation</p>
               <p>Guillaume Morel</p>
-              <p>10 Lan Lande des Couëdies, 35600 Bains-sur-Oust</p>
+              <p>10 La Lande des Couëdies, 35600 Bains-sur-Oust</p>
               <p>Email : <a href="mailto:mg.events35@gmail.com" className="text-[#c9a227] hover:underline">mg.events35@gmail.com</a></p>
             </div>
           </section>
