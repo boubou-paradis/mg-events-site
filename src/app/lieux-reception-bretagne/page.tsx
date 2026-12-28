@@ -5,7 +5,7 @@ import { ArrowLeft, MapPin, Phone, Mail, Star } from 'lucide-react';
 import { venues } from '@/data/venues';
 
 export const metadata: Metadata = {
-  title: 'Les Plus Beaux Lieux de Réception pour votre Mariage en Bretagne',
+  title: 'Les plus beaux lieux de mariage en Bretagne',
   description: "Châteaux, domaines, manoirs et demeures de caractère pour votre mariage en Bretagne : Ille-et-Vilaine, Morbihan, Loire-Atlantique.",
   keywords: 'lieux réception mariage Bretagne, château mariage Bretagne, domaine mariage Bretagne, manoir mariage Bretagne, salle mariage Bretagne, lieux mariage Ille-et-Vilaine Morbihan',
   alternates: {
@@ -104,7 +104,7 @@ export default function LieuxReceptionBretagne() {
 
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-[#c9a227]/10">
-        <div className="max-w-7xl mx-auto px-6 py-4">
+        <div className="max-w-7xl mx-auto px-6 py-2.5">
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center">
               <Image
@@ -112,7 +112,7 @@ export default function LieuxReceptionBretagne() {
                 alt="MG Events Animation DJ Mariage Bretagne"
                 width={200}
                 height={80}
-                className="h-14 w-auto"
+                className="h-12 w-auto"
               />
             </Link>
             <div className="hidden md:flex items-center gap-6">
@@ -126,10 +126,10 @@ export default function LieuxReceptionBretagne() {
       </header>
 
       {/* Hero */}
-      <section className="relative pt-32 pb-16 overflow-hidden">
+      <section className="relative pt-24 pb-8 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-[#c9a227]/5 to-transparent" />
         <div className="max-w-7xl mx-auto px-6 relative">
-          <Link href="/dj-mariage-bretagne" className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-8">
+          <Link href="/dj-mariage-bretagne" className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-5">
             <ArrowLeft size={16} />
             Retour à nos prestations mariage
           </Link>
@@ -137,7 +137,7 @@ export default function LieuxReceptionBretagne() {
           <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl text-white mb-6">
             Les plus beaux lieux de réception <span className="text-[#c9a227]">pour votre mariage en Bretagne</span>
           </h1>
-          <p className="text-xl text-[#aaa] max-w-3xl mb-8">
+          <p className="text-xl text-[#aaa] max-w-3xl mb-5">
             Châteaux, domaines, manoirs et demeures de caractère — une sélection de{' '}
             <strong className="text-white">{lieuxParDepartement.reduce((acc, d) => acc + d.lieux.length, 0)} lieux</strong>{' '}
             dans les départements où MG Events Animation intervient. Basés à Redon (35), nous couvrons en priorité les secteurs de l&apos;Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un
@@ -183,7 +183,7 @@ export default function LieuxReceptionBretagne() {
             {lieuxParDepartement.map((dept, deptIndex) => (
               <div key={deptIndex}>
                 {/* Header département */}
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
+                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
                   <div>
                     <h2 className="font-[family-name:var(--font-display)] text-2xl text-white">
                       <span className="text-[#c9a227]">{dept.departement}</span>
@@ -240,12 +240,12 @@ export default function LieuxReceptionBretagne() {
       </section>
 
       {/* Pourquoi nous choisir pour ces lieux */}
-      <section className="py-16 bg-[#141414]">
+      <section className="py-10 bg-[#141414]">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-4">
             Pourquoi ces lieux nous font <span className="text-[#c9a227]">confiance</span> ?
           </h2>
-          <p className="text-[#888] text-center mb-12 max-w-3xl mx-auto">
+          <p className="text-[#888] text-center mb-6 max-w-3xl mx-auto">
             Après 25 ans d&apos;expérience, nous avons développé
             une expertise précieuse : comprendre les contraintes acoustiques et logistiques de chaque lieu.
           </p>
@@ -279,12 +279,12 @@ export default function LieuxReceptionBretagne() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 bg-gradient-to-b from-[#141414] to-[#0a0a0a]">
+      <section className="py-12 bg-gradient-to-b from-[#141414] to-[#0a0a0a]">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white mb-6">
             Votre lieu de réception est sur cette liste ?
           </h2>
-          <p className="text-[#888] mb-8">
+          <p className="text-[#888] mb-5">
             Contactez-nous pour confirmer notre disponibilité à votre date et recevoir un devis personnalisé sous 24h.
             Nous connaissons certainement déjà votre salle.
           </p>

@@ -65,7 +65,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/dj-mariage-laval',
-        destination: '/dj-mariage/laval',
+        destination: '/zones-intervention',
         permanent: true,
       },
       // Consolidation SEO juillet 2026 (2e vague) : pages villes autonomes fusionnées
@@ -73,12 +73,12 @@ const nextConfig: NextConfig = {
       // déjà appliquée à Rennes/Laval). Contenu unique migré dans src/data/cities.ts.
       {
         source: '/dj-morlaix',
-        destination: '/dj-mariage/morlaix',
+        destination: '/zones-intervention',
         permanent: true,
       },
       {
         source: '/dj-mariage-quimper',
-        destination: '/dj-mariage/quimper',
+        destination: '/zones-intervention',
         permanent: true,
       },
       // Redirections anciennes URLs (ancien site) vers pages actuelles

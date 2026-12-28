@@ -47,7 +47,7 @@ const faqs = [
 ];
 
 const H2 = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">{children}</h2>
+  <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">{children}</h2>
 );
 
 export default function Article() {
@@ -57,8 +57,8 @@ export default function Article() {
       h1={<>Les <span className="text-[#c9a227]">erreurs à éviter</span> pour l&apos;animation de votre mariage</>}
       plainTitle="Les erreurs à éviter pour l'animation de votre mariage"
       description="Trop de jeux, mauvais timing, micro mal géré : les erreurs d'animation qui plombent un mariage."
-      heroImage="/images/gallery-8.jpg"
-      heroAlt="Invités de mariage sur la piste de danse dans une ambiance réussie"
+      heroImage="/images/prestations/salle-pierre-violette-plelan-le-grand-2024.webp"
+      heroAlt="Salle en pierre et guirlandes éclairée en violet à Plélan-le-Grand"
       date="1 juillet 2026"
       isoDate="2026-07-01"
       readTime="9 min"

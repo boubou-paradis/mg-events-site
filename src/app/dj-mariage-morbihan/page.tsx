@@ -1,9 +1,13 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, Check, Star, Mic2, Camera, Sparkles, Music, Phone, Mail, MapPin, ChevronDown, Headphones, Volume2, Disc3, HelpCircle } from 'lucide-react';
+import { ArrowLeft, Mic2, Camera, Sparkles, Music, Phone, Mail, MapPin, Headphones, Volume2, Disc3 } from 'lucide-react';
 import AnimaJetMeshBlock from '@/components/animajet/AnimaJetMeshBlock';
 import { organizationRef } from '@/lib/schema';
+import AvisClients from '@/components/AvisClients';
+import PhotosPrestations from '@/components/PhotosPrestations';
+import { photosParDepartement } from '@/data/photos';
+import Faq from '@/components/Faq';
 
 export const metadata: Metadata = {
   title: 'DJ Mariage Morbihan (56) · Avis 5★ · Dès 1300€',
@@ -148,7 +152,7 @@ export default function DJMariageMorbihan() {
       />
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-[#c9a227]/10">
-        <div className="max-w-7xl mx-auto px-6 py-4">
+        <div className="max-w-7xl mx-auto px-6 py-2.5">
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center">
               <Image
@@ -156,7 +160,7 @@ export default function DJMariageMorbihan() {
                 alt="MG Events Animation DJ Mariage Bretagne"
                 width={200}
                 height={80}
-                className="h-14 w-auto"
+                className="h-12 w-auto"
               />
             </Link>
             <div className="hidden md:flex items-center gap-6">
@@ -170,33 +174,33 @@ export default function DJMariageMorbihan() {
       </header>
 
       {/* Hero */}
-      <section className="relative pt-32 pb-20 overflow-hidden">
+      <section className="relative pt-24 pb-10 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-[#c9a227]/5 to-transparent" />
         <div className="max-w-7xl mx-auto px-6 relative">
-          <Link href="/" className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-8">
+          <Link href="/" className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-5">
             <ArrowLeft size={16} />
             Retour à l&apos;accueil
           </Link>
 
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-8 items-center">
             <div>
-              <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-6xl text-white mb-6">
+              <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-5xl text-white mb-6">
                 DJ Mariage <span className="text-[#c9a227]">Morbihan</span>
               </h1>
               <h2 className="text-xl text-[#aaa] mb-6">
                 Votre DJ animateur de mariage à Vannes, Ploërmel et Auray
               </h2>
-              <p className="text-[#888] leading-relaxed mb-8">
+              <p className="text-[#888] leading-relaxed mb-5">
                 Votre <strong className="text-white">mariage dans le Morbihan</strong> mérite une animation à la hauteur !
                 MG Events Animation intervient à <span className="text-[#c9a227]">Vannes, Lorient, Pontivy, Auray, Ploërmel, La Trinité-sur-Mer, Carnac, Belle-Île</span>...
               </p>
-              <p className="text-[#888] leading-relaxed mb-8">
+              <p className="text-[#888] leading-relaxed mb-5">
                 Véritable <strong className="text-white">animateur de soirée dans le Morbihan</strong>, nous assurons
                 l&apos;<strong className="text-white">animation mariage dans le 56</strong> de bout en bout :
                 <strong className="text-white"> sonorisation de mariage</strong> professionnelle, éclairage sur mesure,
                 prise de micro et animations interactives pour faire danser toutes les générations.
               </p>
-              <p className="text-[#888] leading-relaxed mb-8">
+              <p className="text-[#888] leading-relaxed mb-5">
                 Avec <strong className="text-white">25 ans d&apos;expérience</strong>,
                 nous transformons votre soirée en un moment inoubliable. Notre force ? Des animations interactives
                 grâce à <span className="text-[#c9a227]">AnimaJet</span>, la plateforme que nous avons conçue et développée, un photobooth vintage,
@@ -216,8 +220,8 @@ export default function DJMariageMorbihan() {
             <div className="relative">
               <div className="aspect-[4/3] rounded-lg overflow-hidden border border-[#c9a227]/20">
                 <Image
-                  src="/images/gallery-2.jpg"
-                  alt="DJ mariage ambiance soirée Morbihan"
+                  src="/images/prestations/voilages-dores-josselin-2025.webp"
+                  alt="Piste de danse éclairée par MG Events à Josselin (Morbihan)"
                   fill
                   className="object-cover"
                 />
@@ -227,16 +231,22 @@ export default function DJMariageMorbihan() {
         </div>
       </section>
 
+      {/* Photos réelles */}
+      <PhotosPrestations
+        photos={photosParDepartement['morbihan']}
+        titre={<>Nos installations <span className="text-[#c9a227]">dans le Morbihan</span></>}
+      />
+
       {/* Points forts */}
-      <section className="py-16 bg-[#0a0a0a]">
+      <section className="py-10 bg-[#0a0a0a]">
         <div className="max-w-7xl mx-auto px-6">
-          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-12">
+          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-6">
             Pourquoi choisir <span className="text-[#c9a227]">MG Events</span> pour votre mariage ?
           </h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="rail grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {pointsForts.map((point, index) => (
-              <div key={index} className="card-dark p-6 text-center">
-                <point.icon size={40} className="text-[#c9a227] mx-auto mb-4" />
+              <div key={index} className="card-dark p-4 text-center">
+                <point.icon size={28} className="text-[#c9a227] mx-auto mb-2" />
                 <h3 className="text-white font-medium mb-2">{point.title}</h3>
                 <p className="text-[#888] text-sm">{point.description}</p>
               </div>
@@ -246,19 +256,19 @@ export default function DJMariageMorbihan() {
       </section>
 
       {/* Experience Musicale */}
-      <section className="py-16 bg-[#141414]">
+      <section className="py-10 bg-[#141414]">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-4">
             DJ Professionnel Depuis 1999 — <span className="text-[#c9a227]">Une Expertise Unique</span>
           </h2>
-          <p className="text-[#888] text-center mb-12 max-w-3xl mx-auto">
+          <p className="text-[#888] text-center mb-6 max-w-3xl mx-auto">
             Avant de devenir <strong className="text-white">DJ animateur de mariage dans le Morbihan</strong>, j&apos;ai passé plus de 25 ans
             à faire vibrer les dancefloors des discothèques bretonnes. Cette expérience me permet de <span className="text-[#c9a227]">lire une piste de danse</span> et d&apos;adapter la musique en temps réel.
           </p>
-          <div className="grid md:grid-cols-3 gap-6 mb-12">
+          <div className="rail grid md:grid-cols-3 gap-4 mb-6">
             {musicStats.map((stat, index) => (
-              <div key={index} className="card-dark p-6 text-center">
-                <stat.icon size={40} className="text-[#c9a227] mx-auto mb-4" />
+              <div key={index} className="card-dark p-4 text-center">
+                <stat.icon size={28} className="text-[#c9a227] mx-auto mb-2" />
                 <div className="text-xl font-[family-name:var(--font-display)] text-white mb-1">
                   <strong>{stat.value}</strong> {stat.label}
                 </div>
@@ -266,21 +276,11 @@ export default function DJMariageMorbihan() {
               </div>
             ))}
           </div>
-          <div className="card-dark p-8">
+          <div className="card-dark p-6">
             <h3 className="font-[family-name:var(--font-display)] text-xl text-white mb-6 text-center">
               Questions sur notre <span className="text-[#c9a227]">animation musicale</span>
             </h3>
-            <div className="space-y-4">
-              {musicFaqs.map((faq, index) => (
-                <div key={index} className="border-b border-[#c9a227]/10 pb-4 last:border-0 last:pb-0">
-                  <h4 className="text-white font-medium mb-2 flex items-start gap-2">
-                    <HelpCircle size={18} className="text-[#c9a227] shrink-0 mt-0.5" />
-                    {faq.question}
-                  </h4>
-                  <p className="text-[#888] text-sm pl-6">{faq.answer}</p>
-                </div>
-              ))}
-            </div>
+            <Faq items={musicFaqs} niveau="h4" />
           </div>
         </div>
         <script
@@ -300,15 +300,15 @@ export default function DJMariageMorbihan() {
       </section>
 
       {/* Formules */}
-      <section className="py-16 bg-[#0a0a0a]">
+      <section className="py-10 bg-[#0a0a0a]">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-4">
             Nos <span className="text-[#c9a227]">formules de mariage</span>
           </h2>
-          <p className="text-[#888] text-center mb-12">
+          <p className="text-[#888] text-center mb-6">
             Des prestations adaptées à vos envies et votre budget
           </p>
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="rail grid md:grid-cols-3 gap-4">
             {formules.map((formule, index) => (
               <div key={index} className={`card-dark p-6 ${formule.popular ? 'border-[#c9a227]/40' : ''}`}>
                 {formule.popular && (
@@ -329,7 +329,7 @@ export default function DJMariageMorbihan() {
             ))}
           </div>
           {/* Note kilométrage — se rapporte à l'astérisque des 3 formules */}
-          <div className="mt-8 rounded-lg border border-[#c9a227]/40 bg-[#1a1a2e] px-5 py-4">
+          <div className="mt-5 rounded-lg border border-[#c9a227]/40 bg-[#1a1a2e] px-5 py-4">
             <p className="text-sm text-[#e8e8ea] leading-relaxed">
               <span className="text-[#c9a227] font-semibold">*&nbsp;Frais de déplacement</span> — Tarifs incluant
               jusqu&apos;à <strong className="text-white">100&nbsp;km aller-retour</strong> au départ de
@@ -337,7 +337,7 @@ export default function DJMariageMorbihan() {
               précisé sur le devis.
             </p>
           </div>
-          <p className="text-[#888] text-center mt-8 text-sm">
+          <p className="text-[#888] text-center mt-5 text-sm">
             <span className="text-[#c9a227] font-medium">Nouveauté</span> — sublimez la sortie des mariés avec notre{' '}
             <Link href="/feu-artifice-jour" className="text-[#c9a227] hover:underline">feu d&apos;artifice de jour</Link>{' '}
             (fumée colorée, 4 couleurs au choix, 180€ TTC)
@@ -346,16 +346,16 @@ export default function DJMariageMorbihan() {
       </section>
 
       {/* Lieux de mariage populaires dans le Morbihan */}
-      <section className="py-16 bg-[#141414]">
+      <section className="py-10 bg-[#141414]">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-4">
             Lieux de mariage populaires dans le <span className="text-[#c9a227]">Morbihan</span>
           </h2>
-          <p className="text-[#888] text-center mb-12 max-w-3xl mx-auto">
+          <p className="text-[#888] text-center mb-6 max-w-3xl mx-auto">
             Nous connaissons parfaitement les plus beaux <strong className="text-white">lieux de réception du 56</strong> :
             domaines face à l&apos;océan, châteaux médiévaux, manoirs et salles avec vue sur le Golfe du Morbihan.
           </p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="rail grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {lieuxMariage56.map((lieu, index) => (
               <div key={index} className="card-dark p-4 flex items-center gap-4">
                 <div className="w-10 h-10 rounded-full bg-[#c9a227]/10 flex items-center justify-center shrink-0">
@@ -368,7 +368,7 @@ export default function DJMariageMorbihan() {
               </div>
             ))}
           </div>
-          <p className="text-[#666] text-sm text-center mt-8">
+          <p className="text-[#666] text-sm text-center mt-5">
             Et bien d&apos;autres lieux : Domaine de Kerbastic, Manoir de Kerazan, Château de Kerlévenan,
             Domaine de la Roche du Theil, Les Jardins de Kerfouler...
           </p>
@@ -376,12 +376,12 @@ export default function DJMariageMorbihan() {
       </section>
 
       {/* Zones d'intervention détaillées */}
-      <section className="py-16 bg-[#0a0a0a]">
+      <section className="py-10 bg-[#0a0a0a]">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-4">
             Les secteurs du <span className="text-[#c9a227]">département 56</span>
           </h2>
-          <div className="max-w-3xl mx-auto mb-12 rounded-lg border border-[#c9a227]/40 bg-[#1a1a2e] px-5 py-4">
+          <div className="max-w-3xl mx-auto mb-6 rounded-lg border border-[#c9a227]/40 bg-[#1a1a2e] px-5 py-4">
             <p className="text-sm text-[#e8e8ea] leading-relaxed">
               <span className="text-[#c9a227] font-semibold">Frais de déplacement</span> — Les forfaits incluent
               jusqu&apos;à <strong className="text-white">100 km aller-retour</strong> au départ de Redon (35).
@@ -407,160 +407,26 @@ export default function DJMariageMorbihan() {
         </div>
       </section>
 
-      {/* Témoignages */}
-      <section className="py-16 bg-[#141414]">
-        <div className="max-w-7xl mx-auto px-6">
-          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-4">
-            Ils nous ont fait confiance dans le <span className="text-[#c9a227]">Morbihan</span>
-          </h2>
-          <p className="text-[#888] text-center mb-12">
-            Témoignages de mariages animés dans le 56
-          </p>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* Témoignage 1 - Vannes */}
-            <div className="card-dark p-6">
-              <div className="flex mb-4">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} size={18} fill="#c9a227" className="text-[#c9a227]" />
-                ))}
-              </div>
-              <blockquote className="text-[#aaa] italic mb-4">
-                &ldquo;Un grand merci pour votre professionnalisme, votre écoute, votre dynamisme !
-                Vous avez su donner à notre mariage à Vannes l&apos;ambiance que nous espérions.
-                Tous nos invités ont adoré !&rdquo;
-              </blockquote>
-              <p className="text-white font-medium">Marie & Julien</p>
-              <p className="text-[#888] text-sm flex items-center gap-1">
-                <MapPin size={14} className="text-[#c9a227]" />
-                Mariage à Vannes
-              </p>
-            </div>
-
-            {/* Témoignage 2 - Rochevilaine */}
-            <div className="card-dark p-6">
-              <div className="flex mb-4">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} size={18} fill="#c9a227" className="text-[#c9a227]" />
-                ))}
-              </div>
-              <blockquote className="text-[#aaa] italic mb-4">
-                &ldquo;Mariage parfait au Domaine de Rochevilaine avec vue sur l&apos;océan !
-                Les étincelles froides au coucher du soleil étaient magiques.
-                Merci pour cette soirée inoubliable.&rdquo;
-              </blockquote>
-              <p className="text-white font-medium">Céline & Arnaud</p>
-              <p className="text-[#888] text-sm flex items-center gap-1">
-                <MapPin size={14} className="text-[#c9a227]" />
-                Domaine de Rochevilaine
-              </p>
-            </div>
-
-            {/* Témoignage 3 - Carnac */}
-            <div className="card-dark p-6">
-              <div className="flex mb-4">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} size={18} fill="#c9a227" className="text-[#c9a227]" />
-                ))}
-              </div>
-              <blockquote className="text-[#aaa] italic mb-4">
-                &ldquo;Notre mariage à Carnac a été une réussite totale grâce à MG Events.
-                Le photobooth vintage a fait un carton jusqu&apos;à la fin de la soirée !
-                On recommande les yeux fermés.&rdquo;
-              </blockquote>
-              <p className="text-white font-medium">Laura & Yannick</p>
-              <p className="text-[#888] text-sm flex items-center gap-1">
-                <MapPin size={14} className="text-[#c9a227]" />
-                Mariage à Carnac
-              </p>
-            </div>
-
-            {/* Témoignage 4 - Lorient */}
-            <div className="card-dark p-6">
-              <div className="flex mb-4">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} size={18} fill="#c9a227" className="text-[#c9a227]" />
-                ))}
-              </div>
-              <blockquote className="text-[#aaa] italic mb-4">
-                &ldquo;Guillaume et Laurence ont su mettre une ambiance de folie à notre mariage
-                près de Lorient. Les animations AnimaJet ont conquis jeunes et moins jeunes.
-                Une équipe au top !&rdquo;
-              </blockquote>
-              <p className="text-white font-medium">Élodie & Kévin</p>
-              <p className="text-[#888] text-sm flex items-center gap-1">
-                <MapPin size={14} className="text-[#c9a227]" />
-                Mariage à Lorient
-              </p>
-            </div>
-
-            {/* Témoignage 5 - Golfe */}
-            <div className="card-dark p-6">
-              <div className="flex mb-4">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} size={18} fill="#c9a227" className="text-[#c9a227]" />
-                ))}
-              </div>
-              <blockquote className="text-[#aaa] italic mb-4">
-                &ldquo;Cérémonie laïque face au Golfe puis soirée enflammée... tout était parfait.
-                La fumée lourde pour notre ouverture de bal restera gravée dans nos mémoires.
-                Merci infiniment !&rdquo;
-              </blockquote>
-              <p className="text-white font-medium">Manon & Bastien</p>
-              <p className="text-[#888] text-sm flex items-center gap-1">
-                <MapPin size={14} className="text-[#c9a227]" />
-                Golfe du Morbihan
-              </p>
-            </div>
-
-            {/* Témoignage 6 - Auray */}
-            <div className="card-dark p-6">
-              <div className="flex mb-4">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} size={18} fill="#c9a227" className="text-[#c9a227]" />
-                ))}
-              </div>
-              <blockquote className="text-[#aaa] italic mb-4">
-                &ldquo;Super prestation pour notre mariage à Auray ! Des vrais professionnels,
-                réactifs et tellement sympathiques. Le dancefloor n&apos;a pas désempli de la soirée.
-                Merci pour tout !&rdquo;
-              </blockquote>
-              <p className="text-white font-medium">Chloé & Maxime</p>
-              <p className="text-[#888] text-sm flex items-center gap-1">
-                <MapPin size={14} className="text-[#c9a227]" />
-                Mariage à Auray
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Avis réels */}
+      <AvisClients />
 
       {/* FAQ */}
-      <section className="py-16 bg-[#141414]">
-        <div className="max-w-4xl mx-auto px-6">
-          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-12">
+      <section className="py-10 bg-[#141414]">
+        <div className="max-w-7xl mx-auto px-6">
+          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-6">
             Questions <span className="text-[#c9a227]">fréquentes</span>
           </h2>
-          <div className="space-y-4">
-            {faqs.map((faq, index) => (
-              <div key={index} className="card-dark p-6">
-                <h3 className="text-white font-medium mb-3 flex items-start gap-3">
-                  <ChevronDown size={20} className="text-[#c9a227] shrink-0 mt-0.5" />
-                  {faq.question}
-                </h3>
-                <p className="text-[#888] ml-8">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
+          <Faq items={faqs} />
         </div>
       </section>
 
       {/* Villes d'intervention en Morbihan */}
-      <section className="py-16 bg-[#141414]">
+      <section className="py-10 bg-[#141414]">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="font-[family-name:var(--font-display)] text-2xl text-white text-center mb-4">
             DJ Mariage dans les <span className="text-[#c9a227]">villes du Morbihan</span>
           </h2>
-          <p className="text-[#888] text-center mb-8 max-w-2xl mx-auto">
+          <p className="text-[#888] text-center mb-5 max-w-2xl mx-auto">
             Nos pages dédiées aux principales villes du 56. Seuls les secteurs situés dans un rayon approximatif de 100 km autour de Redon relèvent de notre zone habituelle ; Lorient se situe au-delà : la prestation y est étudiée au cas par cas.
           </p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
@@ -589,9 +455,9 @@ export default function DJMariageMorbihan() {
       </section>
 
       {/* Autres départements */}
-      <section className="py-16 bg-[#0a0a0a]">
+      <section className="py-10 bg-[#0a0a0a]">
         <div className="max-w-7xl mx-auto px-6">
-          <h2 className="font-[family-name:var(--font-display)] text-2xl text-white text-center mb-8">
+          <h2 className="font-[family-name:var(--font-display)] text-2xl text-white text-center mb-5">
             Nous intervenons aussi dans les départements voisins
           </h2>
           <div className="flex flex-wrap justify-center gap-4">
@@ -612,12 +478,12 @@ export default function DJMariageMorbihan() {
       <AnimaJetMeshBlock cityName="Morbihan" placeLabel="dans le Morbihan" />
 
       {/* CTA Final */}
-      <section className="py-20 bg-gradient-to-b from-[#141414] to-[#0a0a0a]">
+      <section className="py-12 bg-gradient-to-b from-[#141414] to-[#0a0a0a]">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white mb-6">
             Prêt à faire de votre mariage une <span className="text-[#c9a227]">fête inoubliable</span> ?
           </h2>
-          <p className="text-[#888] mb-8">
+          <p className="text-[#888] mb-5">
             Contactez-nous pour discuter de votre projet et recevoir un devis personnalisé sous 24h.
           </p>
           <div className="flex flex-wrap justify-center gap-4">

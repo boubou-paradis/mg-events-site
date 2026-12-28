@@ -4,6 +4,11 @@
   --font-display: var(--font-playfair), "Playfair Display", serif;
   --font-body: var(--font-outfit), "Outfit", sans-serif;
   
+  /* Largeurs du site : une seule source pour toutes les pages */
+  --container-7xl: 106rem;
+  --container-4xl: 68rem;
+  --container-3xl: 60rem;
+
   --color-gold: #c9a227;
   --color-gold-light: #e8d48a;
   --color-gold-dark: #9a7b1a;
@@ -17,6 +22,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
   
   body {
@@ -38,7 +44,7 @@
     background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-dark) 100%);
     color: var(--color-dark);
     font-weight: 600;
-    padding: 1rem 2rem;
+    padding: 0.8rem 1.6rem;
     border-radius: 4px;
     transition: all 0.3s ease;
     text-transform: uppercase;
@@ -55,7 +61,7 @@
     border: 1px solid var(--color-gold);
     color: var(--color-gold);
     font-weight: 500;
-    padding: 1rem 2rem;
+    padding: 0.8rem 1.6rem;
     border-radius: 4px;
     transition: all 0.3s ease;
     text-transform: uppercase;
@@ -77,7 +83,7 @@
   
   .section-title {
     font-family: var(--font-display);
-    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-size: clamp(1.75rem, 3.4vw, 2.75rem);
     font-weight: 400;
     line-height: 1.2;
   }
@@ -90,6 +96,29 @@
 }
 
 @layer utilities {
+  /* Sur téléphone, une grille devient une rangée à faire glisser : moins de défilement. */
+  @media (max-width: 639px) {
+    .rail {
+      display: flex;
+      gap: 0.75rem;
+      margin-inline: -1.5rem;
+      padding-inline: 1.5rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 1.5rem;
+      scrollbar-width: none;
+    }
+    .rail::-webkit-scrollbar { display: none; }
+    .rail > * { flex: 0 0 80%; scroll-snap-align: start; }
+  }
+
+  /* Texte long sur deux colonnes en grand écran : lignes lisibles, page plus courte. */
+  @media (min-width: 1024px) {
+    .deux-colonnes { columns: 2; column-gap: 3rem; }
+    .deux-colonnes > * { break-inside: avoid; }
+    .deux-colonnes > h2, .deux-colonnes > h3 { break-after: avoid; }
+  }
+
   /* opacity 0.01 (et non 0) : un élément à opacité 0 est ignoré par Chrome
      comme candidat LCP — le titre du hero serait alors comptabilisé bien trop
      tard et le score LCP s'effondre. Visuellement identique. */

@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { ArrowLeft, Calendar, User, Clock, MapPin, Star, Users, Leaf, Castle } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Top 5 des salles de mariage en Ille-et-Vilaine (35) | Guide 2026',
+  title: 'Top 5 des salles de mariage en Ille-et-Vilaine (35)',
   description: 'Les plus belles salles de mariage en Ille-et-Vilaine : Domaine de Cicé-Blossac, Château de la Ballue, Manoir de la Begaudière… Notre sélection.',
   keywords: 'salle mariage Ille-et-Vilaine, lieu réception mariage 35, domaine mariage Rennes, château mariage Bretagne, salle mariage Rennes',
   alternates: {
@@ -76,7 +76,7 @@ export default function Article() {
     <div className="min-h-screen bg-[#0a0a0a]">
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-[#c9a227]/10">
-        <div className="max-w-7xl mx-auto px-6 py-4">
+        <div className="max-w-7xl mx-auto px-6 py-2.5">
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center">
               <Image
@@ -84,7 +84,7 @@ export default function Article() {
                 alt="MG Events Animation DJ Mariage Bretagne"
                 width={200}
                 height={80}
-                className="h-14 w-auto"
+                className="h-12 w-auto"
               />
             </Link>
             <div className="hidden md:flex items-center gap-6">
@@ -101,8 +101,8 @@ export default function Article() {
       <section className="relative pt-24">
         <div className="relative h-[400px]">
           <Image
-            src="/images/gallery-1.jpg"
-            alt="Salle de mariage Ille-et-Vilaine"
+            src="/images/prestations/salle-pierre-de-jour-la-bouexiere-2024.webp"
+            alt="Salle en pierre dressée pour un mariage à La Bouëxière"
             fill
             className="object-cover"
           />
@@ -111,16 +111,16 @@ export default function Article() {
       </section>
 
       {/* Content */}
-      <article className="relative -mt-32 pb-20">
+      <article className="relative -mt-32 pb-10">
         <div className="max-w-4xl mx-auto px-6">
           {/* Breadcrumb */}
-          <Link href="/blog" className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-8">
+          <Link href="/blog" className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-5">
             <ArrowLeft size={16} />
             Retour au blog
           </Link>
 
           {/* Article Header */}
-          <div className="card-dark p-8 mb-8">
+          <div className="card-dark p-6 mb-5">
             <div className="flex items-center gap-4 text-sm text-[#666] mb-4">
               <span className="flex items-center gap-1">
                 <Calendar size={14} />
@@ -174,7 +174,7 @@ export default function Article() {
 
               {/* Liste des salles */}
               {salles.map((salle) => (
-                <div key={salle.rang} className="mt-12">
+                <div key={salle.rang} className="mt-8">
                   <div className="flex items-center gap-4 mb-4">
                     <span className="w-12 h-12 rounded-full bg-[#c9a227] flex items-center justify-center text-[#0a0a0a] font-bold text-xl">
                       {salle.rang}
@@ -228,20 +228,20 @@ export default function Article() {
                 Nos conseils pour bien choisir votre salle
               </h2>
 
-              <h3 className="text-xl text-white mt-8 mb-4">Pensez à l&apos;acoustique</h3>
+              <h3 className="text-xl text-white mt-5 mb-4">Pensez à l&apos;acoustique</h3>
               <p>
                 Une salle avec trop de réverbération (pierre, hauts plafonds) peut rendre la musique désagréable.
                 Lors de votre visite, tapez dans vos mains : si l&apos;écho dure plus de 2 secondes, il faudra prévoir
                 un traitement acoustique ou adapter la sonorisation.
               </p>
 
-              <h3 className="text-xl text-white mt-8 mb-4">Vérifiez l&apos;alimentation électrique</h3>
+              <h3 className="text-xl text-white mt-5 mb-4">Vérifiez l&apos;alimentation électrique</h3>
               <p>
                 Un DJ professionnel a besoin d&apos;une alimentation stable (minimum 16A). Les vieux bâtiments peuvent
                 avoir des installations limitées. Posez la question au propriétaire et transmettez l&apos;info à votre DJ.
               </p>
 
-              <h3 className="text-xl text-white mt-8 mb-4">L&apos;espace dancefloor</h3>
+              <h3 className="text-xl text-white mt-5 mb-4">L&apos;espace dancefloor</h3>
               <p>
                 Prévoyez environ <span className="text-[#c9a227]">1m² par personne</span> pour la piste de danse.
                 Pour 100 invités, une piste de 50-60m² est idéale. Vérifiez que les tables peuvent être déplacées
@@ -249,7 +249,7 @@ export default function Article() {
               </p>
 
               {/* CTA */}
-              <div className="card-dark p-8 my-12 border-[#c9a227]/30 text-center">
+              <div className="card-dark p-6 my-8 border-[#c9a227]/30 text-center">
                 <h3 className="font-[family-name:var(--font-display)] text-2xl text-white mb-4">
                   Vous avez trouvé votre salle ?
                 </h3>
@@ -270,7 +270,7 @@ export default function Article() {
               </div>
 
               {/* FAQ Schema */}
-              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 Questions fréquentes
               </h2>
 
@@ -301,7 +301,7 @@ export default function Article() {
           </div>
 
           {/* Author */}
-          <div className="card-dark p-6 mt-12">
+          <div className="card-dark p-6 mt-8">
             <div className="flex items-center gap-4">
               <div className="w-16 h-16 rounded-full bg-[#c9a227] flex items-center justify-center">
                 <User size={32} className="text-[#0a0a0a]" />
@@ -317,7 +317,7 @@ export default function Article() {
           </div>
 
           {/* Related */}
-          <div className="mt-12">
+          <div className="mt-8">
             <h3 className="font-[family-name:var(--font-display)] text-xl text-white mb-6">
               Articles similaires
             </h3>

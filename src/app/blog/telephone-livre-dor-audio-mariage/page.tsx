@@ -6,7 +6,7 @@ const SLUG = 'telephone-livre-dor-audio-mariage';
 const BASE = 'https://www.mg-events35.com';
 
 export const metadata: Metadata = {
-  title: "Téléphone livre d'or audio mariage : fonctionnement et idées",
+  title: "Téléphone livre d'or audio mariage : mode d'emploi",
   description:
     "Le téléphone à messages du mariage : comment ça marche, où le placer, quoi dire au combiné (idées de messages) et comment récupérer les enregistrements.",
   alternates: { canonical: `${BASE}/blog/${SLUG}` },
@@ -47,7 +47,7 @@ const faqs = [
 ];
 
 const H2 = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">{children}</h2>
+  <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">{children}</h2>
 );
 
 const link = 'text-[#c9a227] hover:underline';
@@ -59,7 +59,7 @@ export default function Article() {
       h1={<><span className="text-[#c9a227]">Téléphone livre d&apos;or audio</span> au mariage : mode d&apos;emploi et idées de messages</>}
       plainTitle="Téléphone livre d'or audio au mariage : mode d'emploi et idées de messages"
       description="Fonctionnement, emplacement, message d'accueil et idées de messages : tout sur le téléphone rétro à messages vocaux."
-      heroImage="/images/livre-dor-audio-mariage.png"
+      heroImage="/images/livre-dor-audio-mariage.jpg"
       heroAlt="Téléphone rétro de livre d'or audio pour mariage"
       date="13 novembre 2026"
       isoDate="2026-11-13"

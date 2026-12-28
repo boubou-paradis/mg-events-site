@@ -1,11 +1,14 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, Check, Star, Mic2, Camera, Sparkles, Music, Phone, Mail, MapPin, ChevronDown, Headphones, Volume2, Disc3, HelpCircle, Calendar, Users, Lightbulb, Monitor } from 'lucide-react';
-import { cities, getCityBySlug, getAllCitySlugs, getCitiesByDepartment, getPriorityCities, TRAVEL_RULE, type City } from '@/data/cities';
+import { ArrowLeft, Check, Star, Mic2, Camera, Sparkles, Music, Phone, Mail, MapPin, Volume2, Calendar, Users, Lightbulb, Monitor } from 'lucide-react';
+import { getCityBySlug, getAllCitySlugs, getCitiesByDepartment, getPriorityCities, TRAVEL_RULE, type City } from '@/data/cities';
 import AnimaJetMeshBlock from '@/components/animajet/AnimaJetMeshBlock';
 import { notFound } from 'next/navigation';
 import { organizationRef } from '@/lib/schema';
+import PhotosPrestations from '@/components/PhotosPrestations';
+import { photosParVille, photosParDepartement } from '@/data/photos';
+import Faq from '@/components/Faq';
 
 // Génération statique de toutes les pages ville
 export async function generateStaticParams() {
@@ -27,11 +30,11 @@ export async function generateMetadata({ params }: { params: Promise<{ ville: st
   // ni à un déplacement inclus : la description par défaut le dit explicitement.
   const defaultDescription =
     city.zone === 'prioritaire'
-      ? `DJ animateur mariage à ${city.name} (${city.departmentCode}) — Avis 5★, formules dès 1300€ TTC. Basés à Redon (35), à ~${city.distanceFromRedonKm} km. Devis gratuit sous 24h ✓`
+      ? `DJ animateur mariage à ${city.name} (${city.departmentCode}) — Avis 5★, formules dès 1300€ TTC. Basés ${city.distanceFromRedonKm ? `à Redon (35), à ~${city.distanceFromRedonKm} km` : 'dans le pays de Redon'}. Devis gratuit sous 24h ✓`
       : `DJ animateur mariage à ${city.name} (${city.departmentCode}) — formules dès 1300€ TTC. Basés à Redon (35), à ~${city.distanceFromRedonKm} km : intervention sur étude, frais de route précisés sur le devis.`;
 
   return {
-    title: city.metaTitle ?? `DJ & Animation Mariage ${city.name} · Avis 5★ · Dès 1300€`,
+    title: city.metaTitle ?? `DJ ${city.name.length > 9 ? '' : '& Animation '}Mariage ${city.name} · Avis 5★ · Dès 1300€`,
     description: city.metaDescription ?? defaultDescription,
     keywords: `DJ mariage ${city.name}, DJ animateur ${city.name}, animation mariage ${city.name}, animateur de soirée ${city.name}, sonorisation mariage ${city.name}, DJ mariage ${city.departmentCode}, DJ ${city.name}`,
     alternates: {
@@ -46,12 +49,6 @@ export async function generateMetadata({ params }: { params: Promise<{ ville: st
   };
 }
 
-const pointsForts = [
-  { icon: Mic2, title: "25 ans d'expérience", description: 'Des discothèques bretonnes aux mariages' },
-  { icon: Sparkles, title: 'Effets spectaculaires', description: 'Étincelles froides certifiées CE, fumée lourde' },
-  { icon: Camera, title: 'Photobooth vintage', description: 'Style TSF années 60, impressions sur place' },
-  { icon: Music, title: 'AnimaJet, notre création', description: 'Animations interactives conçues et développées par MG Events' },
-];
 
 const formules = [
   { name: "Éclat d'Amour", price: '1300', description: "L'essentiel pour une soirée réussie" },
@@ -59,11 +56,6 @@ const formules = [
   { name: 'Conte de Fées', price: '1790', description: "L'expérience complète avec photobooth" },
 ];
 
-const musicStats = [
-  { icon: Headphones, value: '+25 ans', label: "d'expérience DJ", description: 'Des discothèques bretonnes aux plus beaux mariages' },
-  { icon: Disc3, value: 'Répertoire', label: 'musical complet', description: "80's, rock, variété française, hits actuels, électro..." },
-  { icon: Volume2, value: 'Matériel', label: 'professionnel', description: 'Son et lumière adaptés aux plus belles salles' },
-];
 
 const musicFaqs = [
   { question: 'Quel style de musique passez-vous en mariage ?', answer: "Notre répertoire couvre tous les styles : années 80, rock, new wave, variété française, hits actuels, électro, musiques du monde. Nous adaptons la programmation à vos goûts et à l'ambiance de la soirée." },
@@ -95,7 +87,7 @@ function generateCityFaqs(city: City) {
     {
       question: `Vous déplacez-vous à ${city.name} et ses environs ?`,
       answer: prioritaire
-        ? `Oui. ${city.name} se situe à environ ${city.distanceFromRedonKm} km de Redon (35), où nous sommes basés : c'est notre secteur d'intervention habituel. Nous intervenons également dans les communes environnantes : ${city.nearbyCommunes.join(', ')}. ${TRAVEL_RULE.exactDistance} Les forfaits incluent jusqu'à 100 km aller-retour au départ de Redon ; au-delà, les kilomètres supplémentaires sont facturés 0,66 €/km et figurent sur le devis.`
+        ? `Oui. ${city.distanceFromRedonKm ? `${city.name} se situe à environ ${city.distanceFromRedonKm} km de Redon (35), où nous sommes basés` : 'Nous sommes installés à Bains-sur-Oust, commune voisine de Redon'} : c'est notre secteur d'intervention habituel. Nous intervenons également dans les communes environnantes : ${city.nearbyCommunes.join(', ')}. ${TRAVEL_RULE.exactDistance} Les forfaits incluent jusqu'à 100 km aller-retour au départ de Redon ; au-delà, les kilomètres supplémentaires sont facturés 0,66 €/km et figurent sur le devis.`
         : `MG Events est basé à Redon (35), à environ ${city.distanceFromRedonKm} km de ${city.name}. Ce secteur se situe en dehors de notre zone d'intervention habituelle : une prestation à ${city.name} ou dans les communes voisines (${city.nearbyCommunes.slice(0, 6).join(', ')}) est étudiée au cas par cas selon la date, la formule retenue et les contraintes logistiques. ${TRAVEL_RULE.exactDistance} Les frais de déplacement — et si nécessaire d'hébergement — sont indiqués clairement sur le devis.`,
     },
     {
@@ -211,6 +203,8 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
   }
 
   const faqs = generateCityFaqs(city);
+  const toutesFaqs = [...faqs, ...musicFaqs];
+  const photosVille = photosParVille[city.slug] ?? photosParDepartement.bretagne;
   const breadcrumbSchema = generateBreadcrumbSchema(city);
   const serviceSchema = generateServiceSchema(city);
   const otherCities = getOtherCitiesInDepartment(city);
@@ -231,7 +225,7 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
 
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-[#c9a227]/10">
-        <div className="max-w-7xl mx-auto px-6 py-4">
+        <div className="max-w-7xl mx-auto px-6 py-2.5">
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center">
               <Image
@@ -239,7 +233,7 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
                 alt="MG Events Animation DJ Mariage Bretagne"
                 width={200}
                 height={80}
-                className="h-14 w-auto"
+                className="h-12 w-auto"
               />
             </Link>
             <div className="hidden md:flex items-center gap-6">
@@ -253,28 +247,31 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
       </header>
 
       {/* Hero */}
-      <section className="relative pt-32 pb-20 overflow-hidden">
+      <section className="relative pt-24 pb-10 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-[#c9a227]/5 to-transparent" />
         <div className="max-w-7xl mx-auto px-6 relative">
-          <Link href={`/dj-mariage-${city.departmentSlug}`} className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-8">
+          <Link href={`/dj-mariage-${city.departmentSlug}`} className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-5">
             <ArrowLeft size={16} />
             DJ Mariage {city.department} ({city.departmentCode})
           </Link>
 
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-8 items-center">
             <div>
-              <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-6xl text-white mb-6">
+              <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-5xl text-white mb-6">
                 DJ Mariage <span className="text-[#c9a227]">{city.name}</span>
               </h1>
               <h2 className="text-xl text-[#aaa] mb-6">
                 Votre animation de mariage à {city.name} et ses environs
               </h2>
-              <p className="text-[#888] leading-relaxed mb-8">
+              <p className="text-[#888] leading-relaxed mb-5">
                 Vous cherchez un <strong className="text-white">DJ pour votre mariage à {city.name}</strong> ?
                 {city.zone === 'prioritaire' ? (
                   <>
-                    {' '}MG Events Animation est basé à <strong className="text-white">Redon (35)</strong>, à environ{' '}
-                    {city.distanceFromRedonKm} km de {city.name} : vous êtes dans notre secteur d&apos;intervention
+                    {' '}{city.distanceFromRedonKm ? (
+                      <>MG Events Animation est basé à <strong className="text-white">Redon (35)</strong>, à environ {city.distanceFromRedonKm} km de {city.name}</>
+                    ) : (
+                      <>MG Events Animation est installé à <strong className="text-white">Bains-sur-Oust</strong>, commune voisine de Redon</>
+                    )} : vous êtes dans notre secteur d&apos;intervention
                     habituel. Nous nous déplaçons aussi dans les communes environnantes :
                     <span className="text-[#c9a227]"> {city.nearbyCommunes.join(', ')}</span>.
                   </>
@@ -288,7 +285,7 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
                   </>
                 )}
               </p>
-              <p className="text-[#888] leading-relaxed mb-8">
+              <p className="text-[#888] leading-relaxed mb-5">
                 Avec <strong className="text-white">25 ans d&apos;expérience</strong>,
                 nous transformons votre soirée en un moment inoubliable. Notre force ? Des animations interactives
                 grâce à <span className="text-[#c9a227]">AnimaJet</span>, la plateforme que nous avons conçue et développée, un photobooth vintage,
@@ -308,8 +305,9 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
             <div className="relative">
               <div className="aspect-[4/3] rounded-lg overflow-hidden border border-[#c9a227]/20">
                 <Image
-                  src="/images/gallery-1.jpg"
-                  alt={`DJ mariage ambiance dancefloor ${city.name}`}
+                  src={photosVille[0].src}
+                  alt={photosVille[0].alt}
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   fill
                   priority
                   className="object-cover"
@@ -320,27 +318,33 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
         </div>
       </section>
 
+      {/* Photos réelles du secteur */}
+      <PhotosPrestations
+        photos={photosVille}
+        titre={<>Nos installations <span className="text-[#c9a227]">autour de {city.name}</span></>}
+      />
+
       {/* Contenu SEO unique - Description locale */}
-      <section className="py-16 bg-[#0a0a0a]">
-        <div className="max-w-4xl mx-auto px-6">
-          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white mb-8">
+      <section className="py-10 bg-[#0a0a0a]">
+        <div className="max-w-7xl mx-auto px-6">
+          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white mb-5">
             Se marier à <span className="text-[#c9a227]">{city.name}</span> : notre expertise locale
           </h2>
-          <div className="prose prose-invert prose-lg max-w-none">
+          <div className="prose prose-invert deux-colonnes max-w-none">
             {city.seoDescription.split('\n\n').map((paragraph, index) => (
-              <p key={index} className="text-[#aaa] leading-relaxed mb-6">
+              <p key={index} className="text-[#aaa] leading-relaxed mb-4">
                 {paragraph}
               </p>
             ))}
           </div>
 
           {/* Points forts locaux */}
-          <div className="mt-10 card-dark p-6">
+          <div className="mt-6 card-dark p-6">
             <h3 className="text-[#c9a227] font-medium mb-4 flex items-center gap-2">
               <Star size={20} />
               Pourquoi choisir {city.name} pour votre mariage ?
             </h3>
-            <ul className="space-y-3">
+            <ul className="grid lg:grid-cols-2 gap-3">
               {city.localHighlights.map((highlight, index) => (
                 <li key={index} className="flex items-start gap-3 text-[#aaa]">
                   <Check size={18} className="text-[#c9a227] shrink-0 mt-1" />
@@ -352,105 +356,16 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
         </div>
       </section>
 
-      {/* DJ animateur & services d'animation (SEO variantes) */}
-      <section className="py-16 bg-[#141414]">
-        <div className="max-w-4xl mx-auto px-6">
-          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white mb-6">
-            Votre <span className="text-[#c9a227]">DJ animateur</span> à {city.name} et en {city.department}
-          </h2>
-          <div className="space-y-5 text-[#aaa] leading-relaxed">
-            <p>
-              Chez MG Events, nous sommes bien plus qu&apos;un simple DJ : nous sommes votre
-              <strong className="text-white"> DJ animateur de mariage à {city.name}</strong>. Notre rôle ne se
-              limite pas à enchaîner les morceaux — nous orchestrons toute votre <strong className="text-white">animation de soirée</strong>,
-              du lancement du vin d&apos;honneur jusqu&apos;au dernier slow. En véritable
-              <strong className="text-white"> animateur de soirée de mariage</strong>, nous prenons le micro avec justesse,
-              rythmons les temps forts (entrée des mariés, discours, jeux, ouverture de bal) et fédérons vos invités,
-              de 7 à 77 ans, autour de la piste de danse.
-            </p>
-            <p>
-              Notre prestation d&apos;<strong className="text-white">animation mariage à {city.name}</strong> comprend une
-              <strong className="text-white"> sonorisation professionnelle</strong> calibrée pour chaque moment, un
-              <strong className="text-white"> éclairage sur mesure</strong> adapté à votre salle, et nos animations
-              interactives AnimaJet (quiz, blind test, photo mystère). En amont, nous coordonnons le déroulé avec
-              votre traiteur, votre photographe et votre wedding planner pour un jour J parfaitement fluide. Un seul
-              <strong className="text-white"> prestataire événementiel</strong> pour votre musique, votre son, vos lumières et vos animations.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Experience Musicale */}
-      <section className="py-16 bg-[#141414]">
-        <div className="max-w-7xl mx-auto px-6">
-          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-4">
-            DJ Professionnel Depuis 1999 — <span className="text-[#c9a227]">Une Expertise Unique</span>
-          </h2>
-          <p className="text-[#888] text-center mb-12 max-w-3xl mx-auto">
-            Avant de devenir <strong className="text-white">DJ animateur de mariage à {city.name}</strong>, j&apos;ai passé plus de 25 ans
-            à faire vibrer les dancefloors des plus grandes discothèques bretonnes.
-            Cette expérience unique me permet de <span className="text-[#c9a227]">lire une piste de danse</span> et d&apos;adapter la musique en temps réel.
-          </p>
-
-          {/* Stats */}
-          <div className="grid md:grid-cols-3 gap-6 mb-12">
-            {musicStats.map((stat, index) => (
-              <div key={index} className="card-dark p-6 text-center">
-                <stat.icon size={40} className="text-[#c9a227] mx-auto mb-4" />
-                <div className="text-xl font-[family-name:var(--font-display)] text-white mb-1">
-                  <strong>{stat.value}</strong> {stat.label}
-                </div>
-                <p className="text-[#888] text-sm">{stat.description}</p>
-              </div>
-            ))}
-          </div>
-
-          {/* Music FAQ */}
-          <div className="card-dark p-8">
-            <h3 className="font-[family-name:var(--font-display)] text-xl text-white mb-6 text-center">
-              Questions sur notre <span className="text-[#c9a227]">animation musicale</span>
-            </h3>
-            <div className="space-y-4">
-              {musicFaqs.map((faq, index) => (
-                <div key={index} className="border-b border-[#c9a227]/10 pb-4 last:border-0 last:pb-0">
-                  <h4 className="text-white font-medium mb-2 flex items-start gap-2">
-                    <HelpCircle size={18} className="text-[#c9a227] shrink-0 mt-0.5" />
-                    {faq.question}
-                  </h4>
-                  <p className="text-[#888] text-sm pl-6">{faq.answer}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* FAQ Schema */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              "mainEntity": [...faqs, ...musicFaqs].map(faq => ({
-                "@type": "Question",
-                "name": faq.question,
-                "acceptedAnswer": { "@type": "Answer", "text": faq.answer }
-              }))
-            })
-          }}
-        />
-      </section>
-
       {/* Formules */}
-      <section className="py-16 bg-[#0a0a0a]">
+      <section className="py-10 bg-[#0a0a0a]">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-4">
             Nos <span className="text-[#c9a227]">formules de mariage</span> à {city.name}
           </h2>
-          <p className="text-[#888] text-center mb-12">
+          <p className="text-[#888] text-center mb-6">
             Des prestations adaptées à vos envies et votre budget
           </p>
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="rail grid md:grid-cols-3 gap-4">
             {formules.map((formule, index) => (
               <div key={index} className={`card-dark p-6 ${formule.popular ? 'border-[#c9a227]/40' : ''}`}>
                 {formule.popular && (
@@ -472,7 +387,7 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
           </div>
 
           {/* Note kilométrage — se rapporte à l'astérisque des 3 formules */}
-          <div className="mt-8 rounded-lg border border-[#c9a227]/40 bg-[#1a1a2e] px-5 py-4">
+          <div className="mt-5 rounded-lg border border-[#c9a227]/40 bg-[#1a1a2e] px-5 py-4">
             <p className="text-sm text-[#e8e8ea] leading-relaxed">
               <span className="text-[#c9a227] font-semibold">*&nbsp;Frais de déplacement</span> — Tarifs incluant
               jusqu&apos;à <strong className="text-white">100&nbsp;km aller-retour</strong> au départ de
@@ -488,19 +403,19 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
       </section>
 
       {/* Services inclus */}
-      <section className="py-16 bg-[#141414]">
+      <section className="py-10 bg-[#141414]">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-4">
             Ce qui est <span className="text-[#c9a227]">inclus</span> dans votre prestation
           </h2>
-          <p className="text-[#888] text-center mb-12 max-w-3xl mx-auto">
+          <p className="text-[#888] text-center mb-6 max-w-3xl mx-auto">
             De la cérémonie laïque à la soirée dansante — une animation élégante et sur mesure,
             avec une coordination complète avec vos prestataires.
           </p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+          <div className="rail grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
             {servicesInclus.map((service, index) => (
-              <div key={index} className="card-dark p-5">
-                <service.icon size={30} className="text-[#c9a227] mb-3" />
+              <div key={index} className="card-dark p-4">
+                <service.icon size={24} className="text-[#c9a227] mb-3" />
                 <h3 className="text-white font-medium mb-2 text-sm">{service.title}</h3>
                 <p className="text-[#888] text-xs leading-relaxed">{service.description}</p>
               </div>
@@ -513,7 +428,7 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
               <div className="flex-1">
                 <h3 className="text-white font-medium mb-1">Vous êtes wedding planner ou organisateur de mariage ?</h3>
                 <p className="text-[#888] text-sm">
-                  Nous collaborons régulièrement avec les wedding planners de {city.name} et de la région.
+                  Nous travaillons avec votre wedding planner comme avec vos autres prestataires.
                   Coordination en amont, communication le jour J, respect strict des timings — nous nous intégrons
                   parfaitement à votre organisation. Contactez-nous pour discuter d&apos;un partenariat.
                 </p>
@@ -528,16 +443,16 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
       </section>
 
       {/* Animations signature */}
-      <section className="py-16 bg-[#0a0a0a]">
+      <section className="py-10 bg-[#0a0a0a]">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="font-[family-name:var(--font-display)] text-2xl text-white text-center mb-4">
             Nos <span className="text-[#c9a227]">animations signature</span> pour votre mariage
           </h2>
-          <p className="text-[#888] text-center mb-10 max-w-2xl mx-auto">
+          <p className="text-[#888] text-center mb-6 max-w-2xl mx-auto">
             Au-delà de la musique, des animations uniques qui font la différence
           </p>
-          <div className="grid sm:grid-cols-2 gap-6">
-            <Link href="/#photobooth" className="card-dark p-6 group hover:border-[#c9a227]/40 transition-colors">
+          <div className="rail grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <Link href="/photobooth-mariage" className="card-dark p-6 group hover:border-[#c9a227]/40 transition-colors">
               <Camera size={32} className="text-[#c9a227] mb-3" />
               <h3 className="text-white font-medium mb-2 group-hover:text-[#c9a227] transition-colors text-lg">
                 Photobooth Vintage TSF
@@ -559,7 +474,7 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
               </p>
               <span className="text-[#c9a227] text-sm mt-4 inline-block">Découvrir AnimaJet →</span>
             </Link>
-            <Link href="/feu-artifice-jour" className="card-dark p-6 group hover:border-[#c9a227]/40 transition-colors relative sm:col-span-2">
+            <Link href="/feu-artifice-jour" className="card-dark p-6 group hover:border-[#c9a227]/40 transition-colors relative">
               <span className="absolute top-4 right-4 px-2.5 py-1 bg-[#c9a227] text-[#0a0a0a] text-xs font-semibold uppercase tracking-wider rounded-full">
                 Nouveauté
               </span>
@@ -583,16 +498,16 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
 
       {/* Lieux de mariage populaires */}
       {city.weddingVenues.length > 0 && (
-        <section className="py-16 bg-[#0a0a0a]">
+        <section className="py-10 bg-[#0a0a0a]">
           <div className="max-w-7xl mx-auto px-6">
             <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-4">
               Lieux de mariage populaires à <span className="text-[#c9a227]">{city.name}</span>
             </h2>
-            <p className="text-[#888] text-center mb-12 max-w-3xl mx-auto">
-              Nous connaissons parfaitement les plus beaux <strong className="text-white">lieux de réception</strong> de {city.name} et adaptons
-              notre installation à chaque espace. Châteaux, domaines, manoirs ou salles de réception — nous intervenons partout.
+            <p className="text-[#888] text-center mb-6 max-w-3xl mx-auto">
+              Quelques <strong className="text-white">lieux de réception</strong> pour un mariage à {city.name} et aux alentours.
+              Château, domaine, manoir ou salle communale : nous adaptons notre installation à chaque espace.
             </p>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="rail grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {city.weddingVenues.map((lieu, index) => (
                 <div key={index} className="card-dark p-4 flex items-center gap-4">
                   <div className="w-10 h-10 rounded-full bg-[#c9a227]/10 flex items-center justify-center shrink-0">
@@ -610,19 +525,21 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
       )}
 
       {/* Zones d'intervention & frais de déplacement */}
-      <section className="py-16 bg-[#0a0a0a]">
+      <section className="py-10 bg-[#0a0a0a]">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-4">
             DJ Mariage à <span className="text-[#c9a227]">{city.name}</span> et environs
           </h2>
-          <p className="text-[#888] text-center mb-8 max-w-3xl mx-auto">
+          <p className="text-[#888] text-center mb-5 max-w-3xl mx-auto">
             MG Events est basé à <strong className="text-white">Redon (35)</strong> et intervient prioritairement dans
-            un rayon approximatif de 100 km autour de Redon. {city.name} se situe à environ{' '}
-            <strong className="text-white">{city.distanceFromRedonKm} km</strong> de notre base.
+            un rayon approximatif de 100 km autour de Redon.
+            {city.distanceFromRedonKm > 0 && (
+              <> {city.name} se situe à environ <strong className="text-white">{city.distanceFromRedonKm} km</strong> de notre base.</>
+            )}
           </p>
 
           {/* Règle kilométrique — visible avant tout envoi de demande */}
-          <div className="max-w-3xl mx-auto mb-8 rounded-lg border border-[#c9a227]/40 bg-[#1a1a2e] px-5 py-4">
+          <div className="max-w-3xl mx-auto mb-5 rounded-lg border border-[#c9a227]/40 bg-[#1a1a2e] px-5 py-4">
             <p className="text-sm text-[#e8e8ea] leading-relaxed">
               <span className="text-[#c9a227] font-semibold">Frais de déplacement</span> —{' '}
               <strong className="text-white">Les forfaits incluent jusqu&apos;à 100 km aller-retour</strong> au départ
@@ -681,66 +598,36 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
         </div>
       </section>
 
-      {/* Témoignages */}
-      {city.testimonials.length > 0 && (
-        <section className="py-16 bg-[#141414]">
-          <div className="max-w-7xl mx-auto px-6">
-            <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-4">
-              Ils nous ont fait confiance à <span className="text-[#c9a227]">{city.name}</span>
-            </h2>
-            <p className="text-[#888] text-center mb-12">
-              Témoignages de mariages animés à {city.name} et environs
-            </p>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {city.testimonials.map((testimonial, index) => (
-                <div key={index} className="card-dark p-6">
-                  <div className="flex mb-4">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} size={18} fill="#c9a227" className="text-[#c9a227]" />
-                    ))}
-                  </div>
-                  <blockquote className="text-[#aaa] italic mb-4">
-                    &ldquo;{testimonial.text}&rdquo;
-                  </blockquote>
-                  <p className="text-white font-medium">{testimonial.author}</p>
-                  {testimonial.venue && (
-                    <p className="text-[#888] text-sm flex items-center gap-1">
-                      <MapPin size={14} className="text-[#c9a227]" />
-                      {testimonial.venue}
-                    </p>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* FAQ */}
-      <section className="py-16 bg-[#141414]">
-        <div className="max-w-4xl mx-auto px-6">
-          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-12">
+      <section className="py-10 bg-[#141414]">
+        <div className="max-w-7xl mx-auto px-6">
+          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-6">
             Questions <span className="text-[#c9a227]">fréquentes</span> - DJ Mariage {city.name}
           </h2>
-          <div className="space-y-4">
-            {faqs.map((faq, index) => (
-              <div key={index} className="card-dark p-6">
-                <h3 className="text-white font-medium mb-3 flex items-start gap-3">
-                  <ChevronDown size={20} className="text-[#c9a227] shrink-0 mt-0.5" />
-                  {faq.question}
-                </h3>
-                <p className="text-[#888] ml-8">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
+          <Faq items={toutesFaqs} />
         </div>
+        {/* FAQ Schema */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              "mainEntity": toutesFaqs.map(faq => ({
+                "@type": "Question",
+                "name": faq.question,
+                "acceptedAnswer": { "@type": "Answer", "text": faq.answer }
+              }))
+            })
+          }}
+        />
       </section>
 
       {/* Autres villes du département */}
       {otherCities.length > 0 && (
-        <section className="py-16 bg-[#0a0a0a]">
+        <section className="py-10 bg-[#0a0a0a]">
           <div className="max-w-7xl mx-auto px-6">
-            <h2 className="font-[family-name:var(--font-display)] text-2xl text-white text-center mb-8">
+            <h2 className="font-[family-name:var(--font-display)] text-2xl text-white text-center mb-5">
               DJ Mariage dans les autres villes de {city.department}
             </h2>
             <div className="flex flex-wrap justify-center gap-4">
@@ -759,12 +646,12 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
       )}
 
       {/* Autres départements */}
-      <section className="py-16 bg-[#0a0a0a]">
+      <section className="py-10 bg-[#0a0a0a]">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="font-[family-name:var(--font-display)] text-2xl text-white text-center mb-4">
             Nous intervenons aussi dans les départements voisins
           </h2>
-          <p className="text-[#888] text-center mb-8 max-w-2xl mx-auto text-sm">
+          <p className="text-[#888] text-center mb-5 max-w-2xl mx-auto text-sm">
             Secteur habituel : secteurs de l&apos;Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km autour de Redon (35) — jamais un département entier. Au-delà, la prestation est étudiée au cas par cas
             et les frais de déplacement sont précisés sur le devis.
           </p>
@@ -789,12 +676,12 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
       </section>
 
       {/* Articles de blog */}
-      <section className="py-16 bg-[#0a0a0a]">
+      <section className="py-10 bg-[#0a0a0a]">
         <div className="max-w-7xl mx-auto px-6">
-          <h2 className="font-[family-name:var(--font-display)] text-2xl text-white text-center mb-8">
+          <h2 className="font-[family-name:var(--font-display)] text-2xl text-white text-center mb-5">
             Nos conseils pour votre <span className="text-[#c9a227]">mariage en Bretagne</span>
           </h2>
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="rail grid md:grid-cols-3 gap-4">
             <Link href="/blog/comment-choisir-dj-mariage-bretagne" className="card-dark p-5 group hover:border-[#c9a227]/40 transition-colors">
               <h3 className="text-white font-medium mb-2 group-hover:text-[#c9a227] transition-colors">
                 Les critères pour choisir son DJ de mariage
@@ -820,7 +707,7 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
               </p>
             </Link>
           </div>
-          <div className="text-center mt-8">
+          <div className="text-center mt-5">
             <Link href="/blog" className="text-[#c9a227] hover:underline">
               Voir tous nos articles →
             </Link>
@@ -829,12 +716,12 @@ export default async function DJMariageVille({ params }: { params: Promise<{ vil
       </section>
 
       {/* CTA Final */}
-      <section className="py-20 bg-gradient-to-b from-[#141414] to-[#0a0a0a]">
+      <section className="py-12 bg-gradient-to-b from-[#141414] to-[#0a0a0a]">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white mb-6">
             Prêt à faire de votre mariage à {city.name} une <span className="text-[#c9a227]">fête inoubliable</span> ?
           </h2>
-          <p className="text-[#888] mb-8">
+          <p className="text-[#888] mb-5">
             Contactez-nous pour discuter de votre projet et recevoir un devis personnalisé sous 24h.
           </p>
           <div className="flex flex-wrap justify-center gap-4">

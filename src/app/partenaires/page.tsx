@@ -2,29 +2,11 @@ import { Metadata } from 'next';
 import { createElement } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import {
-  Camera,
-  Building2,
-  UtensilsCrossed,
-  Flower2,
-  Palette,
-  Heart,
-  Star,
-  ExternalLink,
-  Phone,
-  Mail,
-  MapPin,
-  ChevronDown,
-  Menu,
-  X,
-  ArrowLeft,
-  Handshake,
-  CheckCircle,
-} from 'lucide-react';
+import { Camera, Building2, UtensilsCrossed, Flower2, Palette, Heart, Star, ExternalLink, Phone, Mail, MapPin, ArrowLeft, Handshake, CheckCircle } from 'lucide-react';
 import { partners, Partner } from '@/data/partners';
 
 export const metadata: Metadata = {
-  title: 'Nos Partenaires de Confiance | Photographes, Traiteurs, Fleuristes Mariage Bretagne',
+  title: 'Partenaires mariage Bretagne : photo, traiteur, fleurs',
   description: 'Photographes, traiteurs gastronomiques et fleuristes artisans : les prestataires de confiance recommandés par MG Events pour votre mariage en Bretagne.',
   keywords: ['partenaires mariage bretagne', 'photographe mariage bretagne', 'traiteur mariage morbihan', 'fleuriste mariage', 'prestataires mariage rennes', 'prestataires mariage vannes'],
   alternates: {
@@ -74,7 +56,7 @@ function Header() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-[#c9a227]/10">
-      <div className="max-w-7xl mx-auto px-6 py-4">
+      <div className="max-w-7xl mx-auto px-6 py-2.5">
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center">
@@ -109,7 +91,7 @@ function Header() {
 // ============ PARTNER CARD ============
 function PartnerCard({ partner }: { partner: Partner }) {
   return (
-    <article className="card-dark p-8 hover:border-[#c9a227]/40 transition-all duration-300">
+    <article className="card-dark p-6 hover:border-[#c9a227]/40 transition-all duration-300">
       {/* Header */}
       <div className="flex items-start gap-4 mb-6">
         {/* Category Icon */}
@@ -238,10 +220,10 @@ function Footer() {
   ];
 
   return (
-    <footer className="py-16 bg-[#0a0a0a] border-t border-[#c9a227]/10">
+    <footer className="py-10 bg-[#0a0a0a] border-t border-[#c9a227]/10">
       <div className="max-w-7xl mx-auto px-6">
         {/* Main Footer Grid */}
-        <div className="grid md:grid-cols-5 gap-8 mb-12">
+        <div className="grid md:grid-cols-5 gap-8 mb-6">
           {/* Logo & Contact */}
           <div className="md:col-span-1">
             <Image
@@ -260,7 +242,7 @@ function Footer() {
 
           {/* Zones départements */}
           <div>
-            <h4 className="text-white font-medium mb-4">Par département</h4>
+            <h3 className="text-white font-medium mb-4">Par département</h3>
             <ul className="space-y-2">
               {zones.map((zone) => (
                 <li key={zone.href}>
@@ -274,7 +256,7 @@ function Footer() {
 
           {/* Zones villes */}
           <div>
-            <h4 className="text-white font-medium mb-4">Par ville</h4>
+            <h3 className="text-white font-medium mb-4">Par ville</h3>
             <ul className="space-y-2">
               {villesMariage.map((ville) => (
                 <li key={ville.slug}>
@@ -289,7 +271,7 @@ function Footer() {
 
           {/* Blog */}
           <div>
-            <h4 className="text-white font-medium mb-4">Blog</h4>
+            <h3 className="text-white font-medium mb-4">Blog</h3>
             <ul className="space-y-2">
               <li><Link href="/blog/comment-choisir-dj-mariage-bretagne" className="text-[#888] text-sm hover:text-[#c9a227] transition-colors">Choisir son DJ mariage</Link></li>
               <li><Link href="/blog/ouverture-de-bal-conseils" className="text-[#888] text-sm hover:text-[#c9a227] transition-colors">Ouverture de bal</Link></li>
@@ -300,7 +282,7 @@ function Footer() {
 
           {/* Legal */}
           <div>
-            <h4 className="text-white font-medium mb-4">Informations</h4>
+            <h3 className="text-white font-medium mb-4">Informations</h3>
             <ul className="space-y-2">
               <li><Link href="/qui-sommes-nous" className="text-[#888] text-sm hover:text-[#c9a227] transition-colors">Qui sommes-nous</Link></li>
               <li><Link href="/philosophie" className="text-[#888] text-sm hover:text-[#c9a227] transition-colors">Notre philosophie</Link></li>
@@ -336,10 +318,10 @@ export default function PartenairesPage() {
   return (
     <>
       <Header />
-      <main className="pt-32 pb-16 bg-[#0a0a0a] min-h-screen">
+      <main className="pt-24 pb-8 bg-[#0a0a0a] min-h-screen">
         <div className="max-w-7xl mx-auto px-6">
           {/* Breadcrumb */}
-          <nav className="mb-8">
+          <nav className="mb-5">
             <Link
               href="/"
               className="inline-flex items-center gap-2 text-sm text-[#888] hover:text-[#c9a227] transition-colors"
@@ -350,7 +332,7 @@ export default function PartenairesPage() {
           </nav>
 
           {/* Hero Section */}
-          <div className="text-center mb-16">
+          <div className="text-center mb-8">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#1a1a1a] border border-[#c9a227]/20 rounded-full mb-6">
               <Handshake size={18} className="text-[#c9a227]" />
               <span className="text-sm text-[#aaa]">Réseau de confiance</span>
@@ -360,7 +342,7 @@ export default function PartenairesPage() {
               Nos <span className="text-gradient-gold">Partenaires</span>
             </h1>
 
-            <p className="text-lg text-[#888] max-w-2xl mx-auto mb-8">
+            <p className="text-lg text-[#888] max-w-2xl mx-auto mb-5">
               Nous avons sélectionné pour vous les meilleurs professionnels du mariage en Bretagne.
               Des prestataires de confiance avec qui nous collaborons régulièrement.
             </p>
@@ -383,14 +365,14 @@ export default function PartenairesPage() {
           </div>
 
           {/* Partners Grid */}
-          <div className="grid gap-8 mb-16">
+          <div className="grid lg:grid-cols-2 gap-5 mb-8">
             {partners.map((partner) => (
               <PartnerCard key={partner.id} partner={partner} />
             ))}
           </div>
 
           {/* CTA Section */}
-          <div className="card-dark p-8 border-[#c9a227]/30 text-center">
+          <div className="card-dark p-6 border-[#c9a227]/30 text-center">
             <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mb-4">
               Vous êtes un professionnel du mariage ?
             </h2>

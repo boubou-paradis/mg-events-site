@@ -40,7 +40,7 @@ export const venues: Venue[] = [
     lastWedding: 'septembre 2026',
     metaTitle: 'DJ Mariage Manoir de la Perdrilais (Pipriac) · Avis 5★',
     metaDescription:
-      "DJ mariage au Manoir de la Perdrilais à Pipriac (35) : nous y avons animé un mariage en septembre 2026. Salle, logistique, conseils et animations. Devis sous 24h.",
+      "DJ mariage au Manoir de la Perdrilais à Pipriac (35) : nous y avons animé un mariage en septembre 2026. Salle, logistique et conseils. Devis sous 24h.",
     intro:
       "Le Manoir de la Perdrilais, à Pipriac, est à environ 25 km de notre base de Redon : c'est l'un des lieux de mariage les plus proches de chez nous. Nous y avons animé un mariage en septembre 2026.",
     about: [
@@ -83,7 +83,7 @@ export const venues: Venue[] = [
     longitude: -1.4373,
     type: 'Hameau restauré au pied d’un château',
     lastWedding: 'août 2026',
-    metaTitle: 'DJ Mariage Domaine du Val de Caratel (Louisfert) · Avis 5★',
+    metaTitle: 'DJ Mariage Domaine du Val de Caratel (Louisfert)',
     metaDescription:
       "DJ mariage au Domaine du Val de Caratel à Louisfert, près de Châteaubriant (44) : nous y avons animé un mariage en août 2026. Retour d'expérience et conseils.",
     intro:
@@ -127,9 +127,9 @@ export const venues: Venue[] = [
     longitude: -1.4167,
     type: 'Manoir des années 1920 dans les vignes',
     lastWedding: 'juillet 2026',
-    metaTitle: 'DJ Mariage Manoir de la Boulaie (Haute-Goulaine) · Avis 5★',
+    metaTitle: 'DJ Mariage Manoir de la Boulaie (Haute-Goulaine)',
     metaDescription:
-      "DJ mariage au Manoir de la Boulaie à Haute-Goulaine, près de Nantes (44) : nous y avons animé un mariage en juillet 2026 avec Jardin de Vent. Retour d'expérience.",
+      "DJ mariage au Manoir de la Boulaie à Haute-Goulaine, près de Nantes (44) : nous y avons animé un mariage en juillet 2026. Retour d'expérience.",
     intro:
       "Le Manoir de la Boulaie, à Haute-Goulaine, à une quinzaine de kilomètres de Nantes, est un domaine des années 1920 au milieu des vignes de Muscadet. Nous y avons animé un mariage en juillet 2026, coordonné par la wedding planner Jardin de Vent.",
     about: [

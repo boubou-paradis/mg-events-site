@@ -6,7 +6,7 @@ const SLUG = 'dj-ou-playlist-spotify-mariage';
 const BASE = 'https://www.mg-events35.com';
 
 export const metadata: Metadata = {
-  title: 'DJ ou playlist Spotify pour un mariage ? Avantages et limites',
+  title: 'DJ ou playlist Spotify pour un mariage ?',
   description:
     'Playlist Spotify ou DJ pour votre mariage ? Comparatif honnête : budget, matériel, transitions, imprévus. Ce qui marche en petit comité, ce qui coince à 120.',
   alternates: { canonical: `${BASE}/blog/${SLUG}` },
@@ -47,7 +47,7 @@ const faqs = [
 ];
 
 const H2 = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">{children}</h2>
+  <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">{children}</h2>
 );
 
 export default function Article() {
@@ -57,8 +57,8 @@ export default function Article() {
       h1={<><span className="text-[#c9a227]">DJ ou playlist Spotify</span> : que choisir pour un mariage ?</>}
       plainTitle="DJ ou playlist Spotify : que choisir pour un mariage ?"
       description="Le comparatif honnête entre playlist et DJ professionnel pour un mariage : budget, matériel, transitions, imprévus."
-      heroImage="/images/gallery-4.jpg"
-      heroAlt="Piste de danse de mariage animée par un DJ professionnel"
+      heroImage="/images/prestations/platines-plafond-bois-plouegat-moysan-2025.webp"
+      heroAlt="Salle de réception vue depuis les platines de MG Events"
       date="1 juillet 2026"
       isoDate="2026-07-01"
       readTime="8 min"

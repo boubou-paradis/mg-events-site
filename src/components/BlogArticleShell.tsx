@@ -1,13 +1,14 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, Calendar, Clock, User, ChevronDown, Mail } from 'lucide-react';
+import { ArrowLeft, Calendar, Clock, User, Mail } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { GUILLAUME_ID } from '@/lib/schema';
+import Faq from '@/components/Faq';
 
 const BASE = 'https://www.mg-events35.com';
 
-interface Faq {
+interface Question {
   question: string;
   answer: string;
 }
@@ -30,7 +31,7 @@ interface BlogArticleShellProps {
   updatedDate?: string; // affiché si le contenu a réellement changé
   updatedIsoDate?: string; // à fournir avec updatedDate
   readTime: string; // ex: "9 min"
-  faqs?: Faq[];
+  faqs?: Question[];
   related?: RelatedLink[];
   children: React.ReactNode;
 }
@@ -103,22 +104,24 @@ export default function BlogArticleShell({
 
       {/* Hero */}
       <section className="relative pt-24">
-        <div className="relative h-[400px]">
+        <div className="relative h-[260px] md:h-[340px]">
           <Image src={heroImage} alt={heroAlt} fill className="object-cover" priority />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/50 to-transparent" />
         </div>
       </section>
 
       {/* Content */}
-      <article className="relative -mt-32 pb-20">
-        <div className="max-w-4xl mx-auto px-6">
-          <Link href="/blog" className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-8">
+      <article className="relative -mt-28 pb-10">
+        <div className="max-w-[86rem] mx-auto px-6">
+          <div className="grid lg:grid-cols-[minmax(0,1fr)_23rem] gap-x-10 gap-y-6 items-start">
+          <div className="min-w-0">
+          <Link href="/blog" className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-5">
             <ArrowLeft size={16} />
             Retour au blog
           </Link>
 
           {/* Article header */}
-          <div className="card-dark p-8 mb-8">
+          <div className="card-dark p-6 mb-5">
             <div className="flex items-center gap-4 text-sm text-[#666] mb-4">
               <span className="flex items-center gap-1">
                 <Calendar size={14} />
@@ -143,32 +146,25 @@ export default function BlogArticleShell({
 
           {/* Body */}
           <div className="prose prose-invert max-w-none">
-            <div className="text-[#aaa] leading-relaxed space-y-6">{children}</div>
+            <div className="text-[#aaa] text-[1.0625rem] leading-relaxed space-y-5">{children}</div>
           </div>
 
           {/* FAQ */}
           {faqs.length > 0 && (
-            <div className="mt-12">
+            <div className="mt-8">
               <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mb-6">
                 Questions <span className="text-[#c9a227]">fréquentes</span>
               </h2>
-              <div className="space-y-4">
-                {faqs.map((faq, i) => (
-                  <div key={i} className="card-dark p-6">
-                    <h3 className="text-white font-medium mb-3 flex items-start gap-3">
-                      <ChevronDown size={20} className="text-[#c9a227] shrink-0 mt-0.5" />
-                      {faq.question}
-                    </h3>
-                    <p className="text-[#888] ml-8">{faq.answer}</p>
-                  </div>
-                ))}
-              </div>
+              <Faq items={faqs} />
             </div>
           )}
 
+          </div>
+
+          <aside className="space-y-5 lg:sticky lg:top-24">
           {/* CTA */}
-          <div className="card-dark p-8 my-12 border-[#c9a227]/30 text-center">
-            <h3 className="font-[family-name:var(--font-display)] text-2xl text-white mb-4">
+          <div className="card-dark p-5 border-[#c9a227]/30 text-center">
+            <h3 className="font-[family-name:var(--font-display)] text-xl text-white mb-4">
               Envie d&apos;un mariage <span className="text-[#c9a227]">vraiment original</span> ?
             </h3>
             <p className="text-[#888] mb-6">
@@ -187,10 +183,10 @@ export default function BlogArticleShell({
           </div>
 
           {/* Author */}
-          <div className="card-dark p-6 mt-12">
+          <div className="card-dark p-5">
             <div className="flex items-center gap-4">
-              <div className="w-16 h-16 rounded-full bg-[#c9a227] flex items-center justify-center">
-                <User size={32} className="text-[#0a0a0a]" />
+              <div className="w-12 h-12 shrink-0 rounded-full bg-[#c9a227] flex items-center justify-center">
+                <User size={24} className="text-[#0a0a0a]" />
               </div>
               <div>
                 <p className="text-white font-medium">Guillaume - MG Events Animation</p>
@@ -203,9 +199,9 @@ export default function BlogArticleShell({
 
           {/* Related */}
           {related.length > 0 && (
-            <div className="mt-12">
+            <div>
               <h3 className="font-[family-name:var(--font-display)] text-xl text-white mb-6">Articles similaires</h3>
-              <div className="grid sm:grid-cols-2 gap-4">
+              <div className="grid gap-3">
                 {related.map((r) => (
                   <Link key={r.href} href={r.href} className="card-dark p-4 hover:border-[#c9a227]/30 transition-colors">
                     <p className="text-white font-medium mb-1">{r.title}</p>
@@ -215,6 +211,8 @@ export default function BlogArticleShell({
               </div>
             </div>
           )}
+          </aside>
+          </div>
         </div>
       </article>
 

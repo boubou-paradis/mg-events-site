@@ -10,7 +10,7 @@ const BASE = 'https://www.mg-events35.com';
 export const metadata: Metadata = {
   // Nov. 2026 : "animation repas mariage" pos 13,6 ; "animation repas assis" 364 impr. pos 33 ;
   // "jeux mariage pendant le repas" pos 17,5. Ajout section repas assis + déroulé type.
-  title: 'Animation repas mariage : 12 idées et jeux pour un repas assis',
+  title: 'Animation repas mariage : 12 idées et jeux',
   description:
     'Animer un repas de mariage assis : 12 jeux à faire depuis la table (quiz, blind test, Le Bon Ordre…), déroulé type et coordination avec le traiteur.',
   alternates: { canonical: `${BASE}/blog/${SLUG}` },
@@ -56,7 +56,7 @@ const faqs = [
 ];
 
 const H2 = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">{children}</h2>
+  <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">{children}</h2>
 );
 
 export default function Article() {
@@ -66,8 +66,8 @@ export default function Article() {
       h1={<>Comment animer un <span className="text-[#c9a227]">repas de mariage</span> sans casser l&apos;ambiance</>}
       plainTitle="Comment animer un repas de mariage sans casser l'ambiance"
       description="Animations courtes, coordination traiteur et juste dose : les conseils d'un DJ animateur de terrain."
-      heroImage="/images/gallery-6.jpg"
-      heroAlt="Salle de réception de mariage pendant le repas, ambiance chaleureuse"
+      heroImage="/images/prestations/table-faisceaux-guignen-2024.webp"
+      heroAlt="Tables de repas et faisceaux de lumière à Guignen"
       date="1 juillet 2026"
       isoDate="2026-07-01"
       updatedDate="13 novembre 2026"
@@ -78,6 +78,7 @@ export default function Article() {
         { href: '/blog/planning-soiree-mariage', title: 'Planning de soirée mariage', desc: 'Le bon timing du jour J.' },
         { href: '/blog/quiz-ou-blind-test-mariage', title: 'Quiz ou blind test ?', desc: 'Choisir la bonne animation.' },
         { href: '/blog/erreurs-animation-mariage', title: 'Les erreurs d\'animation', desc: 'Ce qui casse l\'ambiance d\'un mariage.' },
+        { href: '/blog/animations-interactives-revolution-mariage', title: "Les animations interactives", desc: "Quiz, blind test et photos en direct." },
       ]}
     >
       <p className="text-lg">

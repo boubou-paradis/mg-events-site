@@ -10,7 +10,7 @@ export default function SiteHeader({ active }: { active?: 'accueil' | 'formules'
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-[#c9a227]/10">
-      <div className="max-w-7xl mx-auto px-6 py-4">
+      <div className="max-w-7xl mx-auto px-6 py-2.5">
         <div className="flex items-center justify-between">
           <Link href="/" className="flex items-center">
             <Image
@@ -18,7 +18,7 @@ export default function SiteHeader({ active }: { active?: 'accueil' | 'formules'
               alt="MG Events Animation DJ Mariage Bretagne"
               width={200}
               height={80}
-              className="h-14 w-auto"
+              className="h-12 w-auto"
             />
           </Link>
           <div className="hidden md:flex items-center gap-6">

@@ -7,7 +7,7 @@ const SLUG = 'animation-digitale-mariage';
 const BASE = 'https://www.mg-events35.com';
 
 export const metadata: Metadata = {
-  title: 'Animation digitale mariage | Quiz, photo & écran géant — AnimaJet',
+  title: 'Animation digitale mariage | Quiz et photos',
   description:
     "L'animation digitale de mariage AnimaJet : smartphone, QR Code, écran géant. Quiz, blind test, partage photo et mur photo, sans application.",
   keywords:

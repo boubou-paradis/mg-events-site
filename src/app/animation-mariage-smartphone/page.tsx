@@ -7,7 +7,7 @@ const SLUG = 'animation-mariage-smartphone';
 const BASE = 'https://www.mg-events35.com';
 
 export const metadata: Metadata = {
-  title: 'Animation mariage smartphone | Jeu sur téléphone sans appli — AnimaJet',
+  title: 'Animation mariage smartphone | Jeu sans appli',
   description:
     "Animation de mariage sur smartphone : vos invités jouent via un simple QR Code, sans application. Quiz, blind test, partage photo sur écran géant.",
   keywords:
@@ -62,8 +62,8 @@ export default function AnimationMariageSmartphone() {
       breadcrumbName="Animation mariage smartphone"
       h1={<>Animation mariage sur <span className="text-[#c9a227]">smartphone</span></>}
       subtitle="Vos invités jouent depuis leur téléphone — sans application, via un simple QR Code"
-      heroImage="/images/gallery-3.jpg"
-      heroAlt="Invités jouant à une animation de mariage depuis leur smartphone via QR Code, sans application"
+      heroImage="/images/prestations/installation-complete-cosse-le-vivien-2026.webp"
+      heroAlt="Écran et régie installés par MG Events pour une animation interactive"
       faqs={faqs}
       extraSchemas={[
         buildClusterServiceSchema({

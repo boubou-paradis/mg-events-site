@@ -47,7 +47,7 @@ const faqs = [
 ];
 
 const H2 = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">{children}</h2>
+  <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">{children}</h2>
 );
 
 export default function Article() {
@@ -57,8 +57,8 @@ export default function Article() {
       h1={<>Les <span className="text-[#c9a227]">questions essentielles</span> à poser à votre DJ de mariage</>}
       plainTitle="Les questions essentielles à poser à votre DJ de mariage"
       description="La checklist complète des questions à poser avant de signer avec un DJ mariage."
-      heroImage="/images/gallery-3.jpg"
-      heroAlt="Rencontre de préparation entre des mariés et leur DJ animateur"
+      heroImage="/images/prestations/regie-miroir-ancien-les-sorinieres-2026.webp"
+      heroAlt="Régie DJ de MG Events installée dans une salle de réception"
       date="1 juillet 2026"
       isoDate="2026-07-01"
       readTime="10 min"

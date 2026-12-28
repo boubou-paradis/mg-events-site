@@ -239,7 +239,7 @@ export interface MediaItem {
 
 export const animajetGallery: MediaItem[] = [
   {
-    src: '/images/animajet-jeux-interactifs-mariage.png',
+    src: '/images/animajet-jeux-interactifs-mariage.jpg',
     alt: 'Interface AnimaJet : quiz, photo mystère, roue de la destinée, mur photo et partage photo en direct pour mariage',
     title: 'AnimaJet — les jeux interactifs de mariage (quiz, photo mystère, roue, mur photo)',
     description:
@@ -264,8 +264,8 @@ export const animajetGallery: MediaItem[] = [
     isPlaceholder: true,
   },
   {
-    src: '/images/gallery-2.jpg',
-    alt: 'Piste de danse et écran géant lors d\'un mariage animé par MG Events',
+    src: '/images/prestations/love-guirlandes-lizio-2026.webp',
+    alt: 'Écran géant et lettres LOVE avant une soirée animée par MG Events',
     title: "Écran géant et animation de soirée de mariage",
     description:
       "L'écran géant au centre de la salle diffuse quiz, scores et photos en direct pendant la soirée dansante.",
@@ -282,8 +282,8 @@ export const animajetGallery: MediaItem[] = [
     isPlaceholder: true,
   },
   {
-    src: '/images/gallery-5.jpg',
-    alt: 'Mosaïque de souvenirs d\'une soirée de mariage en Bretagne',
+    src: '/images/prestations/installation-complete-cosse-le-vivien-2026.webp',
+    alt: 'Écran et régie installés par MG Events avant une soirée',
     title: 'Mur photo collaboratif — souvenirs de mariage',
     description:
       "Tous les clichés de la soirée composent un mur photo vivant, l'un des temps forts visuels de la réception avec AnimaJet.",

@@ -6,7 +6,7 @@ const SLUG = 'prix-dj-soiree';
 const BASE = 'https://www.mg-events35.com';
 
 export const metadata: Metadata = {
-  title: 'Prix DJ soirée : combien coûte un DJ ? Anniversaire, entreprise',
+  title: 'Prix DJ soirée : combien coûte un DJ ?',
   description:
     "Combien coûte un DJ pour une soirée ? Anniversaire dès 600€, entreprise dès 800€, mariage dès 1300€ TTC : ce qui fait varier le prix et comment lire un devis.",
   alternates: { canonical: `${BASE}/blog/${SLUG}` },
@@ -47,7 +47,7 @@ const faqs = [
 ];
 
 const H2 = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">{children}</h2>
+  <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">{children}</h2>
 );
 
 const link = 'text-[#c9a227] hover:underline';
@@ -59,8 +59,8 @@ export default function Article() {
       h1={<><span className="text-[#c9a227]">Combien coûte un DJ</span> pour une soirée ? Anniversaire, entreprise, mariage</>}
       plainTitle="Combien coûte un DJ pour une soirée ? Anniversaire, entreprise, mariage"
       description="Les vrais tarifs d'un DJ professionnel en Bretagne, ce qui les fait varier et comment lire un devis."
-      heroImage="/images/gallery-3.jpg"
-      heroAlt="DJ en animation de soirée avec éclairage"
+      heroImage="/images/prestations/platines-grande-salle-loheac-2025.webp"
+      heroAlt="Grande salle vue depuis les platines de MG Events"
       date="13 novembre 2026"
       isoDate="2026-11-13"
       readTime="7 min"

@@ -4,14 +4,14 @@ import Image from 'next/image';
 import { ArrowLeft, Calendar, Clock, User, Check, Camera, Printer, Star, Sparkles } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Photobooth vintage mariage Bretagne : guide complet 2026',
+  title: 'Photobooth vintage mariage Bretagne : guide 2026',
   description: 'Tout savoir sur le photobooth vintage TSF pour votre mariage en Bretagne : style années 60, impressions instantanées, intégration AnimaJet.',
   alternates: {
     canonical: 'https://www.mg-events35.com/blog/photobooth-vintage-mariage-bretagne',
   },
   openGraph: {
     images: ['https://www.mg-events35.com/images/og-default.jpg'],
-    title: 'Photobooth vintage mariage Bretagne : guide complet 2026',
+    title: 'Photobooth vintage mariage Bretagne : guide 2026',
     description: 'Tout ce qu\'il faut savoir sur le photobooth vintage TSF pour un mariage en Bretagne.',
     url: 'https://www.mg-events35.com/blog/photobooth-vintage-mariage-bretagne',
   },
@@ -22,7 +22,7 @@ export default function Article() {
     <div className="min-h-screen bg-[#0a0a0a]">
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-[#c9a227]/10">
-        <div className="max-w-7xl mx-auto px-6 py-4">
+        <div className="max-w-7xl mx-auto px-6 py-2.5">
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center">
               <Image
@@ -30,7 +30,7 @@ export default function Article() {
                 alt="MG Events Animation DJ Mariage Bretagne"
                 width={200}
                 height={80}
-                className="h-14 w-auto"
+                className="h-12 w-auto"
               />
             </Link>
             <div className="hidden md:flex items-center gap-6">
@@ -47,8 +47,8 @@ export default function Article() {
       <section className="relative pt-24">
         <div className="relative h-[400px]">
           <Image
-            src="/images/photobooth-2.jpg"
-            alt="Photobooth vintage TSF mariage Bretagne - MG Events Animation"
+            src="/images/prestations/neon-photobooth-saint-jean-la-poterie-2026.webp"
+            alt="Photobooth de MG Events et son néon lumineux"
             fill
             className="object-cover"
             priority
@@ -58,15 +58,15 @@ export default function Article() {
       </section>
 
       {/* Content */}
-      <article className="relative -mt-32 pb-20">
+      <article className="relative -mt-32 pb-10">
         <div className="max-w-4xl mx-auto px-6">
-          <Link href="/blog" className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-8">
+          <Link href="/blog" className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-5">
             <ArrowLeft size={16} />
             Retour au blog
           </Link>
 
           {/* Article Header */}
-          <div className="card-dark p-8 mb-8">
+          <div className="card-dark p-6 mb-5">
             <div className="flex flex-wrap items-center gap-4 text-sm text-[#666] mb-4">
               <span className="flex items-center gap-1">
                 <Calendar size={14} />
@@ -104,7 +104,7 @@ export default function Article() {
           </div>
 
           {/* Table des matières */}
-          <div className="card-dark p-6 mb-10 border-[#c9a227]/20">
+          <div className="card-dark p-6 mb-6 border-[#c9a227]/20">
             <p className="text-[#c9a227] text-sm font-medium uppercase tracking-wider mb-4">Dans cet article</p>
             <ol className="space-y-2 text-sm text-[#aaa]">
               <li><a href="#qu-est-ce-qu-un-photobooth-vintage" className="hover:text-[#c9a227] transition-colors">1. Qu&apos;est-ce qu&apos;un photobooth vintage TSF ?</a></li>
@@ -120,7 +120,7 @@ export default function Article() {
           <div className="prose prose-invert max-w-none">
             <div className="text-[#aaa] leading-relaxed space-y-6">
 
-              <h2 id="qu-est-ce-qu-un-photobooth-vintage" className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 id="qu-est-ce-qu-un-photobooth-vintage" className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 1. Qu&apos;est-ce qu&apos;un photobooth vintage TSF ?
               </h2>
               <p>
@@ -149,7 +149,7 @@ export default function Article() {
                 ))}
               </div>
 
-              <h2 id="pourquoi-choisir" className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 id="pourquoi-choisir" className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 2. Pourquoi choisir un photobooth pour votre mariage ?
               </h2>
               <p>
@@ -189,7 +189,7 @@ export default function Article() {
                 <p className="text-[#888] text-sm mt-3">— Marie & Thomas, mariés en septembre 2025 au Domaine de la Bourbansais</p>
               </div>
 
-              <h2 id="notre-photobooth" className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 id="notre-photobooth" className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 3. Notre photobooth TSF : ce qui le rend unique en Bretagne
               </h2>
 
@@ -241,7 +241,7 @@ export default function Article() {
                 ))}
               </div>
 
-              <h2 id="vintage-vs-moderne" className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 id="vintage-vs-moderne" className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 4. Photobooth vintage vs photobooth moderne : lequel choisir ?
               </h2>
               <p>
@@ -299,7 +299,7 @@ export default function Article() {
                 a une valeur émotionnelle bien supérieure à un simple fichier JPEG partagé sur Instagram.
               </p>
 
-              <h2 id="animajet" className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 id="animajet" className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 5. L&apos;alliance photobooth + AnimaJet : la combinaison gagnante
               </h2>
               <p>
@@ -333,7 +333,7 @@ export default function Article() {
                 </p>
               </div>
 
-              <h2 id="faq" className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 id="faq" className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 6. Questions fréquentes sur le photobooth mariage
               </h2>
 
@@ -367,12 +367,12 @@ export default function Article() {
                 ))}
               </div>
 
-              <div className="card-dark p-8 my-12 border-[#c9a227]/30 text-center">
+              <div className="card-dark p-6 my-8 border-[#c9a227]/30 text-center">
                 <h3 className="font-[family-name:var(--font-display)] text-2xl text-white mb-4">
                   Vous voulez le photobooth vintage pour{' '}
                   <span className="text-[#c9a227]">votre mariage en Bretagne</span> ?
                 </h3>
-                <p className="text-[#888] mb-8 max-w-xl mx-auto">
+                <p className="text-[#888] mb-5 max-w-xl mx-auto">
                   Disponible en option ou inclus dans la formule Conte de Fées. Contactez-nous pour vérifier
                   la disponibilité de votre date et recevoir un devis personnalisé sous 24h.
                 </p>
@@ -389,7 +389,7 @@ export default function Article() {
           </div>
 
           {/* Author */}
-          <div className="card-dark p-6 mt-12">
+          <div className="card-dark p-6 mt-8">
             <div className="flex items-center gap-4">
               <div className="w-16 h-16 rounded-full bg-[#c9a227] flex items-center justify-center">
                 <User size={32} className="text-[#0a0a0a]" />
@@ -405,7 +405,7 @@ export default function Article() {
           </div>
 
           {/* Related */}
-          <div className="mt-12">
+          <div className="mt-8">
             <h3 className="font-[family-name:var(--font-display)] text-xl text-white mb-6">
               Articles similaires
             </h3>

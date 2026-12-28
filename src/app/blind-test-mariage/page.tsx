@@ -7,7 +7,7 @@ const SLUG = 'blind-test-mariage';
 const BASE = 'https://www.mg-events35.com';
 
 export const metadata: Metadata = {
-  title: 'Blind test mariage | Animation musicale interactive — AnimaJet',
+  title: 'Blind test mariage | Animation musicale',
   description:
     "Le blind test de mariage interactif : vos invités buzzent depuis leur smartphone, score en direct sur écran géant. Toutes générations, sans application.",
   keywords:
@@ -62,8 +62,8 @@ export default function BlindTestMariage() {
       breadcrumbName="Blind test mariage"
       h1={<>Blind test <span className="text-[#c9a227]">mariage</span></>}
       subtitle="La bataille musicale qui réunit toutes les générations sur la même piste"
-      heroImage="/images/gallery-2.jpg"
-      heroAlt="Blind test musical interactif lors d'une soirée de mariage animée par MG Events"
+      heroImage="/images/prestations/piste-magenta-guignen-2024.webp"
+      heroAlt="Piste de danse éclairée par MG Events avant une soirée"
       faqs={faqs}
       extraSchemas={[
         buildClusterServiceSchema({

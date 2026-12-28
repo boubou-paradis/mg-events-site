@@ -1,18 +1,19 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, ChevronDown, Mail, Phone, MapPin } from 'lucide-react';
+import { ArrowLeft, Mail, Phone, MapPin } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { Section, SectionTitle, Prose, CheckList, Steps } from '@/components/animajet/ClusterSections';
 import { cities } from '@/data/cities';
 import { organizationRef } from '@/lib/schema';
+import Faq from '@/components/Faq';
 
 const SLUG = 'dj-soiree-entreprise';
 const BASE = 'https://www.mg-events35.com';
 
 export const metadata: Metadata = {
-  title: 'DJ Soirée Entreprise Bretagne · Séminaire, gala, CSE · Dès 800€',
+  title: 'DJ Soirée Entreprise Bretagne · Gala, CSE · Dès 800€',
   description:
     "DJ pour soirées d'entreprise en Bretagne : séminaires, galas, vœux, CE/CSE. Animations interactives AnimaJet, photobooth, dès 800€. Devis gratuit.",
   keywords:
@@ -115,26 +116,26 @@ export default function DjSoireeEntreprisePage() {
       <SiteHeader />
 
       {/* Hero */}
-      <section className="relative pt-32 pb-20 overflow-hidden">
+      <section className="relative pt-24 pb-10 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-[#c9a227]/5 to-transparent" />
         <div className="max-w-7xl mx-auto px-6 relative">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-8"
+            className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-5"
           >
             <ArrowLeft size={16} />
             Accueil MG Events
           </Link>
 
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-8 items-center">
             <div>
-              <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-6xl text-white mb-6">
+              <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-5xl text-white mb-6">
                 DJ soirée entreprise en <span className="text-[#c9a227]">Bretagne</span>
               </h1>
               <h2 className="text-xl text-[#aaa] mb-6">
                 Une animation professionnelle et festive qui fédère vos équipes — sans soirée froide ni karaoké subi
               </h2>
-              <div className="text-[#888] leading-relaxed mb-8 space-y-4">
+              <div className="text-[#888] leading-relaxed mb-5 space-y-4">
                 <p>
                   Soirée de fin d&apos;année, séminaire, gala, vœux, événement CE/CSE : un DJ animateur
                   expérimenté, des quiz interactifs auxquels chacun participe depuis son téléphone, et un
@@ -155,8 +156,8 @@ export default function DjSoireeEntreprisePage() {
             <div className="relative">
               <div className="relative aspect-[4/3] rounded-lg overflow-hidden border border-[#c9a227]/20 bg-[#141414]">
                 <Image
-                  src="/images/console-dj-pro.jpg"
-                  alt="Console DJ professionnelle pour animation de soirée d'entreprise en Bretagne - MG Events"
+                  src="/images/prestations/scene-club-sportif-rieux-2026.webp"
+                  alt="Grande scène éclairée par MG Events à Rieux"
                   fill
                   className="object-cover"
                   priority
@@ -224,7 +225,7 @@ export default function DjSoireeEntreprisePage() {
           {formules.map((formule) => (
             <div
               key={formule.name}
-              className={`card-dark p-8 text-center ${formule.popular ? 'border-[#c9a227]/40' : ''}`}
+              className={`card-dark p-6 text-center ${formule.popular ? 'border-[#c9a227]/40' : ''}`}
             >
               {formule.popular && (
                 <p className="text-xs text-[#c9a227] uppercase tracking-wider mb-2">La plus demandée</p>
@@ -241,7 +242,7 @@ export default function DjSoireeEntreprisePage() {
         <p className="text-[#888] text-sm text-center mt-6 max-w-2xl mx-auto">
           Chaque devis est ajusté à votre lieu, vos horaires et le format de votre événement.
         </p>
-        <div className="mt-8 max-w-4xl mx-auto card-dark p-6">
+        <div className="mt-5 max-w-4xl mx-auto card-dark p-6">
           <h3 className="text-[#c9a227] font-medium mb-4">Ce que nous apportons</h3>
           <CheckList
             items={[
@@ -287,22 +288,12 @@ export default function DjSoireeEntreprisePage() {
       </Section>
 
       {/* FAQ */}
-      <section className="py-16 bg-[#0a0a0a]">
-        <div className="max-w-4xl mx-auto px-6">
-          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-12">
+      <section className="py-10 bg-[#0a0a0a]">
+        <div className="max-w-7xl mx-auto px-6">
+          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-6">
             Questions <span className="text-[#c9a227]">fréquentes</span>
           </h2>
-          <div className="space-y-4">
-            {faqs.map((faq, index) => (
-              <div key={index} className="card-dark p-6">
-                <h3 className="text-white font-medium mb-3 flex items-start gap-3">
-                  <ChevronDown size={20} className="text-[#c9a227] shrink-0 mt-0.5" />
-                  {faq.question}
-                </h3>
-                <p className="text-[#888] ml-8">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
+          <Faq items={faqs} />
         </div>
       </section>
 
@@ -329,12 +320,12 @@ export default function DjSoireeEntreprisePage() {
       </Section>
 
       {/* CTA final */}
-      <section className="py-20 bg-gradient-to-b from-[#141414] to-[#0a0a0a]">
+      <section className="py-12 bg-gradient-to-b from-[#141414] to-[#0a0a0a]">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white mb-6">
             Offrez à vos équipes une soirée <span className="text-[#c9a227]">dont elles parleront encore lundi</span>
           </h2>
-          <p className="text-[#888] mb-8">
+          <p className="text-[#888] mb-5">
             Décrivez-nous votre événement : date, lieu, nombre de collaborateurs, format souhaité.
             Réponse et devis personnalisé sous 24h.
           </p>

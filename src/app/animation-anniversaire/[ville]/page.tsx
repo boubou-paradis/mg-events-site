@@ -1,10 +1,11 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, Star, Mic2, Camera, PartyPopper, Music, Phone, Mail, MapPin, ChevronDown, Cake, Gift, Sparkles, HelpCircle } from 'lucide-react';
+import { ArrowLeft, Mic2, Camera, PartyPopper, Music, Phone, Mail, Cake, Gift, Sparkles } from 'lucide-react';
 import { getCityBySlug, getBirthdayCitySlugs, type City } from '@/data/cities';
 import { notFound } from 'next/navigation';
 import { organizationRef } from '@/lib/schema';
+import Faq from '@/components/Faq';
 
 // Génération statique des pages anniversaire (5 villes principales)
 export async function generateStaticParams() {
@@ -166,7 +167,7 @@ export default async function AnimationAnniversaire({ params }: { params: Promis
 
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-[#c9a227]/10">
-        <div className="max-w-7xl mx-auto px-6 py-4">
+        <div className="max-w-7xl mx-auto px-6 py-2.5">
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center">
               <Image
@@ -174,7 +175,7 @@ export default async function AnimationAnniversaire({ params }: { params: Promis
                 alt="MG Events Animation"
                 width={200}
                 height={80}
-                className="h-14 w-auto"
+                className="h-12 w-auto"
               />
             </Link>
             <div className="hidden md:flex items-center gap-6">
@@ -188,28 +189,28 @@ export default async function AnimationAnniversaire({ params }: { params: Promis
       </header>
 
       {/* Hero */}
-      <section className="relative pt-32 pb-20 overflow-hidden">
+      <section className="relative pt-24 pb-10 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-[#c9a227]/5 to-transparent" />
         <div className="max-w-7xl mx-auto px-6 relative">
-          <Link href="/" className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-8">
+          <Link href="/" className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-5">
             <ArrowLeft size={16} />
             Retour à l&apos;accueil
           </Link>
 
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-8 items-center">
             <div>
-              <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-6xl text-white mb-6">
+              <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-5xl text-white mb-6">
                 Animation Anniversaire <span className="text-[#c9a227]">{city.name}</span>
               </h1>
               <h2 className="text-xl text-[#aaa] mb-6">
                 DJ pour votre fête d&apos;anniversaire à {city.name}
               </h2>
-              <p className="text-[#888] leading-relaxed mb-8">
+              <p className="text-[#888] leading-relaxed mb-5">
                 Vous organisez un <strong className="text-white">anniversaire à {city.name}</strong> ?
                 MG Events Animation transforme votre fête en un moment inoubliable avec une
                 <span className="text-[#c9a227]"> animation musicale sur mesure</span>.
               </p>
-              <p className="text-[#888] leading-relaxed mb-8">
+              <p className="text-[#888] leading-relaxed mb-5">
                 30 ans, 40 ans, 50 ans ou plus — chaque anniversaire mérite une célébration à la hauteur !
                 <strong className="text-white"> Karaoké, quiz musical, photobooth</strong>, playlist personnalisée :
                 nous créons l&apos;ambiance qui vous ressemble.
@@ -228,8 +229,8 @@ export default async function AnimationAnniversaire({ params }: { params: Promis
             <div className="relative">
               <div className="aspect-[4/3] rounded-lg overflow-hidden border border-[#c9a227]/20">
                 <Image
-                  src="/images/gallery-3.jpg"
-                  alt={`Animation anniversaire ${city.name}`}
+                  src="/images/prestations/scene-turquoise-carentoir-2025.webp"
+                  alt="Scène et éclairages installés par MG Events pour une soirée"
                   fill
                   className="object-cover"
                 />
@@ -240,15 +241,15 @@ export default async function AnimationAnniversaire({ params }: { params: Promis
       </section>
 
       {/* Points forts */}
-      <section className="py-16 bg-[#0a0a0a]">
+      <section className="py-10 bg-[#0a0a0a]">
         <div className="max-w-7xl mx-auto px-6">
-          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-12">
+          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-6">
             Une fête <span className="text-[#c9a227]">inoubliable</span> à {city.name}
           </h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             {pointsForts.map((point, index) => (
-              <div key={index} className="card-dark p-6 text-center">
-                <point.icon size={40} className="text-[#c9a227] mx-auto mb-4" />
+              <div key={index} className="card-dark p-4 text-center">
+                <point.icon size={28} className="text-[#c9a227] mx-auto mb-2" />
                 <h3 className="text-white font-medium mb-2">{point.title}</h3>
                 <p className="text-[#888] text-sm">{point.description}</p>
               </div>
@@ -258,19 +259,19 @@ export default async function AnimationAnniversaire({ params }: { params: Promis
       </section>
 
       {/* Services anniversaire */}
-      <section className="py-16 bg-[#141414]">
+      <section className="py-10 bg-[#141414]">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-4">
             Nos services <span className="text-[#c9a227]">anniversaire</span>
           </h2>
-          <p className="text-[#888] text-center mb-12 max-w-3xl mx-auto">
+          <p className="text-[#888] text-center mb-6 max-w-3xl mx-auto">
             Des animations adaptées à tous les âges et toutes les envies
           </p>
 
-          <div className="grid md:grid-cols-3 gap-6 mb-12">
+          <div className="grid md:grid-cols-3 gap-6 mb-6">
             {birthdayFeatures.map((feat, index) => (
-              <div key={index} className="card-dark p-6 text-center">
-                <feat.icon size={40} className="text-[#c9a227] mx-auto mb-4" />
+              <div key={index} className="card-dark p-4 text-center">
+                <feat.icon size={28} className="text-[#c9a227] mx-auto mb-2" />
                 <div className="text-xl font-[family-name:var(--font-display)] text-white mb-1">
                   <strong>{feat.value}</strong> {feat.label}
                 </div>
@@ -326,12 +327,12 @@ export default async function AnimationAnniversaire({ params }: { params: Promis
       </section>
 
       {/* Formules */}
-      <section className="py-16 bg-[#0a0a0a]">
+      <section className="py-10 bg-[#0a0a0a]">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-4">
             Nos <span className="text-[#c9a227]">formules anniversaire</span>
           </h2>
-          <p className="text-[#888] text-center mb-12">
+          <p className="text-[#888] text-center mb-6">
             Des prestations pour tous les budgets
           </p>
           <div className="grid md:grid-cols-3 gap-6">
@@ -358,22 +359,12 @@ export default async function AnimationAnniversaire({ params }: { params: Promis
       </section>
 
       {/* FAQ */}
-      <section className="py-16 bg-[#141414]">
-        <div className="max-w-4xl mx-auto px-6">
-          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-12">
+      <section className="py-10 bg-[#141414]">
+        <div className="max-w-7xl mx-auto px-6">
+          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-6">
             Questions <span className="text-[#c9a227]">fréquentes</span> - Anniversaire
           </h2>
-          <div className="space-y-4">
-            {faqs.map((faq, index) => (
-              <div key={index} className="card-dark p-6">
-                <h3 className="text-white font-medium mb-3 flex items-start gap-3">
-                  <ChevronDown size={20} className="text-[#c9a227] shrink-0 mt-0.5" />
-                  {faq.question}
-                </h3>
-                <p className="text-[#888] ml-8">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
+          <Faq items={faqs} />
         </div>
 
         {/* FAQ Schema */}
@@ -394,12 +385,12 @@ export default async function AnimationAnniversaire({ params }: { params: Promis
       </section>
 
       {/* CTA Final */}
-      <section className="py-20 bg-gradient-to-b from-[#141414] to-[#0a0a0a]">
+      <section className="py-12 bg-gradient-to-b from-[#141414] to-[#0a0a0a]">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white mb-6">
             Fêtez votre anniversaire en <span className="text-[#c9a227]">grand</span> à {city.name}
           </h2>
-          <p className="text-[#888] mb-8">
+          <p className="text-[#888] mb-5">
             Contactez-nous pour discuter de votre projet et recevoir un devis personnalisé.
           </p>
           <div className="flex flex-wrap justify-center gap-4">

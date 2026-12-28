@@ -7,7 +7,7 @@ const SLUG = 'animation-moderne-mariage';
 const BASE = 'https://www.mg-events35.com';
 
 export const metadata: Metadata = {
-  title: 'Animation moderne mariage | Idées originales 2026 — AnimaJet',
+  title: 'Animation moderne mariage | Idées originales',
   description:
     "Une animation de mariage moderne et originale : jeux interactifs sur smartphone, partage photo en direct, quiz et blind test sur écran géant.",
   keywords:
@@ -62,8 +62,8 @@ export default function AnimationModerneMariage() {
       breadcrumbName="Animation moderne mariage"
       h1={<>Animation <span className="text-[#c9a227]">moderne</span> de mariage</>}
       subtitle="Des animations interactives à l'opposé des classiques ringards — pensées pour 2026"
-      heroImage="/images/gallery-4.jpg"
-      heroAlt="Animation de mariage moderne et interactive : invités connectés sur écran géant"
+      heroImage="/images/prestations/mur-pierre-guirlandes-taupont-2025.webp"
+      heroAlt="Mur de pierre mis en lumière par MG Events à Taupont"
       faqs={faqs}
       extraSchemas={[
         buildClusterServiceSchema({

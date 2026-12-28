@@ -150,7 +150,7 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-16 bg-[#0a0a0a]">
+    <section id="contact" className="py-10 bg-[#0a0a0a]">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-8">
           {/* Info */}
@@ -159,13 +159,13 @@ export default function ContactSection() {
             <h2 className="section-title text-white mb-6">
               Parlons de votre <span className="text-gradient-gold">projet</span>
             </h2>
-            <p className="text-[#888] mb-8 leading-relaxed">
+            <p className="text-[#888] mb-5 leading-relaxed">
               Chaque événement est unique. Contactez-nous pour discuter de vos envies
               et recevoir un devis personnalisé sous 24h.
             </p>
 
             {/* Contact info */}
-            <div className="space-y-6">
+            <div className="space-y-4">
               <a
                 href="tel:+33648106166"
                 className="flex items-center gap-4 text-[#aaa] hover:text-[#c9a227] transition-colors"
@@ -204,7 +204,7 @@ export default function ContactSection() {
             </div>
 
             {/* Règle kilométrique — visible avant l'envoi de la demande */}
-            <div className="mt-8 rounded-lg border border-[#c9a227]/40 bg-[#1a1a2e] px-5 py-4">
+            <div className="mt-5 rounded-lg border border-[#c9a227]/40 bg-[#1a1a2e] px-5 py-4">
               <p className="text-sm text-[#e8e8ea] leading-relaxed">
                 <span className="text-[#c9a227] font-semibold">Frais de déplacement</span> — MG Events est basé à
                 Redon&nbsp;(35). Les forfaits incluent jusqu&apos;à{' '}
@@ -215,8 +215,8 @@ export default function ContactSection() {
           </div>
 
           {/* Form */}
-          <div className="card-dark p-8 hover:border-[#c9a227]/40 transition-all duration-300">
-            <form onSubmit={handleSubmit} className="space-y-6">
+          <div className="card-dark p-6 hover:border-[#c9a227]/40 transition-all duration-300">
+            <form onSubmit={handleSubmit} className="space-y-4">
               {/* Honeypot anti-spam : invisible pour les humains, rempli par les bots */}
               <div className="absolute opacity-0 pointer-events-none h-0 overflow-hidden" aria-hidden="true">
                 <label>
@@ -319,7 +319,7 @@ export default function ContactSection() {
               </div>
 
               {/* Code postal & Ville */}
-              <div className="grid sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="contact-postal" className="block text-sm text-[#888] mb-2">Code postal *</label>
                   <input
@@ -351,7 +351,7 @@ export default function ContactSection() {
               </div>
 
               {/* Event type & Formule */}
-              <div className="grid sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="contact-event-type" className="block text-sm text-[#888] mb-2">Type d&apos;événement</label>
                   <select

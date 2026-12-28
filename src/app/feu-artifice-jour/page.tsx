@@ -1,17 +1,18 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, ChevronDown, Mail, Phone, ArrowRight, Check, Lock } from 'lucide-react';
+import { ArrowLeft, Mail, Phone, ArrowRight, Check, Lock } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { Section, SectionTitle, Prose, CheckList, Steps } from '@/components/animajet/ClusterSections';
 import { organizationRef } from '@/lib/schema';
+import Faq from '@/components/Faq';
 
 const SLUG = 'feu-artifice-jour';
 const BASE = 'https://www.mg-events35.com';
 
 export const metadata: Metadata = {
-  title: 'Feu d\'Artifice de Jour Mariage Bretagne | Explosion de Couleurs',
+  title: 'Feu d\'artifice de jour mariage Bretagne | 180€',
   description:
     'Jets de fumée colorée au moment fort de votre cérémonie : 4 couleurs, 180€ TTC. Option réservée à nos clients DJ mariage en Bretagne.',
   keywords:
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     description:
       "Jets de fumée colorée, 4 couleurs au choix, déclenchement synchronisé. Un effet spectaculaire en plein jour pour des photos inoubliables. 180€ TTC, en complément d'une formule DJ MG Events uniquement.",
     url: `${BASE}/${SLUG}`,
-    images: [{ url: `${BASE}/images/feu-artifice-jour-mariage.png` }],
+    images: [{ url: `${BASE}/images/feu-artifice-jour-mariage.jpg` }],
   },
 };
 
@@ -112,7 +113,7 @@ export default function FeuArtificeJourPage() {
       <SiteHeader />
 
       {/* Hero */}
-      <section className="relative pt-32 pb-20 overflow-hidden">
+      <section className="relative pt-24 pb-10 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-[#c9a227]/5 to-transparent" />
         {/* Halos colorés (clin d'œil à l'explosion de couleurs) */}
         <div className="absolute top-10 right-1/4 w-72 h-72 bg-fuchsia-500/10 rounded-full blur-3xl" />
@@ -120,18 +121,18 @@ export default function FeuArtificeJourPage() {
         <div className="max-w-7xl mx-auto px-6 relative">
           <Link
             href="/#feu-artifice-jour"
-            className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-8"
+            className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-5"
           >
             <ArrowLeft size={16} />
             Nos animations de mariage
           </Link>
 
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-8 items-center">
             <div>
               <span className="inline-flex items-center gap-2 px-3 py-1 mb-5 bg-[#c9a227] text-[#0a0a0a] text-xs font-semibold uppercase tracking-wider rounded-full">
                 Nouveauté
               </span>
-              <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-6xl text-white mb-6">
+              <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-5xl text-white mb-6">
                 Feu d&apos;Artifice de Jour — <span className="text-[#c9a227]">Explosion de Couleurs</span>
               </h1>
               <h2 className="text-xl text-[#aaa] mb-6">
@@ -146,7 +147,7 @@ export default function FeuArtificeJourPage() {
                   disponible en location ou installation seule.
                 </span>
               </p>
-              <div className="text-[#888] leading-relaxed mb-8 space-y-4">
+              <div className="text-[#888] leading-relaxed mb-5 space-y-4">
                 <p>
                   Imaginez la sortie des mariés ou la fin de votre cérémonie laïque sublimée par des
                   <strong className="text-white"> jets de fumée colorée</strong> qui libèrent
@@ -168,7 +169,7 @@ export default function FeuArtificeJourPage() {
             <div className="relative">
               <div className="relative aspect-[4/3] rounded-lg overflow-hidden border border-[#c9a227]/20 bg-[#141414]">
                 <Image
-                  src="/images/feu-artifice-jour-mariage.png"
+                  src="/images/feu-artifice-jour-mariage.jpg"
                   alt="Feu d'artifice de jour - tir de fumée colorée lors d'une cérémonie de mariage en Bretagne - MG Events"
                   fill
                   className="object-contain"
@@ -259,7 +260,7 @@ export default function FeuArtificeJourPage() {
             une toute autre dimension.
           </p>
         </Prose>
-        <div className="mt-8 card-dark p-6">
+        <div className="mt-5 card-dark p-6">
           <h3 className="text-[#c9a227] font-medium mb-4">Ce que le feu d&apos;artifice de jour apporte à votre mariage</h3>
           <CheckList
             items={[
@@ -275,7 +276,7 @@ export default function FeuArtificeJourPage() {
         </div>
 
         {/* Tarif */}
-        <div className="mt-8 grid sm:grid-cols-2 gap-4">
+        <div className="mt-5 grid sm:grid-cols-2 gap-4">
           <div className="card-dark p-6">
             <p className="text-xs text-[#c9a227] uppercase tracking-wider mb-2">Disponibilité</p>
             <p className="text-white font-[family-name:var(--font-display)] text-lg mb-1">
@@ -303,27 +304,17 @@ export default function FeuArtificeJourPage() {
       </Section>
 
       {/* FAQ */}
-      <section className="py-16 bg-[#141414]">
-        <div className="max-w-4xl mx-auto px-6">
-          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-12">
+      <section className="py-10 bg-[#141414]">
+        <div className="max-w-7xl mx-auto px-6">
+          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-6">
             Questions <span className="text-[#c9a227]">fréquentes</span>
           </h2>
-          <div className="space-y-4">
-            {faqs.map((faq, index) => (
-              <div key={index} className="card-dark p-6">
-                <h3 className="text-white font-medium mb-3 flex items-start gap-3">
-                  <ChevronDown size={20} className="text-[#c9a227] shrink-0 mt-0.5" />
-                  {faq.question}
-                </h3>
-                <p className="text-[#888] ml-8">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
+          <Faq items={faqs} />
         </div>
       </section>
 
       {/* CTA final */}
-      <section className="py-20 bg-gradient-to-b from-[#141414] to-[#0a0a0a]">
+      <section className="py-12 bg-gradient-to-b from-[#141414] to-[#0a0a0a]">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white mb-6">
             Une <span className="text-[#c9a227]">explosion de couleurs</span> pour votre grand jour
@@ -332,7 +323,7 @@ export default function FeuArtificeJourPage() {
             Ajoutez le feu d&apos;artifice de jour à votre formule DJ MG Events : 180€ TTC pour un tir de 4
             couleurs au choix, sur demande et selon disponibilité à votre date.
           </p>
-          <p className="text-sm text-[#e8e8ea] mb-8 inline-flex items-start gap-2 rounded-lg border border-[#c9a227]/40 bg-[#1a1a2e] px-4 py-3 text-left">
+          <p className="text-sm text-[#e8e8ea] mb-5 inline-flex items-start gap-2 rounded-lg border border-[#c9a227]/40 bg-[#1a1a2e] px-4 py-3 text-left">
             <Lock size={16} className="mt-0.5 shrink-0 text-[#c9a227]" aria-hidden="true" />
             <span>
               Option réservée à nos clients : elle n&apos;est pas proposée seule, ni en location ni en
@@ -348,6 +339,9 @@ export default function FeuArtificeJourPage() {
               Voir nos formules <ArrowRight size={16} />
             </Link>
           </div>
+          <p className="mt-5 text-sm">
+            <Link href="/blog/feu-artifice-jour-mariage-poudre-holi" className="text-[#c9a227] hover:underline">Lire notre guide du feu d&apos;artifice de jour</Link>
+          </p>
         </div>
       </section>
 

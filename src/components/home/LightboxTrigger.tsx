@@ -20,23 +20,31 @@ export default function LightboxTrigger({
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    document.body.style.overflow = isOpen ? 'hidden' : '';
+    if (!isOpen) return;
+    document.body.style.overflow = 'hidden';
+    const fermer = (e: KeyboardEvent) => e.key === 'Escape' && setIsOpen(false);
+    window.addEventListener('keydown', fermer);
     return () => {
+      window.removeEventListener('keydown', fermer);
       document.body.style.overflow = '';
     };
   }, [isOpen]);
 
   return (
     <>
-      <div className={className} onClick={() => setIsOpen(true)}>
+      <button type="button" className={`block w-full text-left ${className ?? ''}`} onClick={() => setIsOpen(true)} aria-label={`Agrandir la photo : ${alt}`}>
         {children}
-      </div>
+      </button>
       {isOpen && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={alt}
           className="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center p-4 cursor-zoom-out"
           onClick={() => setIsOpen(false)}
         >
           <button
+            autoFocus
             onClick={() => setIsOpen(false)}
             className="absolute top-6 right-6 text-white/80 hover:text-white transition-colors z-10"
             aria-label="Fermer"

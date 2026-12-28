@@ -47,7 +47,7 @@ const faqs = [
 ];
 
 const H2 = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">{children}</h2>
+  <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">{children}</h2>
 );
 
 export default function Article() {
@@ -57,8 +57,8 @@ export default function Article() {
       h1={<>Combien coûte un <span className="text-[#c9a227]">DJ de mariage</span> en Bretagne ?</>}
       plainTitle="Combien coûte un DJ de mariage en Bretagne ?"
       description="Les vraies variables qui font le prix d'un DJ mariage en Bretagne, et comment comparer les devis."
-      heroImage="/images/console-dj-pro.jpg"
-      heroAlt="Console DJ professionnelle installée pour un mariage en Bretagne"
+      heroImage="/images/prestations/regie-boule-fleurs-cosse-le-vivien-2026.webp"
+      heroAlt="Régie DJ de MG Events décorée de fleurs, avec boule à facettes"
       date="1 juillet 2026"
       isoDate="2026-07-01"
       updatedDate="27 décembre 2026"
@@ -69,6 +69,7 @@ export default function Article() {
         { href: '/tarifs-dj-mariage', title: 'Nos tarifs DJ mariage', desc: 'Formules et options MG Events, en toute transparence.' },
         { href: '/blog/questions-a-poser-dj-mariage', title: 'Questions à poser à son DJ', desc: 'La checklist avant de signer.' },
         { href: '/blog/comment-choisir-dj-mariage-bretagne', title: 'Comment choisir son DJ', desc: 'Les critères qui comptent vraiment.' },
+        { href: '/blog/prix-dj-soiree', title: "Prix d'un DJ de soirée", desc: "Anniversaire, entreprise, mariage." },
       ]}
     >
       <p className="text-lg">

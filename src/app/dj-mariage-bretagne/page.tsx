@@ -1,10 +1,14 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, Star, Mic2, Camera, Sparkles, Music, Phone, Mail, MapPin, ChevronDown, Calendar, Users, Lightbulb, Volume2 } from 'lucide-react';
+import { ArrowLeft, Star, Mic2, Camera, Sparkles, Music, Phone, Mail, MapPin, Calendar, Users, Lightbulb, Volume2 } from 'lucide-react';
 import AnimaJetMeshBlock from '@/components/animajet/AnimaJetMeshBlock';
 import { getCityBySlug } from '@/data/cities';
 import { organizationRef } from '@/lib/schema';
+import AvisClients from '@/components/AvisClients';
+import PhotosPrestations from '@/components/PhotosPrestations';
+import { photosParDepartement } from '@/data/photos';
+import Faq from '@/components/Faq';
 
 // Slug dé-accentué (NFD) — évite que les accents (é, è, â…) deviennent des "-"
 const citySlug = (name: string) =>
@@ -201,7 +205,7 @@ export default function DJMariageBretagne() {
 
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-[#c9a227]/10">
-        <div className="max-w-7xl mx-auto px-6 py-4">
+        <div className="max-w-7xl mx-auto px-6 py-2.5">
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center">
               <Image
@@ -209,7 +213,7 @@ export default function DJMariageBretagne() {
                 alt="MG Events Animation DJ Mariage Bretagne"
                 width={200}
                 height={80}
-                className="h-14 w-auto"
+                className="h-12 w-auto"
               />
             </Link>
             <div className="hidden md:flex items-center gap-6">
@@ -223,17 +227,17 @@ export default function DJMariageBretagne() {
       </header>
 
       {/* Hero */}
-      <section className="relative pt-32 pb-20 overflow-hidden">
+      <section className="relative pt-24 pb-10 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-[#c9a227]/5 to-transparent" />
         <div className="max-w-7xl mx-auto px-6 relative">
-          <Link href="/" className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-8">
+          <Link href="/" className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-5">
             <ArrowLeft size={16} />
             Retour à l&apos;accueil
           </Link>
 
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-8 items-center">
             <div>
-              <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-6xl text-white mb-6">
+              <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-5xl text-white mb-6">
                 DJ mariage <span className="text-[#c9a227]">en Bretagne</span>
               </h1>
               <h2 className="text-xl text-[#aaa] mb-6">
@@ -271,7 +275,7 @@ export default function DJMariageBretagne() {
                 Cette formation terrain — lire une piste, sentir une ambiance, adapter la programmation en temps réel —
                 est ce qui fait la différence entre un DJ de cérémonie et un vrai animateur de soirée.
               </p>
-              <p className="text-[#888] leading-relaxed mb-8">
+              <p className="text-[#888] leading-relaxed mb-5">
                 Et avec <span className="text-[#c9a227]">AnimaJet</span> — quiz interactif,
                 photo mystère sur grand écran, blind test live —, la plateforme que nous avons conçue et développée, nous ajoutons une dimension participative
                 au cœur de votre soirée. <strong className="text-white">De la cérémonie laïque à la soirée dansante</strong>,
@@ -305,16 +309,22 @@ export default function DJMariageBretagne() {
         </div>
       </section>
 
+      {/* Photos réelles */}
+      <PhotosPrestations
+        photos={photosParDepartement['bretagne']}
+        titre={<>Nos installations <span className="text-[#c9a227]">en Bretagne</span></>}
+      />
+
       {/* Nos différenciateurs */}
-      <section className="py-16 bg-[#0a0a0a]">
+      <section className="py-10 bg-[#0a0a0a]">
         <div className="max-w-7xl mx-auto px-6">
-          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-12">
-            Ce que les autres DJ bretons <span className="text-[#c9a227]">n&apos;ont pas</span>
+          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-6">
+            Ce qui fait <span className="text-[#c9a227]">notre différence</span>
           </h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="rail grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {differentiateurs.map((d, index) => (
-              <div key={index} className="card-dark p-6 text-center">
-                <d.icon size={40} className="text-[#c9a227] mx-auto mb-4" />
+              <div key={index} className="card-dark p-4 text-center">
+                <d.icon size={28} className="text-[#c9a227] mx-auto mb-2" />
                 <h3 className="text-white font-medium mb-2">{d.title}</h3>
                 <p className="text-[#888] text-sm">{d.desc}</p>
               </div>
@@ -324,16 +334,16 @@ export default function DJMariageBretagne() {
       </section>
 
       {/* Services inclus */}
-      <section className="py-16 bg-[#141414]">
+      <section className="py-10 bg-[#141414]">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-4">
             Une prestation <span className="text-[#c9a227]">complète</span> de A à Z
           </h2>
-          <p className="text-[#888] text-center mb-12 max-w-3xl mx-auto">
+          <p className="text-[#888] text-center mb-6 max-w-3xl mx-auto">
             Sonorisation et éclairage professionnels, animations interactives, coordination avec vos prestataires —
             tout est inclus dans votre devis.
           </p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
             {servicesInclus.map((s, index) => (
               <div key={index} className="card-dark p-5">
                 <s.icon size={30} className="text-[#c9a227] mb-3" />
@@ -348,7 +358,7 @@ export default function DJMariageBretagne() {
               <div className="flex-1">
                 <h3 className="text-white font-medium mb-1">Wedding planners & organisateurs de mariages bretons</h3>
                 <p className="text-[#888] text-sm">
-                  Nous travaillons régulièrement en binôme avec les wedding planners de Bretagne.
+                  Nous travaillons en binôme avec votre wedding planner.
                   Coordination programme et timings en amont, communication en temps réel le jour J.
                   Nous respectons votre organisation et nous y adaptons sans friction.
                 </p>
@@ -386,12 +396,12 @@ export default function DJMariageBretagne() {
       </section>
 
       {/* Zones par département */}
-      <section className="py-16 bg-[#0a0a0a]">
+      <section className="py-10 bg-[#0a0a0a]">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-4">
             Nos zones d&apos;intervention <span className="text-[#c9a227]">pour les mariages</span>
           </h2>
-          <p className="text-[#888] text-center mb-12 max-w-3xl mx-auto">
+          <p className="text-[#888] text-center mb-6 max-w-3xl mx-auto">
             MG Events est basé à <strong className="text-white">Redon (35)</strong> et intervient prioritairement dans
             les secteurs de l&apos;Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon
             approximatif de 100 km autour de Redon.{' '}
@@ -400,7 +410,7 @@ export default function DJMariageBretagne() {
             kilomètre, indiqué sur le devis. Attention : les 100 km inclus sont un trajet aller-retour, pas un rayon.
           </p>
           {departmentGroups.map((group) => (
-          <div key={group.label} className="mb-12 last:mb-0">
+          <div key={group.label} className="mb-6 last:mb-0">
             <div className="mb-6">
               <h3 className="font-[family-name:var(--font-display)] text-2xl text-[#c9a227] mb-1">
                 {group.label}
@@ -458,7 +468,7 @@ export default function DJMariageBretagne() {
           ))}
 
           {/* Renvoi vers le guide informatif — ancre volontairement non commerciale */}
-          <p className="text-[#888] text-sm text-center mt-10 max-w-3xl mx-auto">
+          <p className="text-[#888] text-sm text-center mt-6 max-w-3xl mx-auto">
             Vous comparez encore plusieurs prestataires ?{' '}
             <Link href="/blog/comment-choisir-dj-mariage-bretagne" className="text-[#c9a227] hover:underline">
               Consultez notre guide pour bien choisir votre DJ
@@ -469,12 +479,12 @@ export default function DJMariageBretagne() {
       </section>
 
       {/* Lieux en Bretagne */}
-      <section className="py-16 bg-[#141414]">
+      <section className="py-10 bg-[#141414]">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-4">
             Châteaux, domaines et <span className="text-[#c9a227]">demeures de caractère</span>
           </h2>
-          <p className="text-[#888] text-center mb-8 max-w-3xl mx-auto">
+          <p className="text-[#888] text-center mb-5 max-w-3xl mx-auto">
             Nous intervenons dans les plus beaux lieux de réception bretons : châteaux historiques, domaines face à la mer,
             manoirs en granit, abbayes... Chaque salle a ses spécificités acoustiques — nous arrivons préparés.
           </p>
@@ -490,64 +500,26 @@ export default function DJMariageBretagne() {
         </div>
       </section>
 
-      {/* Témoignages */}
-      <section className="py-16 bg-[#0a0a0a]">
-        <div className="max-w-7xl mx-auto px-6">
-          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-12">
-            Ils nous ont fait confiance <span className="text-[#c9a227]">en Bretagne</span>
-          </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              { text: "Merci à Guillaume et Laurence pour leur superbe prestation à notre mariage à Rennes ! Les invités ont été conquis et ont enflammé le dancefloor toute la nuit.", author: "Morane & Kevin", location: "Rennes — Domaine de Cicé-Blossac" },
-              { text: "Mariage parfait au Château de Keriolet ! Guillaume et Laurence ont su créer une ambiance magique du début à la fin. On recommande les yeux fermés.", author: "Marine & Loïc", location: "Concarneau — Château de Keriolet" },
-              { text: "Les animations AnimaJet ont fait un carton ! Tous nos invités, des grands-parents aux enfants, ont joué au quiz. On ne pensait pas que ça pouvait être aussi immersif.", author: "Aurélie & Sébastien", location: "Château-Gontier — Mayenne" },
-              { text: "Une soirée magique au bord de la mer à Saint-Malo ! Les étincelles froides pendant l'ouverture de bal resteront gravées dans nos mémoires.", author: "Marine & Thomas", location: "Saint-Malo — Côte d'Émeraude" },
-              { text: "Mariage face au Golfe du Morbihan, une ambiance féerique jusqu'au bout de la nuit. Guillaume sait vraiment lire sa piste. Merci !", author: "Anaïs & Romain", location: "Arradon — Golfe du Morbihan" },
-              { text: "De la cérémonie laïque à la fermeture du dancefloor, tout était parfait. Équipe réactive, matériel nickel, ambiance au top. 10/10.", author: "Camille & Julien", location: "Nantes — Domaine de la Frémoire" },
-            ].map((t, i) => (
-              <div key={i} className="card-dark p-6">
-                <div className="flex mb-4">
-                  {[...Array(5)].map((_, j) => <Star key={j} size={18} fill="#c9a227" className="text-[#c9a227]" />)}
-                </div>
-                <blockquote className="text-[#aaa] italic mb-4">&ldquo;{t.text}&rdquo;</blockquote>
-                <p className="text-white font-medium">{t.author}</p>
-                <p className="text-[#888] text-sm flex items-center gap-1">
-                  <MapPin size={14} className="text-[#c9a227]" />
-                  {t.location}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Avis réels */}
+      <AvisClients />
 
       {/* FAQ */}
-      <section className="py-16 bg-[#141414]">
-        <div className="max-w-4xl mx-auto px-6">
-          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-12">
+      <section className="py-10 bg-[#141414]">
+        <div className="max-w-7xl mx-auto px-6">
+          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-6">
             Questions <span className="text-[#c9a227]">fréquentes</span> — DJ Mariage Bretagne
           </h2>
-          <div className="space-y-4">
-            {faqs.map((faq, index) => (
-              <div key={index} className="card-dark p-6">
-                <h3 className="text-white font-medium mb-3 flex items-start gap-3">
-                  <ChevronDown size={20} className="text-[#c9a227] shrink-0 mt-0.5" />
-                  {faq.question}
-                </h3>
-                <p className="text-[#888] ml-8">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
+          <Faq items={faqs} />
         </div>
       </section>
 
       {/* Blog */}
-      <section className="py-16 bg-[#0a0a0a]">
+      <section className="py-10 bg-[#0a0a0a]">
         <div className="max-w-7xl mx-auto px-6">
-          <h2 className="font-[family-name:var(--font-display)] text-2xl text-white text-center mb-8">
+          <h2 className="font-[family-name:var(--font-display)] text-2xl text-white text-center mb-5">
             Conseils pour votre <span className="text-[#c9a227]">mariage en Bretagne</span>
           </h2>
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="rail grid md:grid-cols-3 gap-4">
             <Link href="/blog/comment-choisir-dj-mariage-bretagne" className="card-dark p-5 group hover:border-[#c9a227]/40 transition-colors">
               <h3 className="text-white font-medium mb-2 group-hover:text-[#c9a227] transition-colors">Les critères pour choisir son DJ de mariage</h3>
               <p className="text-[#888] text-sm">Notre guide en 10 points et les questions à poser avant de signer.</p>
@@ -565,9 +537,9 @@ export default function DJMariageBretagne() {
       </section>
 
       {/* Maillage prestations */}
-      <section className="py-16 bg-[#141414]">
+      <section className="py-10 bg-[#141414]">
         <div className="max-w-7xl mx-auto px-6">
-          <h2 className="font-[family-name:var(--font-display)] text-2xl text-white text-center mb-8">
+          <h2 className="font-[family-name:var(--font-display)] text-2xl text-white text-center mb-5">
             Nos prestations pour votre <span className="text-[#c9a227]">mariage</span>
           </h2>
           <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
@@ -603,12 +575,12 @@ export default function DJMariageBretagne() {
       <AnimaJetMeshBlock cityName="Bretagne" placeLabel="en Bretagne" />
 
       {/* CTA */}
-      <section className="py-20 bg-gradient-to-b from-[#141414] to-[#0a0a0a]">
+      <section className="py-12 bg-gradient-to-b from-[#141414] to-[#0a0a0a]">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white mb-6">
             Votre mariage breton mérite un DJ <span className="text-[#c9a227]">à la hauteur du lieu</span>
           </h2>
-          <p className="text-[#888] mb-8">
+          <p className="text-[#888] mb-5">
             Devis personnalisé sous 24h. Disponibilité vérifiée immédiatement pour votre date.
           </p>
           <div className="flex flex-wrap justify-center gap-4">

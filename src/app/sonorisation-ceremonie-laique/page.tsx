@@ -1,17 +1,18 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, ChevronDown, Mail, Phone, ArrowRight, Check } from 'lucide-react';
+import { ArrowLeft, Mail, Phone, ArrowRight, Check } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { Section, SectionTitle, Prose, CheckList, Steps } from '@/components/animajet/ClusterSections';
 import { organizationRef } from '@/lib/schema';
+import Faq from '@/components/Faq';
 
 const SLUG = 'sonorisation-ceremonie-laique';
 const BASE = 'https://www.mg-events35.com';
 
 export const metadata: Metadata = {
-  title: 'Sonorisation Cérémonie Laïque Bretagne | DJ mariage — 180€',
+  title: 'Sonorisation Cérémonie Laïque Bretagne | 180€',
   description:
     'Sonorisation de cérémonie laïque en Bretagne : enceinte sur batterie, micros sans fil et cravate, 2 techniciens. Entrée, discours, vœux. 180€ TTC.',
   keywords:
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     description:
       "Une cérémonie laïque où chaque mot s'entend et chaque musique tombe juste : sono sur batterie, micros HF et techniciens dédiés.",
     url: `${BASE}/${SLUG}`,
-    images: [{ url: `${BASE}/images/ceremonie-laique.jpg` }],
+    images: [{ url: `${BASE}/images/prestations/ceremonie-cedre-guerande-2025.webp` }],
   },
 };
 
@@ -105,26 +106,26 @@ export default function SonorisationCeremonieLaiquePage() {
       <SiteHeader />
 
       {/* Hero */}
-      <section className="relative pt-32 pb-20 overflow-hidden">
+      <section className="relative pt-24 pb-10 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-[#c9a227]/5 to-transparent" />
         <div className="max-w-7xl mx-auto px-6 relative">
           <Link
             href="/#formules"
-            className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-8"
+            className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-5"
           >
             <ArrowLeft size={16} />
             Nos formules mariage
           </Link>
 
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-8 items-center">
             <div>
-              <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-6xl text-white mb-6">
+              <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-5xl text-white mb-6">
                 Sonorisation de <span className="text-[#c9a227]">cérémonie laïque</span>
               </h1>
               <h2 className="text-xl text-[#aaa] mb-6">
                 Chaque mot s&apos;entend, chaque musique tombe juste — même en plein air, sans électricité
               </h2>
-              <div className="text-[#888] leading-relaxed mb-8 space-y-4">
+              <div className="text-[#888] leading-relaxed mb-5 space-y-4">
                 <p>
                   Une cérémonie laïque repose sur des voix et des musiques. Notre installation entièrement
                   sur batterie et nos deux techniciens dédiés font que vos vœux, vos lectures et vos
@@ -145,8 +146,8 @@ export default function SonorisationCeremonieLaiquePage() {
             <div className="relative">
               <div className="relative aspect-[4/3] rounded-lg overflow-hidden border border-[#c9a227]/20 bg-[#141414]">
                 <Image
-                  src="/images/ceremonie-laique.jpg"
-                  alt="Sonorisation de cérémonie laïque en extérieur - mariage en Bretagne - MG Events"
+                  src="/images/prestations/ceremonie-cedre-guerande-2025.webp"
+                  alt="Cérémonie laïque sonorisée par MG Events sous un cèdre à Guérande"
                   fill
                   className="object-cover"
                   priority
@@ -241,22 +242,12 @@ export default function SonorisationCeremonieLaiquePage() {
       </Section>
 
       {/* FAQ */}
-      <section className="py-16 bg-[#141414]">
-        <div className="max-w-4xl mx-auto px-6">
-          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-12">
+      <section className="py-10 bg-[#141414]">
+        <div className="max-w-7xl mx-auto px-6">
+          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-6">
             Questions <span className="text-[#c9a227]">fréquentes</span>
           </h2>
-          <div className="space-y-4">
-            {faqs.map((faq, index) => (
-              <div key={index} className="card-dark p-6">
-                <h3 className="text-white font-medium mb-3 flex items-start gap-3">
-                  <ChevronDown size={20} className="text-[#c9a227] shrink-0 mt-0.5" />
-                  {faq.question}
-                </h3>
-                <p className="text-[#888] ml-8">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
+          <Faq items={faqs} />
         </div>
       </section>
 
@@ -283,12 +274,12 @@ export default function SonorisationCeremonieLaiquePage() {
       </Section>
 
       {/* CTA final */}
-      <section className="py-20 bg-gradient-to-b from-[#141414] to-[#0a0a0a]">
+      <section className="py-12 bg-gradient-to-b from-[#141414] to-[#0a0a0a]">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white mb-6">
             Une cérémonie où chaque mot <span className="text-[#c9a227]">compte</span>
           </h2>
-          <p className="text-[#888] mb-8">
+          <p className="text-[#888] mb-5">
             Racontez-nous votre projet de cérémonie laïque : lieu, nombre d&apos;invités, envies musicales.
             Devis gratuit et personnalisé sous 24h.
           </p>

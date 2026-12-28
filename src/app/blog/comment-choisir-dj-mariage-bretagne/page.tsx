@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowLeft, Calendar, User, Clock, Check } from 'lucide-react';
+import Faq from '@/components/Faq';
 
 const ARTICLE_URL = 'https://www.mg-events35.com/blog/comment-choisir-dj-mariage-bretagne';
 
@@ -118,7 +119,7 @@ export default function Article() {
 
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-[#c9a227]/10">
-        <div className="max-w-7xl mx-auto px-6 py-4">
+        <div className="max-w-7xl mx-auto px-6 py-2.5">
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center">
               <Image
@@ -126,7 +127,7 @@ export default function Article() {
                 alt="MG Events Animation"
                 width={200}
                 height={80}
-                className="h-14 w-auto"
+                className="h-12 w-auto"
               />
             </Link>
             <div className="hidden md:flex items-center gap-6">
@@ -153,16 +154,16 @@ export default function Article() {
       </section>
 
       {/* Content */}
-      <article className="relative -mt-32 pb-20">
+      <article className="relative -mt-32 pb-10">
         <div className="max-w-4xl mx-auto px-6">
           {/* Breadcrumb */}
-          <Link href="/blog" className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-8">
+          <Link href="/blog" className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-5">
             <ArrowLeft size={16} />
             Retour au blog
           </Link>
 
           {/* Article Header */}
-          <div className="card-dark p-8 mb-8">
+          <div className="card-dark p-6 mb-5">
             <div className="flex items-center gap-4 text-sm text-[#666] mb-4">
               <span className="flex items-center gap-1">
                 <Calendar size={14} />
@@ -235,7 +236,7 @@ export default function Article() {
                 </div>
               </div>
 
-              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 1. L&apos;expérience : le critère numéro un
               </h2>
               <p>
@@ -249,7 +250,7 @@ export default function Article() {
                 un savoir-faire que vous ne retrouverez pas chez un débutant.
               </p>
 
-              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 2. Le matériel principal — et surtout le matériel de secours
               </h2>
               <p>
@@ -274,7 +275,7 @@ export default function Article() {
                 </ul>
               </div>
 
-              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 3. La qualité de l&apos;échange humain
               </h2>
               <p>
@@ -288,7 +289,7 @@ export default function Article() {
                 <li>Est-il réactif dans ses réponses ?</li>
               </ul>
 
-              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 4. Des avis et références réellement vérifiables
               </h2>
               <p>
@@ -300,7 +301,7 @@ export default function Article() {
                 qui parlent de moments précis de la soirée.
               </p>
 
-              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 5. La transparence des prestations et des tarifs
               </h2>
               <p>
@@ -315,7 +316,7 @@ export default function Article() {
                 sont affichés publiquement : de 1300€ à 1790€ TTC, tout inclus, sans surprise.
               </p>
 
-              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 6. La capacité à animer sans être envahissant
               </h2>
               <p>
@@ -331,7 +332,7 @@ export default function Article() {
                 celui qui vend un « show » sans jamais vous demander ce que vous, vous souhaitez.
               </p>
 
-              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 7. La préparation musicale en amont
               </h2>
               <p>
@@ -346,7 +347,7 @@ export default function Article() {
                 contente de jouer votre playlist sans rien apporter, passe à côté de son métier.
               </p>
 
-              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 8. La gestion des demandes des invités
               </h2>
               <p>
@@ -359,7 +360,7 @@ export default function Article() {
                 la placer au bon moment… ou l&apos;écarter avec tact quand elle viderait le dancefloor.
               </p>
 
-              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 9. La coordination avec vos autres prestataires
               </h2>
               <p>
@@ -374,7 +375,7 @@ export default function Article() {
                 produit les fins de soirée écourtées.
               </p>
 
-              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 10. Le contrat et l&apos;assurance
               </h2>
               <p>
@@ -389,7 +390,7 @@ export default function Article() {
                 d&apos;incident.
               </p>
 
-              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 Les services complémentaires qui font la différence
               </h2>
               <p>
@@ -403,19 +404,12 @@ export default function Article() {
               </p>
 
               {/* FAQ visible — support du schema FAQPage déclaré en tête de page */}
-              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 Questions fréquentes sur le choix d&apos;un DJ
               </h2>
-              <div className="space-y-4 not-prose">
-                {faqs.map((f) => (
-                  <div key={f.question} className="card-dark p-6">
-                    <h3 className="text-white font-medium mb-3">{f.question}</h3>
-                    <p className="text-[#888] text-sm leading-relaxed">{f.answer}</p>
-                  </div>
-                ))}
-              </div>
+              <Faq items={faqs} />
 
-              <div className="card-dark p-8 my-12 border-[#c9a227]/30 text-center">
+              <div className="card-dark p-6 my-8 border-[#c9a227]/30 text-center">
                 <h3 className="font-[family-name:var(--font-display)] text-2xl text-white mb-4">
                   Ces critères, nous les cochons tous
                 </h3>
@@ -436,7 +430,7 @@ export default function Article() {
           </div>
 
           {/* Author */}
-          <div className="card-dark p-6 mt-12">
+          <div className="card-dark p-6 mt-8">
             <div className="flex items-center gap-4">
               <div className="w-16 h-16 rounded-full bg-[#c9a227] flex items-center justify-center">
                 <User size={32} className="text-[#0a0a0a]" />
@@ -451,7 +445,7 @@ export default function Article() {
           </div>
 
           {/* Related */}
-          <div className="mt-12">
+          <div className="mt-8">
             <h3 className="font-[family-name:var(--font-display)] text-xl text-white mb-6">
               Articles similaires
             </h3>

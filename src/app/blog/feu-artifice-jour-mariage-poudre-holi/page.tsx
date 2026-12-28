@@ -7,16 +7,16 @@ const SLUG = 'feu-artifice-jour-mariage-poudre-holi';
 const BASE = 'https://www.mg-events35.com';
 
 export const metadata: Metadata = {
-  title: 'Feu d\'artifice de jour mariage : l\'explosion de couleurs qui sublime votre mariage',
+  title: 'Feu d\'artifice de jour mariage ou poudre Holi ?',
   description:
     "Le feu d'artifice de jour à la fumée colorée sublime la sortie des mariés et la cérémonie laïque. Fonctionnement, couleurs, moments idéaux, tarif 180€ TTC.",
   alternates: { canonical: `${BASE}/blog/${SLUG}` },
   openGraph: {
-    title: "Feu d'artifice de jour mariage : l'explosion de couleurs qui sublime votre mariage",
+    title: "Feu d'artifice de jour mariage ou poudre Holi ?",
     description:
       "Tout savoir sur le feu d'artifice de jour à la fumée colorée pour un mariage en Bretagne : concept, couleurs, moments idéaux et tarif.",
     url: `${BASE}/blog/${SLUG}`,
-    images: [{ url: `${BASE}/images/feu-artifice-jour-mariage.png` }],
+    images: [{ url: `${BASE}/images/feu-artifice-jour-mariage.jpg` }],
   },
 };
 
@@ -47,7 +47,7 @@ const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: "Feu d'artifice de jour mariage : l'explosion de couleurs qui sublime votre mariage",
-  image: `${BASE}/images/feu-artifice-jour-mariage.png`,
+  image: `${BASE}/images/feu-artifice-jour-mariage.jpg`,
   datePublished: '2026-06-20',
   dateModified: '2026-09-15',
   author: { '@type': 'Person', name: 'Laurence — MG Events Animation' },
@@ -79,7 +79,7 @@ export default function Article() {
 
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-[#c9a227]/10">
-        <div className="max-w-7xl mx-auto px-6 py-4">
+        <div className="max-w-7xl mx-auto px-6 py-2.5">
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center">
               <Image
@@ -87,7 +87,7 @@ export default function Article() {
                 alt="MG Events Animation DJ Mariage Bretagne"
                 width={200}
                 height={80}
-                className="h-14 w-auto"
+                className="h-12 w-auto"
               />
             </Link>
             <div className="hidden md:flex items-center gap-6">
@@ -104,7 +104,7 @@ export default function Article() {
       <section className="relative pt-24">
         <div className="relative h-[400px] bg-[#141414]">
           <Image
-            src="/images/feu-artifice-jour-mariage.png"
+            src="/images/feu-artifice-jour-mariage.jpg"
             alt="Feu d'artifice de jour - explosion de fumée colorée lors d'un mariage en Bretagne - MG Events"
             fill
             className="object-contain"
@@ -115,15 +115,15 @@ export default function Article() {
       </section>
 
       {/* Content */}
-      <article className="relative -mt-32 pb-20">
+      <article className="relative -mt-32 pb-10">
         <div className="max-w-4xl mx-auto px-6">
-          <Link href="/blog" className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-8">
+          <Link href="/blog" className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-5">
             <ArrowLeft size={16} />
             Retour au blog
           </Link>
 
           {/* Article Header */}
-          <div className="card-dark p-8 mb-8">
+          <div className="card-dark p-6 mb-5">
             <div className="flex flex-wrap items-center gap-4 text-sm text-[#666] mb-4">
               <span className="flex items-center gap-1">
                 <Calendar size={14} />
@@ -164,7 +164,7 @@ export default function Article() {
           </div>
 
           {/* Table des matières */}
-          <div className="card-dark p-6 mb-10 border-[#c9a227]/20">
+          <div className="card-dark p-6 mb-6 border-[#c9a227]/20">
             <p className="text-[#c9a227] text-sm font-medium uppercase tracking-wider mb-4">Dans cet article</p>
             <ol className="space-y-2 text-sm text-[#aaa]">
               <li><a href="#concept" className="hover:text-[#c9a227] transition-colors">1. Qu&apos;est-ce que le feu d&apos;artifice de jour ?</a></li>
@@ -180,7 +180,7 @@ export default function Article() {
           <div className="prose prose-invert max-w-none">
             <div className="text-[#aaa] leading-relaxed space-y-6">
 
-              <h2 id="concept" className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 id="concept" className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 1. Qu&apos;est-ce que le feu d&apos;artifice de jour ?
               </h2>
               <p>
@@ -212,7 +212,7 @@ export default function Article() {
                 ))}
               </div>
 
-              <h2 id="effet-fumee-coloree" className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 id="effet-fumee-coloree" className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 2. La fumée colorée : d&apos;où vient cette explosion de couleurs ?
               </h2>
               <p>
@@ -227,7 +227,7 @@ export default function Article() {
                 plus spectaculaire.
               </p>
 
-              <h2 id="pourquoi" className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 id="pourquoi" className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 3. Pourquoi l&apos;adopter pour votre mariage ?
               </h2>
               <p>
@@ -260,7 +260,7 @@ export default function Article() {
                 <p className="text-[#888] text-sm mt-3">— Témoignage de mariés, Bretagne</p>
               </div>
 
-              <h2 id="moments" className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 id="moments" className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 4. À quel moment déclencher le feu d&apos;artifice de jour ?
               </h2>
               <p>
@@ -290,7 +290,7 @@ export default function Article() {
                 de jour, ça ne dure que quelques secondes — autant ne rien manquer.
               </p>
 
-              <h2 id="fonctionnement" className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 id="fonctionnement" className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 5. Comment ça fonctionne ?
               </h2>
               <p>
@@ -326,7 +326,7 @@ export default function Article() {
                 </p>
               </div>
 
-              <h2 id="faq" className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 id="faq" className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 6. Questions fréquentes
               </h2>
               <div className="space-y-4">
@@ -338,11 +338,11 @@ export default function Article() {
                 ))}
               </div>
 
-              <div className="card-dark p-8 my-12 border-[#c9a227]/30 text-center">
+              <div className="card-dark p-6 my-8 border-[#c9a227]/30 text-center">
                 <h3 className="font-[family-name:var(--font-display)] text-2xl text-white mb-4">
                   Envie d&apos;une <span className="text-[#c9a227]">explosion de couleurs</span> pour votre mariage en Bretagne ?
                 </h3>
-                <p className="text-[#888] mb-8 max-w-xl mx-auto">
+                <p className="text-[#888] mb-5 max-w-xl mx-auto">
                   Le feu d&apos;artifice de jour est une nouveauté à 180€ TTC pour 4 couleurs au choix, à ajouter
                   à votre formule DJ MG Events (option non disponible seule). Contactez-nous pour vérifier la
                   disponibilité de votre date et recevoir plus d&apos;informations.
@@ -360,7 +360,7 @@ export default function Article() {
           </div>
 
           {/* Author */}
-          <div className="card-dark p-6 mt-12">
+          <div className="card-dark p-6 mt-8">
             <div className="flex items-center gap-4">
               <div className="w-16 h-16 rounded-full bg-[#c9a227] flex items-center justify-center">
                 <User size={32} className="text-[#0a0a0a]" />
@@ -376,7 +376,7 @@ export default function Article() {
           </div>
 
           {/* Related */}
-          <div className="mt-12">
+          <div className="mt-8">
             <h3 className="font-[family-name:var(--font-display)] text-xl text-white mb-6">
               Articles similaires
             </h3>

@@ -27,7 +27,7 @@ export default function Confidentialite() {
           Politique de <span className="text-[#c9a227]">Confidentialité</span>
         </h1>
         <div className="w-16 h-0.5 bg-[#c9a227] mb-4" />
-        <p className="text-[#888] mb-8">Protection des données personnelles - RGPD</p>
+        <p className="text-[#888] mb-5">Protection des données personnelles - RGPD</p>
 
         <div className="space-y-8 text-[#aaa]">
           {/* Introduction */}
@@ -210,12 +210,12 @@ export default function Confidentialite() {
         </div>
 
         {/* Date de mise à jour */}
-        <p className="mt-8 text-sm text-[#666]">
+        <p className="mt-5 text-sm text-[#666]">
           Dernière mise à jour : Janvier 2025
         </p>
 
         {/* Links */}
-        <div className="mt-8 pt-8 border-t border-[#c9a227]/10 flex flex-wrap gap-6 text-sm">
+        <div className="mt-5 pt-8 border-t border-[#c9a227]/10 flex flex-wrap gap-6 text-sm">
           <Link href="/mentions-legales" className="text-[#888] hover:text-[#c9a227] transition-colors">
             Mentions Légales
           </Link>

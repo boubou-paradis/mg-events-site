@@ -47,7 +47,7 @@ const faqs = [
 ];
 
 const H2 = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">{children}</h2>
+  <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">{children}</h2>
 );
 
 export default function Article() {
@@ -57,8 +57,8 @@ export default function Article() {
       h1={<><span className="text-[#c9a227]">Musique de vin d&apos;honneur</span> : créer l&apos;ambiance sans gêner les invités</>}
       plainTitle="Musique de vin d'honneur : créer l'ambiance sans gêner les invités"
       description="Styles, volume et sonorisation d'extérieur : les conseils DJ pour un cocktail de mariage réussi."
-      heroImage="/images/gallery-7.jpg"
-      heroAlt="Vin d'honneur de mariage en extérieur avec ambiance musicale"
+      heroImage="/images/prestations/ceremonie-cedre-guerande-2025.webp"
+      heroAlt="Cérémonie en plein air sonorisée par MG Events à Guérande"
       date="1 juillet 2026"
       isoDate="2026-07-01"
       readTime="8 min"

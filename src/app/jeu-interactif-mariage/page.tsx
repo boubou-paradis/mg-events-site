@@ -7,7 +7,7 @@ const SLUG = 'jeu-interactif-mariage';
 const BASE = 'https://www.mg-events35.com';
 
 export const metadata: Metadata = {
-  title: 'Jeu interactif mariage | Animations sur écran géant — AnimaJet',
+  title: 'Jeu interactif mariage sur écran géant',
   description:
     "Les jeux interactifs de mariage AnimaJet : quiz, blind test, roue de la destinée, photo mystère. Vos invités jouent sur smartphone, sur écran géant.",
   keywords:
@@ -62,7 +62,7 @@ export default function JeuInteractifMariage() {
       breadcrumbName="Jeu interactif mariage"
       h1={<>Jeux interactifs de <span className="text-[#c9a227]">mariage</span></>}
       subtitle="Quiz, blind test, roue de la destinée, photo mystère — une palette de jeux pour tous vos invités"
-      heroImage="/images/animajet-jeux-interactifs-mariage.png"
+      heroImage="/images/animajet-jeux-interactifs-mariage.jpg"
       heroAlt="Jeux interactifs de mariage AnimaJet : quiz, photo mystère, roue de la destinée, bon ordre sur écran géant"
       faqs={faqs}
       extraSchemas={[

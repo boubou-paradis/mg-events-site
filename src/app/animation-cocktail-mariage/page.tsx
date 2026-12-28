@@ -7,7 +7,7 @@ const SLUG = 'animation-cocktail-mariage';
 const BASE = 'https://www.mg-events35.com';
 
 export const metadata: Metadata = {
-  title: 'Animation cocktail mariage | Occuper les invités au vin d\'honneur — AnimaJet',
+  title: 'Animation cocktail mariage et vin d\'honneur',
   description:
     "Animez le cocktail et le vin d'honneur : quiz, blind test et partage photo pour occuper vos invités pendant les photos de couple. Sans application.",
   keywords:
@@ -62,8 +62,8 @@ export default function AnimationCocktailMariage() {
       breadcrumbName="Animation cocktail mariage"
       h1={<>Animation cocktail de <span className="text-[#c9a227]">mariage</span></>}
       subtitle="Occupez et amusez vos invités pendant le vin d'honneur et les photos de couple"
-      heroImage="/images/gallery-8.jpg"
-      heroAlt="Animation interactive pendant le cocktail et le vin d'honneur d'un mariage"
+      heroImage="/images/prestations/salle-pierre-dressee-taupont-2025.webp"
+      heroAlt="Grange en pierre dressée pour un mariage à Taupont"
       faqs={faqs}
       extraSchemas={[
         buildClusterServiceSchema({

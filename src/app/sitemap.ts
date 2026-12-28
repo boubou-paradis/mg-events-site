@@ -8,7 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Date de dernière mise à jour réelle du contenu — à actualiser manuellement
   // lors d'un ajout ou d'une refonte de page (ne pas remettre new Date() :
   // une date qui change à chaque build fait perdre toute valeur au lastmod).
-  const today = '2026-07-03'
+  const today = '2026-12-28'
 
   // Pages statiques principales
   const staticPages: MetadataRoute.Sitemap = [
@@ -40,7 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Pages régionales et locales (fort potentiel SEO)
     {
       url: `${baseUrl}/dj-mariage-bretagne`,
-      lastModified: '2026-12-27',
+      lastModified: today,
       changeFrequency: 'monthly',
       priority: 0.9,
     },
@@ -53,7 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Lieux où MG Events a réellement animé (src/data/venues.ts, nov. 2026)
     ...venues.map((v) => ({
       url: `${baseUrl}/lieux-reception-bretagne/${v.slug}`,
-      lastModified: '2026-11-13',
+      lastModified: today,
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),
@@ -65,21 +65,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Prestation Livre d'Or Audio
     {
       url: `${baseUrl}/livre-dor-audio`,
-      lastModified: '2026-06-19',
+      lastModified: today,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     // Prestation Feu d'Artifice de Jour
     {
       url: `${baseUrl}/feu-artifice-jour`,
-      lastModified: '2026-07-20',
+      lastModified: today,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     // Page tarifs (forte intention commerciale)
     {
       url: `${baseUrl}/tarifs-dj-mariage`,
-      lastModified: '2026-07-20',
+      lastModified: today,
       changeFrequency: 'monthly',
       priority: 0.9,
     },
@@ -116,33 +116,33 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/dj-anniversaire-bretagne`,
-      lastModified: '2026-11-13',
+      lastModified: today,
       changeFrequency: 'monthly',
       priority: 0.85,
     },
     // Page zones d'intervention
     {
       url: `${baseUrl}/zones-intervention`,
-      lastModified: '2026-07-20',
+      lastModified: today,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     // Blog — nouveaux articles juillet 2026
     {
       url: `${baseUrl}/blog/prix-dj-soiree`,
-      lastModified: '2026-11-13',
+      lastModified: today,
       changeFrequency: 'monthly',
       priority: 0.75,
     },
     {
       url: `${baseUrl}/blog/telephone-livre-dor-audio-mariage`,
-      lastModified: '2026-11-13',
+      lastModified: today,
       changeFrequency: 'monthly',
       priority: 0.75,
     },
     {
       url: `${baseUrl}/blog/prix-dj-mariage-bretagne`,
-      lastModified: '2026-12-27',
+      lastModified: today,
       changeFrequency: 'monthly',
       priority: 0.75,
     },
@@ -160,7 +160,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/blog/animation-repas-mariage`,
-      lastModified: '2026-11-13',
+      lastModified: today,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
@@ -191,7 +191,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Blog
     {
       url: `${baseUrl}/blog/feu-artifice-jour-mariage-poudre-holi`,
-      lastModified: '2026-07-20',
+      lastModified: today,
       changeFrequency: 'monthly',
       priority: 0.75,
     },
@@ -209,13 +209,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/blog/comment-choisir-dj-mariage-bretagne`,
-      lastModified: '2026-11-13',
+      lastModified: today,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${baseUrl}/blog/ouverture-de-bal-conseils`,
-      lastModified: '2026-11-13',
+      lastModified: today,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
@@ -271,7 +271,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Page qui sommes-nous
     {
       url: `${baseUrl}/qui-sommes-nous`,
-      lastModified: '2026-12-27',
+      lastModified: today,
       changeFrequency: 'yearly',
       priority: 0.6,
     },
@@ -292,19 +292,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Pages légales
     {
       url: `${baseUrl}/mentions-legales`,
-      lastModified: today,
+      lastModified: '2026-07-03',
       changeFrequency: 'yearly',
       priority: 0.3,
     },
     {
       url: `${baseUrl}/cgv`,
-      lastModified: today,
+      lastModified: '2026-07-03',
       changeFrequency: 'yearly',
       priority: 0.3,
     },
     {
       url: `${baseUrl}/confidentialite`,
-      lastModified: today,
+      lastModified: '2026-07-03',
       changeFrequency: 'yearly',
       priority: 0.3,
     },
@@ -313,7 +313,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Pages dynamiques DJ mariage par ville (toutes les villes)
   const djMariagePages: MetadataRoute.Sitemap = cities.map((city) => ({
     url: `${baseUrl}/dj-mariage/${city.slug}`,
-    lastModified: city.slug === 'redon' ? '2026-12-27' : today,
+    lastModified: today,
     changeFrequency: 'monthly' as const,
     priority: 0.8,
   }))

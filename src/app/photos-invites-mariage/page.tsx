@@ -7,7 +7,7 @@ const SLUG = 'photos-invites-mariage';
 const BASE = 'https://www.mg-events35.com';
 
 export const metadata: Metadata = {
-  title: 'Photos des invités mariage | Récupérez tous les clichés — AnimaJet',
+  title: 'Photos des invités mariage | Tous les clichés',
   description:
     "Centralisez les photos de vos invités le jour du mariage via QR Code, sans application. Récupérez des centaines de souvenirs après la soirée.",
   keywords:
@@ -62,8 +62,8 @@ export default function PhotosInvitesMariage() {
       breadcrumbName="Photos des invités mariage"
       h1={<>Photos des invités de <span className="text-[#c9a227]">mariage</span></>}
       subtitle="Centralisez tous les clichés de vos invités — et récupérez-les après la soirée"
-      heroImage="/images/gallery-6.jpg"
-      heroAlt="Photos prises par les invités d'un mariage centralisées et partagées via AnimaJet"
+      heroImage="/images/prestations/neon-photobooth-saint-jean-la-poterie-2026.webp"
+      heroAlt="Photobooth MG Events et son néon lumineux"
       faqs={faqs}
       extraSchemas={[
         buildClusterServiceSchema({

@@ -47,7 +47,7 @@ const faqs = [
 ];
 
 const H2 = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">{children}</h2>
+  <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">{children}</h2>
 );
 
 export default function Article() {
@@ -57,8 +57,8 @@ export default function Article() {
       h1={<><span className="text-[#c9a227]">Playlist mariage</span> : comment faire danser toutes les générations</>}
       plainTitle="Playlist mariage : comment faire danser toutes les générations"
       description="La logique DJ derrière une playlist de mariage qui fait danser de 7 à 77 ans."
-      heroImage="/images/gallery-5.jpg"
-      heroAlt="Piste de danse de mariage remplie, toutes générations confondues"
+      heroImage="/images/prestations/faisceaux-boule-lanrodec-2025.webp"
+      heroAlt="Piste de danse prête, faisceaux et boule à facettes"
       date="1 juillet 2026"
       isoDate="2026-07-01"
       readTime="9 min"
@@ -67,6 +67,7 @@ export default function Article() {
         { href: '/blog/planning-soiree-mariage', title: 'Planning de soirée mariage', desc: 'Le bon timing pour garder l\'ambiance.' },
         { href: '/blog/dj-ou-playlist-spotify-mariage', title: 'DJ ou playlist Spotify ?', desc: 'Ce qu\'une playlist ne peut pas faire.' },
         { href: '/blind-test-mariage', title: 'Blind test mariage', desc: 'L\'animation musicale qui fédère.' },
+        { href: '/blog/dj-ou-playlist-spotify-mariage', title: "DJ ou playlist Spotify ?", desc: "Le comparatif avant de choisir." },
       ]}
     >
       <p className="text-lg">

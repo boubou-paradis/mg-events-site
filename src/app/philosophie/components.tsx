@@ -47,7 +47,7 @@ export function AnimatedSection({
 export function ScrollIndicator() {
   return (
     <div
-      className="mt-12 flex flex-col items-center animate-fade-up delay-500"
+      className="mt-8 flex flex-col items-center animate-fade-up delay-500"
       aria-hidden="true"
     >
       <span className="text-xs tracking-[0.2em] uppercase text-[#9a7b1a] mb-2">

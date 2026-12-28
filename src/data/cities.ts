@@ -259,11 +259,11 @@ En tant que DJ mariage expérimenté à Vitré, nous apprécions particulièreme
 
 Le pays de Redon offre un cadre bucolique préservé avec ses marais, ses prairies et ses chemins de halage le long des canaux de Bretagne. Les domaines locaux, souvent d'anciennes propriétés de négociants en sel ou en vin, combinent élégance discrète et tarifs plus accessibles que sur la côte. C'est l'endroit parfait pour un mariage champêtre authentique dans un cadre de châteaux, domaines et demeures de caractère, loin de l'agitation des grandes villes.
 
-Basés à Bains-sur-Oust, à 15 kilomètres de Redon, nous sommes véritablement le DJ mariage le plus proche du pays redonnais. Notre connaissance intime du territoire, des salles de réception et des prestataires locaux nous permet de vous accompagner avec une expertise de proximité inégalée. Nous intervenons régulièrement à Redon, Allaire, Saint-Nicolas-de-Redon, Guémené-Penfao, Pipriac, Grand-Fougeray et dans tous les villages alentour. La distance exacte est calculée selon l'adresse du lieu de réception : les forfaits incluent jusqu'à 100 km aller-retour au départ de Redon, et les kilomètres supplémentaires éventuels sont facturés 0,66 €/km, indiqués sur le devis.
+Installés à Bains-sur-Oust, commune voisine de Redon, nous jouons ici à domicile. Notre connaissance intime du territoire, des salles de réception et des prestataires locaux nous permet de vous accompagner avec une expertise de proximité inégalée. Nous intervenons régulièrement à Redon, Allaire, Saint-Nicolas-de-Redon, Guémené-Penfao, Pipriac, Grand-Fougeray et dans tous les villages alentour. La distance exacte est calculée selon l'adresse du lieu de réception : les forfaits incluent jusqu'à 100 km aller-retour au départ de Redon, et les kilomètres supplémentaires éventuels sont facturés 0,66 €/km, indiqués sur le devis.
 
 AnimaJet, que nous avons conçu et développé, permet à vos invités de jouer depuis leur téléphone : quiz en direct, blind test, partage de photos sur grand écran et roue de la destinée. Des animations qui fédèrent toutes les générations. Avec 25 ans d'expérience DJ, de la cérémonie laïque à la soirée dansante, nous vous garantissons une animation élégante et sur mesure, avec une coordination parfaite avec vos autres prestataires.`,
     localHighlights: [
-      'Notre base : nous sommes installés à Bains-sur-Oust, à 15 min de Redon — le DJ mariage local',
+      'Notre base : nous sommes installés à Bains-sur-Oust, commune voisine de Redon',
       'Carrefour de 3 départements (35, 56, 44) : idéal pour rassembler vos invités',
       'Cadre fluvial unique avec canaux, marais et chemins de halage préservés',
       'Tarifs des domaines plus accessibles que sur la côte, cadre authentique garanti',
@@ -272,7 +272,6 @@ AnimaJet, que nous avons conçu et développé, permet à vos invités de jouer 
     weddingVenues: [
       { nom: 'Abbaye Saint-Sauveur', ville: 'Redon', type: 'Lieu historique', description: 'Abbaye bénédictine du IXe siècle avec cloître roman' },
       { nom: 'Domaine de la Vilaine', ville: 'Redon', type: 'Domaine', description: 'Propriété au bord de la Vilaine avec parc arboré' },
-      { nom: 'Château de Bienassis', ville: 'Erquy', type: 'Château', description: 'Château avec douves et jardins à la française' },
       { nom: 'Manoir de la Molière', ville: 'Allaire', type: 'Manoir & Étang', description: 'Manoir entouré d\'étangs, cadre romantique préservé' },
       { nom: 'Domaine du Bois d\'Amont', ville: 'Saint-Nicolas-de-Redon', type: 'Domaine champêtre', description: 'Domaine champêtre avec prairie et grange rénovée' },
       { nom: 'La Ferme de la Bouvardière', ville: 'Pipriac', type: 'Ferme de caractère', description: 'Ferme bretonne rénovée avec salle de réception en pierres' },

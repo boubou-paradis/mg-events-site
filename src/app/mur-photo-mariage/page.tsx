@@ -7,7 +7,7 @@ const SLUG = 'mur-photo-mariage';
 const BASE = 'https://www.mg-events35.com';
 
 export const metadata: Metadata = {
-  title: 'Mur photo mariage | Mosaïque de photos sur écran géant — AnimaJet',
+  title: 'Mur photo mariage | Mosaïque sur écran géant',
   description:
     'Mur photo de mariage AnimaJet : les photos de vos invités forment une mosaïque vivante sur grand écran, en temps réel et sans application.',
   keywords:
@@ -62,8 +62,8 @@ export default function MurPhotoMariage() {
       breadcrumbName="Mur photo mariage"
       h1={<>Mur photo de <span className="text-[#c9a227]">mariage</span></>}
       subtitle="Une mosaïque vivante composée en direct par les photos de vos invités"
-      heroImage="/images/gallery-5.jpg"
-      heroAlt="Mur photo événementiel de mariage composé des clichés des invités sur écran géant"
+      heroImage="/images/prestations/love-scene-carnac-2026.webp"
+      heroAlt="Écran géant sur scène et lettres LOVE lors d'une soirée animée par MG Events"
       faqs={faqs}
       extraSchemas={[
         buildClusterServiceSchema({

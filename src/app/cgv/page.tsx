@@ -27,7 +27,7 @@ export default function CGV() {
           Conditions Générales de <span className="text-[#c9a227]">Vente</span>
         </h1>
         <div className="w-16 h-0.5 bg-[#c9a227] mb-4" />
-        <p className="text-[#888] mb-8">Prestations DJ et Animation - MG Events Animation</p>
+        <p className="text-[#888] mb-5">Prestations DJ et Animation - MG Events Animation</p>
 
         <div className="space-y-8 text-[#aaa]">
           {/* Article 1 */}
@@ -242,12 +242,12 @@ export default function CGV() {
         </div>
 
         {/* Date de mise à jour */}
-        <p className="mt-8 text-sm text-[#666]">
+        <p className="mt-5 text-sm text-[#666]">
           Dernière mise à jour : Janvier 2025
         </p>
 
         {/* Links */}
-        <div className="mt-8 pt-8 border-t border-[#c9a227]/10 flex flex-wrap gap-6 text-sm">
+        <div className="mt-5 pt-8 border-t border-[#c9a227]/10 flex flex-wrap gap-6 text-sm">
           <Link href="/mentions-legales" className="text-[#888] hover:text-[#c9a227] transition-colors">
             Mentions Légales
           </Link>

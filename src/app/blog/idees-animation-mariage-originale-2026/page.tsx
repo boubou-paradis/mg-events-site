@@ -37,7 +37,7 @@ const faqs = [
 ];
 
 const H2 = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">{children}</h2>
+  <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">{children}</h2>
 );
 
 const Idea = ({ n, title, children }: { n: number; title: string; children: React.ReactNode }) => (
@@ -55,8 +55,8 @@ export default function Article() {
       h1={<><span className="text-[#c9a227]">10 idées</span> d&apos;animations de mariage originales en 2026</>}
       plainTitle="10 idées d'animations de mariage originales en 2026"
       description="10 idées d'animations de mariage originales pour 2026 : quiz interactif, blind test, mur photo, partage photo en direct, roue de la destinée."
-      heroImage="/images/gallery-4.jpg"
-      heroAlt="Idées d'animations de mariage originales en 2026 : invités en pleine animation interactive"
+      heroImage="/images/prestations/faisceaux-tables-bruc-sur-aff.webp"
+      heroAlt="Tables dressées sous les faisceaux de lumière à Bruc-sur-Aff"
       date="3 juin 2026"
       isoDate="2026-06-03"
       readTime="10 min"
@@ -64,6 +64,7 @@ export default function Article() {
       related={[
         { href: '/animations-interactives-mariage', title: 'Toutes nos animations interactives', desc: 'Quiz, blind test, mur photo, partage photo...' },
         { href: '/blog/quiz-ou-blind-test-mariage', title: 'Quiz ou blind test : que choisir ?', desc: 'On compare les deux animations stars.' },
+        { href: '/blog/album-photo-collaboratif-mariage', title: "Album photo collaboratif", desc: "Récupérer les photos des invités." },
       ]}
     >
       <p className="text-lg">

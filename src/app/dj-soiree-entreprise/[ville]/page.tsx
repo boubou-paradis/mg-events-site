@@ -1,10 +1,11 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, Star, Mic2, Camera, Users, Music, Phone, Mail, MapPin, ChevronDown, Building2, Presentation, Award, HelpCircle } from 'lucide-react';
+import { ArrowLeft, Star, Mic2, Camera, Users, Music, Phone, Mail, Building2, Presentation, Award } from 'lucide-react';
 import { getCityBySlug, getEnterpriseCitySlugs, type City } from '@/data/cities';
 import { notFound } from 'next/navigation';
 import { organizationRef } from '@/lib/schema';
+import Faq from '@/components/Faq';
 
 // Génération statique des pages entreprise (10 villes)
 export async function generateStaticParams() {
@@ -169,7 +170,7 @@ export default async function DJSoireeEntreprise({ params }: { params: Promise<{
 
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-[#c9a227]/10">
-        <div className="max-w-7xl mx-auto px-6 py-4">
+        <div className="max-w-7xl mx-auto px-6 py-2.5">
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center">
               <Image
@@ -177,7 +178,7 @@ export default async function DJSoireeEntreprise({ params }: { params: Promise<{
                 alt="MG Events Animation"
                 width={200}
                 height={80}
-                className="h-14 w-auto"
+                className="h-12 w-auto"
               />
             </Link>
             <div className="hidden md:flex items-center gap-6">
@@ -191,34 +192,34 @@ export default async function DJSoireeEntreprise({ params }: { params: Promise<{
       </header>
 
       {/* Hero */}
-      <section className="relative pt-32 pb-20 overflow-hidden">
+      <section className="relative pt-24 pb-10 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-[#c9a227]/5 to-transparent" />
         <div className="max-w-7xl mx-auto px-6 relative">
-          <Link href="/" className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-8">
+          <Link href="/" className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-5">
             <ArrowLeft size={16} />
             Retour à l&apos;accueil
           </Link>
 
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-8 items-center">
             <div>
-              <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-6xl text-white mb-6">
+              <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-5xl text-white mb-6">
                 DJ Soirée Entreprise <span className="text-[#c9a227]">{city.name}</span>
               </h1>
               <h2 className="text-xl text-[#aaa] mb-6">
                 Animation musicale pour vos événements corporate à {city.name}
               </h2>
-              <p className="text-[#888] leading-relaxed mb-8">
+              <p className="text-[#888] leading-relaxed mb-5">
                 Vous organisez une <strong className="text-white">soirée d&apos;entreprise à {city.name}</strong> ?
                 MG Events Animation propose des prestations sur mesure pour vos événements corporate :
                 <span className="text-[#c9a227]"> séminaires, team building, soirées de fin d&apos;année, lancements produit</span>.
               </p>
-              <p className="text-[#888] leading-relaxed mb-8">
+              <p className="text-[#888] leading-relaxed mb-5">
                 Avec <strong className="text-white">25 ans d&apos;expérience</strong>, nous créons une ambiance professionnelle
                 et conviviale. Notre technologie <span className="text-[#c9a227]">AnimaJet</span> permet des animations interactives
                 (quiz, blind test) personnalisables avec votre branding.
               </p>
               {city.businessAreas && (
-                <p className="text-[#888] leading-relaxed mb-8">
+                <p className="text-[#888] leading-relaxed mb-5">
                   Nous intervenons dans les zones d&apos;activité de {city.name} :
                   <span className="text-[#c9a227]"> {city.businessAreas.join(', ')}</span>.
                 </p>
@@ -237,8 +238,8 @@ export default async function DJSoireeEntreprise({ params }: { params: Promise<{
             <div className="relative">
               <div className="aspect-[4/3] rounded-lg overflow-hidden border border-[#c9a227]/20">
                 <Image
-                  src="/images/gallery-5.jpg"
-                  alt={`DJ soirée entreprise ${city.name}`}
+                  src="/images/prestations/scene-club-sportif-rieux-2026.webp"
+                  alt="Grande scène éclairée par MG Events pour une soirée"
                   fill
                   className="object-cover"
                 />
@@ -249,15 +250,15 @@ export default async function DJSoireeEntreprise({ params }: { params: Promise<{
       </section>
 
       {/* Points forts */}
-      <section className="py-16 bg-[#0a0a0a]">
+      <section className="py-10 bg-[#0a0a0a]">
         <div className="max-w-7xl mx-auto px-6">
-          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-12">
+          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-6">
             Une animation <span className="text-[#c9a227]">corporate sur mesure</span>
           </h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             {pointsForts.map((point, index) => (
-              <div key={index} className="card-dark p-6 text-center">
-                <point.icon size={40} className="text-[#c9a227] mx-auto mb-4" />
+              <div key={index} className="card-dark p-4 text-center">
+                <point.icon size={28} className="text-[#c9a227] mx-auto mb-2" />
                 <h3 className="text-white font-medium mb-2">{point.title}</h3>
                 <p className="text-[#888] text-sm">{point.description}</p>
               </div>
@@ -267,19 +268,19 @@ export default async function DJSoireeEntreprise({ params }: { params: Promise<{
       </section>
 
       {/* Nos services corporate */}
-      <section className="py-16 bg-[#141414]">
+      <section className="py-10 bg-[#141414]">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-4">
             Nos services pour les <span className="text-[#c9a227]">entreprises</span>
           </h2>
-          <p className="text-[#888] text-center mb-12 max-w-3xl mx-auto">
+          <p className="text-[#888] text-center mb-6 max-w-3xl mx-auto">
             Des prestations adaptées à tous vos événements professionnels à {city.name}
           </p>
 
-          <div className="grid md:grid-cols-3 gap-6 mb-12">
+          <div className="grid md:grid-cols-3 gap-6 mb-6">
             {corporateStats.map((stat, index) => (
-              <div key={index} className="card-dark p-6 text-center">
-                <stat.icon size={40} className="text-[#c9a227] mx-auto mb-4" />
+              <div key={index} className="card-dark p-4 text-center">
+                <stat.icon size={28} className="text-[#c9a227] mx-auto mb-2" />
                 <div className="text-xl font-[family-name:var(--font-display)] text-white mb-1">
                   <strong>{stat.value}</strong> {stat.label}
                 </div>
@@ -335,12 +336,12 @@ export default async function DJSoireeEntreprise({ params }: { params: Promise<{
       </section>
 
       {/* Formules */}
-      <section className="py-16 bg-[#0a0a0a]">
+      <section className="py-10 bg-[#0a0a0a]">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-4">
             Nos <span className="text-[#c9a227]">formules corporate</span>
           </h2>
-          <p className="text-[#888] text-center mb-12">
+          <p className="text-[#888] text-center mb-6">
             Tarifs HT sur devis • TVA déductible
           </p>
           <div className="grid md:grid-cols-3 gap-6">
@@ -367,22 +368,12 @@ export default async function DJSoireeEntreprise({ params }: { params: Promise<{
       </section>
 
       {/* FAQ */}
-      <section className="py-16 bg-[#141414]">
-        <div className="max-w-4xl mx-auto px-6">
-          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-12">
+      <section className="py-10 bg-[#141414]">
+        <div className="max-w-7xl mx-auto px-6">
+          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-6">
             Questions <span className="text-[#c9a227]">fréquentes</span> - Événements corporate
           </h2>
-          <div className="space-y-4">
-            {faqs.map((faq, index) => (
-              <div key={index} className="card-dark p-6">
-                <h3 className="text-white font-medium mb-3 flex items-start gap-3">
-                  <ChevronDown size={20} className="text-[#c9a227] shrink-0 mt-0.5" />
-                  {faq.question}
-                </h3>
-                <p className="text-[#888] ml-8">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
+          <Faq items={faqs} />
         </div>
 
         {/* FAQ Schema */}
@@ -403,12 +394,12 @@ export default async function DJSoireeEntreprise({ params }: { params: Promise<{
       </section>
 
       {/* CTA Final */}
-      <section className="py-20 bg-gradient-to-b from-[#141414] to-[#0a0a0a]">
+      <section className="py-12 bg-gradient-to-b from-[#141414] to-[#0a0a0a]">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white mb-6">
             Organisez un événement <span className="text-[#c9a227]">mémorable</span> à {city.name}
           </h2>
-          <p className="text-[#888] mb-8">
+          <p className="text-[#888] mb-5">
             Contactez-nous pour discuter de votre projet et recevoir un devis personnalisé.
           </p>
           <div className="flex flex-wrap justify-center gap-4">

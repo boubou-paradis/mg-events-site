@@ -3,16 +3,16 @@ import { Check } from 'lucide-react';
 // Conteneur de section au style du site.
 export function Section({
   bg = '#0a0a0a',
-  narrow = false,
   children,
 }: {
   bg?: string;
+  /** Conservé pour les pages existantes : toutes les sections ont la même largeur. */
   narrow?: boolean;
   children: React.ReactNode;
 }) {
   return (
-    <section className="py-16" style={{ backgroundColor: bg }}>
-      <div className={`${narrow ? 'max-w-4xl' : 'max-w-7xl'} mx-auto px-6`}>{children}</div>
+    <section className="py-10" style={{ backgroundColor: bg }}>
+      <div className="max-w-7xl mx-auto px-6">{children}</div>
     </section>
   );
 }
@@ -39,7 +39,7 @@ export function SectionTitle({
 // Bloc de prose au style éditorial du site.
 export function Prose({ children }: { children: React.ReactNode }) {
   return (
-    <div className="prose prose-invert max-w-none text-[#aaa] leading-relaxed space-y-6">{children}</div>
+    <div className="prose prose-invert deux-colonnes max-w-none text-[#aaa] leading-relaxed [&>*]:mb-4">{children}</div>
   );
 }
 

@@ -6,13 +6,13 @@ const SLUG = 'occuper-invites-cocktail-mariage';
 const BASE = 'https://www.mg-events35.com';
 
 export const metadata: Metadata = {
-  title: 'Comment occuper les invités pendant le cocktail de mariage',
+  title: 'Occuper les invités pendant le cocktail de mariage',
   description:
     'Cocktail de mariage pendant les photos de couple : comment occuper et amuser vos invités avec des animations interactives sur smartphone.',
   alternates: { canonical: `${BASE}/blog/${SLUG}` },
   openGraph: {
     images: ['https://www.mg-events35.com/images/og-default.jpg'],
-    title: 'Comment occuper les invités pendant le cocktail de mariage',
+    title: 'Occuper les invités pendant le cocktail de mariage',
     description: "Quiz, blind test, partage photo : nos idées pour un vin d'honneur sans temps mort.",
     url: `${BASE}/blog/${SLUG}`,
   },
@@ -37,7 +37,7 @@ const faqs = [
 ];
 
 const H2 = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">{children}</h2>
+  <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">{children}</h2>
 );
 
 export default function Article() {
@@ -47,8 +47,8 @@ export default function Article() {
       h1={<>Comment occuper les invités pendant le <span className="text-[#c9a227]">cocktail de mariage</span></>}
       plainTitle="Comment occuper les invités pendant le cocktail de mariage"
       description="Le cocktail de mariage est souvent un moment creux pendant les photos de couple. Découvrez comment occuper vos invités."
-      heroImage="/images/gallery-8.jpg"
-      heroAlt="Invités animés pendant le cocktail et le vin d'honneur d'un mariage"
+      heroImage="/images/prestations/table-champagne-love-rieux-2025.webp"
+      heroAlt="Table de champagne et lettres LOVE à Rieux"
       date="4 juin 2026"
       isoDate="2026-06-04"
       readTime="8 min"
@@ -56,6 +56,7 @@ export default function Article() {
       related={[
         { href: '/animation-cocktail-mariage', title: 'Animation cocktail de mariage', desc: 'Notre page dédiée à l\'animation du vin d\'honneur.' },
         { href: '/blog/idees-animation-mariage-originale-2026', title: '10 idées d\'animations originales', desc: 'Pour rythmer toute votre journée.' },
+        { href: '/blog/telephone-livre-dor-audio-mariage', title: "Le livre d'or audio", desc: "Mode d'emploi et idées de messages." },
       ]}
     >
       <p className="text-lg">

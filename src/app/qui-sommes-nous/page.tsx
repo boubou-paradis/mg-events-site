@@ -78,7 +78,7 @@ export default function QuiSommesNousPage() {
       <SiteHeader />
       <main className="pt-24">
         <Section>
-          <div className="grid lg:grid-cols-[minmax(0,1fr)_380px] gap-12 items-center">
+          <div className="grid lg:grid-cols-[minmax(0,1fr)_380px] gap-8 items-center">
             <div>
               <div className="gold-line mb-6" />
               <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl text-white mb-6">
@@ -103,7 +103,7 @@ export default function QuiSommesNousPage() {
         </Section>
 
         <Section bg="#141414">
-          <div className="grid md:grid-cols-2 gap-12">
+          <div className="grid md:grid-cols-2 gap-8">
             <div>
               <SectionTitle center={false}>Guillaume, DJ animateur</SectionTitle>
               <Prose>
@@ -147,7 +147,7 @@ export default function QuiSommesNousPage() {
         <Section bg="#141414" narrow>
           <div className="text-center">
             <SectionTitle>Parlons de votre soirée</SectionTitle>
-            <p className="text-[#aaa] mb-8">
+            <p className="text-[#aaa] mb-5">
               Notre façon de travailler est détaillée sur la page{' '}
               <Link href="/philosophie" className={link}>Notre philosophie</Link>. Pour une date ou un devis, écrivez-nous.
             </p>

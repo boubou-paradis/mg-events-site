@@ -47,7 +47,7 @@ const faqs = [
 ];
 
 const H2 = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">{children}</h2>
+  <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">{children}</h2>
 );
 
 export default function Article() {
@@ -57,8 +57,8 @@ export default function Article() {
       h1={<><span className="text-[#c9a227]">Planning d&apos;une soirée de mariage</span> : le bon timing pour garder l&apos;ambiance</>}
       plainTitle="Planning d'une soirée de mariage : le bon timing pour garder l'ambiance"
       description="Heure par heure, comment se construit une soirée de mariage qui ne retombe jamais."
-      heroImage="/images/gallery-1.jpg"
-      heroAlt="Salle de réception de mariage prête pour la soirée, mise en lumière élégante"
+      heroImage="/images/prestations/voilages-dores-josselin-2025.webp"
+      heroAlt="Piste de danse prête sous les voilages à Josselin"
       date="1 juillet 2026"
       isoDate="2026-07-01"
       readTime="10 min"
@@ -67,6 +67,7 @@ export default function Article() {
         { href: '/blog/animation-repas-mariage', title: 'Animer le repas de mariage', desc: 'Les animations courtes qui fonctionnent.' },
         { href: '/blog/ouverture-de-bal-conseils', title: 'Réussir son ouverture de bal', desc: 'Musique, effets et chorégraphie.' },
         { href: '/blog/musique-vin-honneur', title: "Musique du vin d'honneur", desc: "L'ambiance juste dès le cocktail." },
+        { href: '/blog/erreurs-animation-mariage', title: "Les erreurs à éviter", desc: "Ce qui casse l'ambiance d'un mariage." },
       ]}
     >
       <p className="text-lg">

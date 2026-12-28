@@ -7,7 +7,7 @@ const SLUG = 'partage-photo-mariage';
 const BASE = 'https://www.mg-events35.com';
 
 export const metadata: Metadata = {
-  title: 'Partage photo mariage en direct | Photos sur écran géant — AnimaJet',
+  title: 'Partage photo mariage en direct sur écran géant',
   description:
     "Partage de photos en direct pendant votre mariage : les clichés des invités s'affichent sur écran géant. Récupérez des centaines de photos.",
   keywords:
@@ -62,8 +62,8 @@ export default function PartagePhotoMariage() {
       breadcrumbName="Partage photo mariage"
       h1={<>Partage photo de mariage <span className="text-[#c9a227]">en direct</span></>}
       subtitle="Les photos de vos invités s'affichent en temps réel sur l'écran géant"
-      heroImage="/images/gallery-7.jpg"
-      heroAlt="Partage de photos en direct des invités sur écran géant pendant une réception de mariage"
+      heroImage="/images/prestations/love-guirlandes-lizio-2026.webp"
+      heroAlt="Écran géant et lettres LOVE avant une soirée à Lizio"
       faqs={faqs}
       extraSchemas={[
         buildClusterServiceSchema({

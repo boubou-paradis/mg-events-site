@@ -1,17 +1,18 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, ChevronDown, Mail, Phone, ArrowRight } from 'lucide-react';
+import { ArrowLeft, Mail, Phone, ArrowRight } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { Section, SectionTitle, Prose, CheckList, Steps } from '@/components/animajet/ClusterSections';
 import { organizationRef } from '@/lib/schema';
+import Faq from '@/components/Faq';
 
 const SLUG = 'fumee-lourde-mariage';
 const BASE = 'https://www.mg-events35.com';
 
 export const metadata: Metadata = {
-  title: 'Fumée Lourde Mariage Bretagne | Ouverture de bal sur nuage',
+  title: 'Fumée Lourde Mariage Bretagne | Ouverture de bal',
   description:
     "Fumée lourde pour l'ouverture de bal en Bretagne : un nuage blanc au sol pour « danser sur un nuage », sans danger ni odeur. Incluse dès Rêve en Blanc.",
   keywords:
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     description:
       "Dansez votre première danse sur un nuage : la fumée lourde reste au sol, sublime les photos et disparaît sans laisser de trace.",
     url: `${BASE}/${SLUG}`,
-    images: [{ url: `${BASE}/images/etincelles-ouverture-bal.jpg` }],
+    images: [{ url: `${BASE}/images/gallery-1.jpg` }],
   },
 };
 
@@ -99,26 +100,26 @@ export default function FumeeLourdeMariagePage() {
       <SiteHeader />
 
       {/* Hero */}
-      <section className="relative pt-32 pb-20 overflow-hidden">
+      <section className="relative pt-24 pb-10 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-[#c9a227]/5 to-transparent" />
         <div className="max-w-7xl mx-auto px-6 relative">
           <Link
             href="/#formules"
-            className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-8"
+            className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-5"
           >
             <ArrowLeft size={16} />
             Nos formules mariage
           </Link>
 
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-8 items-center">
             <div>
-              <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-6xl text-white mb-6">
+              <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-5xl text-white mb-6">
                 Fumée lourde pour votre <span className="text-[#c9a227]">ouverture de bal</span>
               </h1>
               <h2 className="text-xl text-[#aaa] mb-6">
                 Votre première danse sur un nuage — l&apos;effet le plus photographié des mariages
               </h2>
-              <div className="text-[#888] leading-relaxed mb-8 space-y-4">
+              <div className="text-[#888] leading-relaxed mb-5 space-y-4">
                 <p>
                   Un nuage blanc se déploie au sol, vous vous élancez pour vos premiers pas de couple marié,
                   et toute la salle retient son souffle. Sans danger, sans odeur, sans résidu — et incluse
@@ -139,8 +140,8 @@ export default function FumeeLourdeMariagePage() {
             <div className="relative">
               <div className="relative aspect-[4/3] rounded-lg overflow-hidden border border-[#c9a227]/20 bg-[#141414]">
                 <Image
-                  src="/images/etincelles-ouverture-bal.jpg"
-                  alt="Ouverture de bal de mariage avec effets spéciaux - fumée lourde et étincelles - MG Events Bretagne"
+                  src="/images/gallery-1.jpg"
+                  alt="Couple de dos sur un nuage de fumée lourde, ouverture de bal animée par MG Events"
                   fill
                   className="object-cover"
                   priority
@@ -231,22 +232,12 @@ export default function FumeeLourdeMariagePage() {
       </Section>
 
       {/* FAQ */}
-      <section className="py-16 bg-[#141414]">
-        <div className="max-w-4xl mx-auto px-6">
-          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-12">
+      <section className="py-10 bg-[#141414]">
+        <div className="max-w-7xl mx-auto px-6">
+          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-6">
             Questions <span className="text-[#c9a227]">fréquentes</span>
           </h2>
-          <div className="space-y-4">
-            {faqs.map((faq, index) => (
-              <div key={index} className="card-dark p-6">
-                <h3 className="text-white font-medium mb-3 flex items-start gap-3">
-                  <ChevronDown size={20} className="text-[#c9a227] shrink-0 mt-0.5" />
-                  {faq.question}
-                </h3>
-                <p className="text-[#888] ml-8">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
+          <Faq items={faqs} />
         </div>
       </section>
 
@@ -273,12 +264,12 @@ export default function FumeeLourdeMariagePage() {
       </Section>
 
       {/* CTA final */}
-      <section className="py-20 bg-gradient-to-b from-[#141414] to-[#0a0a0a]">
+      <section className="py-12 bg-gradient-to-b from-[#141414] to-[#0a0a0a]">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white mb-6">
             Offrez-vous une première danse <span className="text-[#c9a227]">sur un nuage</span>
           </h2>
-          <p className="text-[#888] mb-8">
+          <p className="text-[#888] mb-5">
             La fumée lourde est incluse dès la formule Rêve en Blanc (1590€ TTC), avec les étincelles
             froides. Vérifions ensemble votre date : devis gratuit sous 24h.
           </p>

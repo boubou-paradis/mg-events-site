@@ -1,18 +1,19 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, ChevronDown, Mail, Phone, ArrowRight, Check } from 'lucide-react';
+import { ArrowLeft, Mail, Phone, ArrowRight, Check } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { Section, SectionTitle, Prose, CheckList, Steps } from '@/components/animajet/ClusterSections';
 import { organizationRef } from '@/lib/schema';
+import Faq from '@/components/Faq';
 
 const SLUG = 'livre-dor-audio';
 const BASE = 'https://www.mg-events35.com';
 
 export const metadata: Metadata = {
   // Nov. 2026 : "telephone message mariage" / "telephone audio mariage" pos 9, 0 clic.
-  title: "Téléphone Livre d'Or Audio Mariage · Messages vocaux · 40€",
+  title: "Livre d'or audio mariage : téléphone à messages, 40€",
   description:
     "Téléphone rétro de mariage : vos invités décrochent et laissent un message audio aux mariés. Livre d'or vocal inclus dans nos formules ou en location à 40€.",
   keywords:
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     description:
       "Vos invités décrochent un téléphone rétro et laissent un message vocal. Des souvenirs audio authentiques à réécouter pour toujours.",
     url: `${BASE}/${SLUG}`,
-    images: [{ url: `${BASE}/images/livre-dor-audio-mariage.png` }],
+    images: [{ url: `${BASE}/images/livre-dor-audio-mariage.jpg` }],
   },
 };
 
@@ -106,26 +107,26 @@ export default function LivreOrAudioPage() {
       <SiteHeader />
 
       {/* Hero */}
-      <section className="relative pt-32 pb-20 overflow-hidden">
+      <section className="relative pt-24 pb-10 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-[#c9a227]/5 to-transparent" />
         <div className="max-w-7xl mx-auto px-6 relative">
           <Link
             href="/#formules"
-            className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-8"
+            className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-5"
           >
             <ArrowLeft size={16} />
             Nos formules de mariage
           </Link>
 
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-8 items-center">
             <div>
-              <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-6xl text-white mb-6">
+              <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-5xl text-white mb-6">
                 Livre d&apos;Or <span className="text-[#c9a227]">Audio</span>
               </h1>
               <h2 className="text-xl text-[#aaa] mb-6">
                 Le téléphone rétro qui recueille les plus belles voix de votre mariage
               </h2>
-              <div className="text-[#888] leading-relaxed mb-8 space-y-4">
+              <div className="text-[#888] leading-relaxed mb-5 space-y-4">
                 <p>
                   Vos invités décrochent le combiné d&apos;un téléphone vintage et laissent un message vocal,
                   rien que pour vous. Des souvenirs sonores authentiques, drôles ou émouvants, que vous
@@ -146,7 +147,7 @@ export default function LivreOrAudioPage() {
             <div className="relative">
               <div className="relative aspect-[4/3] rounded-lg overflow-hidden border border-[#c9a227]/20 bg-[#141414]">
                 <Image
-                  src="/images/livre-dor-audio-mariage.png"
+                  src="/images/livre-dor-audio-mariage.jpg"
                   alt="Livre d'or audio - téléphone rétro vintage pour messages vocaux des invités au mariage - MG Events"
                   fill
                   className="object-contain"
@@ -226,7 +227,7 @@ export default function LivreOrAudioPage() {
             parallèle de la fête tout au long de la soirée.
           </p>
         </Prose>
-        <div className="mt-8 card-dark p-6">
+        <div className="mt-5 card-dark p-6">
           <h3 className="text-[#c9a227] font-medium mb-4">Ce que le livre d&apos;or audio apporte à votre mariage</h3>
           <CheckList
             items={[
@@ -241,7 +242,7 @@ export default function LivreOrAudioPage() {
         </div>
 
         {/* Disponibilité / tarif */}
-        <div className="mt-8 grid sm:grid-cols-2 gap-4">
+        <div className="mt-5 grid sm:grid-cols-2 gap-4">
           <div className="card-dark p-6">
             <p className="text-xs text-[#c9a227] uppercase tracking-wider mb-2">Inclus dans</p>
             <p className="text-white font-[family-name:var(--font-display)] text-lg mb-1">Rêve en Blanc &amp; Conte de Fées</p>
@@ -264,32 +265,22 @@ export default function LivreOrAudioPage() {
       </Section>
 
       {/* FAQ */}
-      <section className="py-16 bg-[#141414]">
-        <div className="max-w-4xl mx-auto px-6">
-          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-12">
+      <section className="py-10 bg-[#141414]">
+        <div className="max-w-7xl mx-auto px-6">
+          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-6">
             Questions <span className="text-[#c9a227]">fréquentes</span>
           </h2>
-          <div className="space-y-4">
-            {faqs.map((faq, index) => (
-              <div key={index} className="card-dark p-6">
-                <h3 className="text-white font-medium mb-3 flex items-start gap-3">
-                  <ChevronDown size={20} className="text-[#c9a227] shrink-0 mt-0.5" />
-                  {faq.question}
-                </h3>
-                <p className="text-[#888] ml-8">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
+          <Faq items={faqs} />
         </div>
       </section>
 
       {/* CTA final */}
-      <section className="py-20 bg-gradient-to-b from-[#141414] to-[#0a0a0a]">
+      <section className="py-12 bg-gradient-to-b from-[#141414] to-[#0a0a0a]">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white mb-6">
             Offrez à votre mariage un <span className="text-[#c9a227]">souvenir qui se réécoute</span>
           </h2>
-          <p className="text-[#888] mb-8">
+          <p className="text-[#888] mb-5">
             Le Livre d&apos;Or Audio est inclus dans nos formules Rêve en Blanc et Conte de Fées, et
             disponible en location seule à 40€. Contactez-nous pour un devis personnalisé sous 24h.
           </p>
@@ -302,6 +293,9 @@ export default function LivreOrAudioPage() {
               Voir nos formules <ArrowRight size={16} />
             </Link>
           </div>
+          <p className="mt-5 text-sm">
+            <Link href="/blog/telephone-livre-dor-audio-mariage" className="text-[#c9a227] hover:underline">Lire le mode d&apos;emploi et des idées de messages</Link>
+          </p>
         </div>
       </section>
 

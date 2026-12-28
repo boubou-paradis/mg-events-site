@@ -1,134 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import HomeHeader from '@/components/home/HomeHeader';
+import Hero from '@/components/ouverture/Hero';
 import ContactSection from '@/components/home/ContactSection';
 import LightboxTrigger from '@/components/home/LightboxTrigger';
+import Faq from '@/components/Faq';
+import { photos } from '@/data/photos';
 
-import {
-  Mic2,
-  PartyPopper,
-  Lightbulb,
-  Monitor,
-  Star,
-  Mail,
-  MapPin,
-  ChevronDown,
-  Check,
-  Quote,
-  Cake,
-  Music,
-  Building2,
-  GlassWater,
-  Share2,
-  HelpCircle,
-  Sparkles,
-  Zap,
-  ShieldCheck,
-  Flame,
-  Home as HomeIcon,
-  Award,
-  Headphones,
-  Volume2,
-  Disc3,
-  Printer,
-  ListMusic,
-  Info,
-  Phone,
-  Heart,
-  Palette,
-  Lock,
-} from 'lucide-react';
-
-// ============ HERO ============
-function Hero() {
-  return (
-    <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Image */}
-      <Image
-        src="/images/hero-bg.jpg"
-        alt="Ouverture de bal avec étincelles froides"
-        fill
-        className="object-cover"
-        priority
-      />
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/70 via-[#0a0a0a]/50 to-[#0a0a0a]" />
-
-      {/* Decorative elements */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#c9a227]/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#c9a227]/10 rounded-full blur-3xl" />
-
-      <div className="relative z-10 max-w-5xl mx-auto px-6 text-center pt-24 md:pt-28">
-        {/* Badge */}
-        <div className="animate-fade-up inline-flex items-center gap-2 px-4 py-2 bg-[#1a1a1a] border border-[#c9a227]/20 rounded-full mb-8">
-          <span className="w-2 h-2 bg-[#c9a227] rounded-full animate-pulse" />
-          <span className="text-sm text-[#aaa]">Dernières dates disponibles pour 2027 · Agenda 2028 ouvert</span>
-        </div>
-
-        {/* Title */}
-        <p className="animate-fade-up delay-100 text-xl sm:text-2xl text-[#c9a227] tracking-[0.3em] uppercase mb-4">
-          MG Events Animation
-        </p>
-        <h1 className="font-[family-name:var(--font-display)] text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-normal mb-6">
-          <span className="text-white">DJ Animateur Mariage</span>
-          <br />
-          <span className="text-gradient-gold">Bretagne</span>
-        </h1>
-
-        {/* Subtitle */}
-        <p className="animate-fade-up delay-200 text-lg sm:text-xl text-[#888] max-w-2xl mx-auto mb-4">
-          Animateur de soirée de mariage — 25 ans d&apos;expérience au service de vos plus belles soirées
-        </p>
-        
-        {/* Zone — recentrée sur le secteur réel autour de Redon (35).
-            Jamais de département entier : on parle de « secteurs situés dans un rayon approximatif ». */}
-        <p className="animate-fade-up delay-300 text-sm text-[#8a8a8a] mb-10 tracking-widest uppercase">
-          Basés à Redon (35) • Secteurs de l&apos;Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan dans un rayon
-          approximatif de 100 km
-        </p>
-
-        {/* CTA */}
-        <div className="animate-fade-up delay-400 flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="#contact" className="btn-gold inline-flex items-center justify-center gap-2">
-            <Mail size={18} />
-            Demander un devis
-          </a>
-          <a href="#formules" className="btn-outline inline-flex items-center justify-center gap-2">
-            Découvrir nos formules
-            <ChevronDown size={18} />
-          </a>
-        </div>
-
-        {/* Stats */}
-        <div className="animate-fade-up delay-500 mt-16 grid grid-cols-4 gap-6 max-w-2xl mx-auto">
-          <div className="text-center">
-            <div className="text-3xl sm:text-4xl font-[family-name:var(--font-display)] text-[#c9a227]">20+</div>
-            <div className="text-xs text-[#8a8a8a] uppercase tracking-wider mt-1">Années</div>
-          </div>
-          <div className="text-center">
-            <div className="text-3xl sm:text-4xl font-[family-name:var(--font-display)] text-[#c9a227]">100+</div>
-            <div className="text-xs text-[#8a8a8a] uppercase tracking-wider mt-1">Mariages</div>
-          </div>
-          <div className="text-center">
-            <div className="flex items-center justify-center gap-1 text-3xl sm:text-4xl font-[family-name:var(--font-display)] text-[#c9a227]">
-              45<Star size={18} fill="#c9a227" className="ml-1" />
-            </div>
-            <div className="text-xs text-[#8a8a8a] uppercase tracking-wider mt-1">Avis 5★</div>
-          </div>
-          <div className="text-center">
-            <div className="text-3xl sm:text-4xl font-[family-name:var(--font-display)] text-[#c9a227]">100%</div>
-            <div className="text-xs text-[#8a8a8a] uppercase tracking-wider mt-1">Recommandé</div>
-          </div>
-        </div>
-      </div>
-
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-        <ChevronDown className="text-[#c9a227]/50" size={32} />
-      </div>
-    </section>
-  );
-}
+import { Mic2, PartyPopper, Lightbulb, Monitor, Star, Mail, MapPin, ChevronDown, Check, Quote, Cake, Music, Building2, GlassWater, Share2, HelpCircle, Sparkles, Zap, ShieldCheck, Flame, Headphones, Volume2, Disc3, Printer, ListMusic, Info, Phone, Heart, Palette, Lock } from 'lucide-react';
 
 // ============ QUICK NAV ============
 function QuickNav() {
@@ -162,19 +41,19 @@ function QuickNav() {
 // ============ ABOUT ============
 function About() {
   return (
-    <section id="about" className="py-16 bg-[#0a0a0a]">
+    <section id="about" className="py-10 bg-[#0a0a0a]">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="grid md:grid-cols-2 gap-8 items-center">
+        <div className="grid lg:grid-cols-[5fr_7fr] gap-8 items-center">
           {/* Image */}
           <div className="relative">
             <LightboxTrigger
-              src="/images/gallery-2.jpg"
-              alt="Setup DJ professionnel sonorisation mariage - MG Events Animation"
+              src="/images/prestations/salle-pierre-dressee-taupont-2025.webp"
+              alt="Grange en pierre dressée pour un mariage, avant la soirée animée par MG Events à Taupont"
               className="relative aspect-[4/3] rounded-lg overflow-hidden border border-[#c9a227]/10 cursor-zoom-in"
             >
               <Image
-                src="/images/gallery-2.jpg"
-                alt="Setup DJ professionnel sonorisation mariage - MG Events Animation"
+                src="/images/prestations/salle-pierre-dressee-taupont-2025.webp"
+                alt="Grange en pierre dressée pour un mariage, avant la soirée animée par MG Events à Taupont"
                 fill
                 className="object-cover"
               />
@@ -191,7 +70,7 @@ function About() {
               <span className="text-gradient-gold">votre soirée</span>
             </h2>
             
-            <div className="space-y-4 text-[#aaa] leading-relaxed">
+            <div className="deux-colonnes text-[#aaa] leading-relaxed [&>p]:mb-3">
               <p>
                 <strong className="text-white">Guillaume et Laurence</strong>, un duo passionné et complémentaire, 
                 mettent leur expertise au service de vos événements depuis 25 ans.
@@ -223,7 +102,7 @@ function About() {
             </div>
 
             {/* Features */}
-            <div className="mt-8 grid grid-cols-2 gap-4">
+            <div className="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3">
               {[
                 { icon: Mic2, label: 'Animation personnalisée' },
                 { icon: Lightbulb, label: 'Mise en lumière' },
@@ -238,9 +117,12 @@ function About() {
             </div>
 
             {/* CTA vers philosophie */}
-            <div className="mt-8">
+            <div className="mt-5">
+              <Link href="/qui-sommes-nous" className="btn-outline inline-block mr-3 mb-2">
+                Qui sommes-nous
+              </Link>
               <Link href="/philosophie" className="btn-outline inline-block">
-                Découvrir notre approche
+                Notre approche
               </Link>
             </div>
           </div>
@@ -264,9 +146,9 @@ function NosServices() {
   ];
 
   return (
-    <section id="services" className="py-16 bg-[#141414]">
+    <section id="services" className="py-10 bg-[#141414]">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="text-center mb-10">
+        <div className="text-center mb-6">
           <div className="gold-line mx-auto mb-6" />
           <h2 className="section-title text-white mb-2">
             Nos <span className="text-gradient-gold">services</span>
@@ -276,14 +158,14 @@ function NosServices() {
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="rail grid sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
           {services.map((service) => (
             <Link
               key={service.title}
               href={service.href}
-              className="card-dark p-6 group hover:border-[#c9a227]/40 transition-all duration-300"
+              className="card-dark p-4 md:p-5 group hover:border-[#c9a227]/40 transition-all duration-300"
             >
-              <service.icon size={32} className="text-[#c9a227] mb-4" />
+              <service.icon size={32} className="text-[#c9a227] mb-2" />
               <h3 className="text-white font-medium mb-2 group-hover:text-[#c9a227] transition-colors">
                 {service.title}
               </h3>
@@ -335,10 +217,10 @@ function ExperienceMusicale() {
   ];
 
   return (
-    <section id="experience" className="py-16 bg-[#141414]">
+    <section id="experience" className="py-10 bg-[#141414]">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
-        <div className="text-center mb-12">
+        <div className="text-center mb-6">
           <div className="gold-line mx-auto mb-6" />
           <h2 className="section-title text-white mb-4">
             DJ Professionnel Depuis 1999 — <span className="text-gradient-gold">Une Expertise Forgée en Discothèque</span>
@@ -346,9 +228,9 @@ function ExperienceMusicale() {
         </div>
 
         {/* Content Grid */}
-        <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
+        <div className="grid lg:grid-cols-2 gap-8 items-center mb-8">
           {/* Text Content */}
-          <div className="space-y-6 text-[#aaa] leading-relaxed">
+          <div className="space-y-3 text-[#aaa] leading-relaxed">
             <p className="text-lg">
               Avant de devenir <strong className="text-white">DJ animateur de mariage en Bretagne</strong>, j&apos;ai passé plus de 25 ans à faire vibrer les dancefloors des plus grandes discothèques du <strong className="text-white">Finistère</strong> et du <strong className="text-white">Morbihan</strong> : Le Kalicut, La Guinguette, Le Ten Club, Le 29...
             </p>
@@ -369,13 +251,13 @@ function ExperienceMusicale() {
           {/* Image */}
           <div className="relative">
             <LightboxTrigger
-              src="/images/console-dj-pro.jpg"
-              alt="Console DJ professionnelle - MG Events Animation"
+              src="/images/prestations/platines-grande-salle-loheac-2025.webp"
+              alt="Grande salle dressée vue depuis les platines de MG Events, à Lohéac"
               className="relative aspect-[4/3] rounded-lg overflow-hidden border border-[#c9a227]/20 cursor-zoom-in"
             >
               <Image
-                src="/images/console-dj-pro.jpg"
-                alt="Console DJ professionnelle - MG Events Animation"
+                src="/images/prestations/platines-grande-salle-loheac-2025.webp"
+                alt="Grande salle dressée vue depuis les platines de MG Events, à Lohéac"
                 fill
                 className="object-cover"
               />
@@ -385,11 +267,11 @@ function ExperienceMusicale() {
         </div>
 
         {/* Statistics */}
-        <div className="grid md:grid-cols-3 gap-6 mb-16">
+        <div className="rail grid md:grid-cols-3 gap-3 mb-6">
           {stats.map((stat, index) => (
-            <div key={index} className="card-dark p-6 text-center hover:border-[#c9a227]/40 transition-all duration-300">
-              <stat.icon size={40} className="text-[#c9a227] mx-auto mb-4" />
-              <div className="text-2xl font-[family-name:var(--font-display)] text-white mb-1">
+            <div key={index} className="card-dark px-5 py-4 text-center">
+              <stat.icon size={26} className="hidden md:block text-[#c9a227] mx-auto mb-2" />
+              <div className="text-lg font-[family-name:var(--font-display)] text-white mb-1">
                 <strong>{stat.value}</strong> {stat.label}
               </div>
               <p className="text-[#888] text-sm">{stat.description}</p>
@@ -398,23 +280,11 @@ function ExperienceMusicale() {
         </div>
 
         {/* FAQ Section */}
-        <div className="card-dark p-8 hover:border-[#c9a227]/40 transition-all duration-300">
-          <h3 className="font-[family-name:var(--font-display)] text-2xl text-white mb-8 text-center">
+        <div>
+          <h3 className="font-[family-name:var(--font-display)] text-2xl text-white mb-4 text-center">
             Questions fréquentes sur notre <span className="text-[#c9a227]">animation musicale</span>
           </h3>
-          <div className="space-y-6">
-            {faqs.map((faq, index) => (
-              <div key={index} className="border-b border-[#c9a227]/10 pb-6 last:border-0 last:pb-0">
-                <h4 className="text-white font-medium mb-3 flex items-start gap-3">
-                  <HelpCircle size={20} className="text-[#c9a227] shrink-0 mt-0.5" />
-                  {faq.question}
-                </h4>
-                <p className="text-[#aaa] leading-relaxed pl-8">
-                  {faq.answer}
-                </p>
-              </div>
-            ))}
-          </div>
+          <Faq items={faqs} niveau="h4" />
         </div>
       </div>
 
@@ -463,7 +333,7 @@ function Formules() {
     {
       name: 'Rêve en Blanc',
       price: '1590',
-      description: 'Notre formule la plus demandée',
+      description: 'Les effets de lumière et la première danse',
       features: [
         'Tout de la formule Éclat d\'Amour',
         'Ambiance salle RGBW (6 projecteurs)',
@@ -489,10 +359,10 @@ function Formules() {
   ];
 
   return (
-    <section id="formules" className="py-16 bg-[#0a0a0a]">
+    <section id="formules" className="py-10 bg-[#0a0a0a]">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
-        <div className="text-center mb-10">
+        <div className="text-center mb-6">
           <h2 className="section-title text-white mb-2">
             Nos <span className="text-gradient-gold">Formules</span>
           </h2>
@@ -504,10 +374,67 @@ function Formules() {
           </p>
         </div>
 
+        {/* Cards Formules */}
+        <div className="rail grid md:grid-cols-3 gap-4 max-sm:pt-4">
+          {formules.map((formule) => (
+            <div
+              key={formule.name}
+              className={`relative flex flex-col card-dark p-6 hover:border-[#c9a227]/40 transition-all duration-300 ${
+                formule.popular ? 'border-[#c9a227]/60' : ''
+              }`}
+            >
+              {formule.popular && (
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-[#c9a227] text-[#0a0a0a] text-xs font-semibold uppercase tracking-wider rounded-full">
+                  La plus demandée
+                </div>
+              )}
+
+              <h3 className="font-[family-name:var(--font-display)] text-2xl text-white mb-2">
+                {formule.name}
+              </h3>
+              <p className="text-sm text-[#888] mb-6">{formule.description}</p>
+
+              <div className="mb-6">
+                <span className="text-4xl font-[family-name:var(--font-display)] text-[#c9a227]">
+                  {formule.price}
+                </span>
+                <span className="text-[#888] ml-2">€ TTC<span className="text-[#c9a227] font-semibold align-super text-base ml-0.5">*</span></span>
+              </div>
+
+              <ul className="space-y-2 mb-5">
+                {formule.features.map((feature) => (
+                  <li key={feature} className="flex items-start gap-3 text-sm text-[#aaa]">
+                    <Check size={16} className="text-[#c9a227] mt-0.5 shrink-0" />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+
+              <a
+                href="#contact"
+                className={formule.popular ? 'btn-gold mt-auto w-full text-center block' : 'btn-outline mt-auto w-full text-center block'}
+              >
+                Choisir cette formule
+              </a>
+            </div>
+          ))}
+        </div>
+
+        {/* Note kilométrage — se rapporte à l'astérisque des 3 formules. */}
+        <div className="mt-5 rounded-lg border border-[#c9a227]/40 bg-[#1a1a2e] px-5 py-4">
+          <p className="text-sm text-[#e8e8ea] leading-relaxed">
+            <span className="text-[#c9a227] font-semibold">*&nbsp;Frais de déplacement</span> — Tarifs incluant
+            jusqu&apos;à <strong className="text-white">100&nbsp;km aller-retour</strong> au départ de
+            Redon&nbsp;(35), la distance exacte étant calculée selon l&apos;adresse du lieu de réception. Au-delà,{' '}
+            <strong className="text-white">0,66&nbsp;€/km</strong> supplémentaire, précisé
+            sur le devis.
+          </p>
+        </div>
+
         {/* Cérémonie Laïque */}
-        <div className="mb-12">
-          <div className="text-center mb-8">
-            <h3 className="font-[family-name:var(--font-display)] text-3xl text-white mb-2">
+        <div className="mt-8">
+          <div className="text-center mb-4">
+            <h3 className="font-[family-name:var(--font-display)] text-2xl md:text-3xl text-white mb-1">
               Cérémonie de mariage en plein air
             </h3>
             <p className="text-[#888]">Formule cérémonie laïque</p>
@@ -517,19 +444,19 @@ function Formules() {
             <div className="grid lg:grid-cols-2 gap-0">
               {/* Image */}
               <LightboxTrigger
-                src="/images/ceremonie-laique.jpg"
-                alt="Cérémonie laïque en extérieur"
+                src="/images/prestations/ceremonie-cedre-guerande-2025.webp"
+                alt="Cérémonie laïque en plein air sonorisée par MG Events, à Guérande"
                 className="relative h-72 lg:h-auto min-h-[300px] cursor-zoom-in"
               >
                 <Image
-                  src="/images/ceremonie-laique.jpg"
-                  alt="Cérémonie laïque en extérieur"
+                  src="/images/prestations/ceremonie-cedre-guerande-2025.webp"
+                  alt="Cérémonie laïque en plein air sonorisée par MG Events, à Guérande"
                   fill
                   className="object-cover"
                 />
               </LightboxTrigger>
               {/* Content */}
-              <div className="p-8">
+              <div className="p-6">
                 <div className="flex items-center justify-between mb-6">
                   <p className="text-sm text-[#c9a227] uppercase tracking-wider">Matériel inclus</p>
                   <div className="text-right">
@@ -563,7 +490,11 @@ function Formules() {
           </div>
 
           {/* Description détaillée */}
-          <div className="mt-8 card-dark p-8 hover:border-[#c9a227]/40 transition-all duration-300">
+          <details className="mt-3 card-dark px-5 group">
+            <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-[#c9a227] [&::-webkit-details-marker]:hidden">
+              Le déroulé musical de votre cérémonie
+              <ChevronDown size={20} aria-hidden="true" className="transition-transform group-open:rotate-180" />
+            </summary>
             <p className="text-[#aaa] leading-relaxed mb-6">
               Afin de faire de cette cérémonie un moment unique, rempli d&apos;émotion et de douceur,
               une attention particulière a été portée à l&apos;univers musical qui l&apos;accompagne.
@@ -599,75 +530,17 @@ function Formules() {
               Tout au long de la cérémonie, la musique et la sonorisation seront gérées avec discrétion
               et professionnalisme. Notre souhait est que chaque note accompagne votre cœur, sans jamais le précéder.
             </p>
-          </div>
-        </div>
-
-        {/* Cards Formules */}
-        <div className="grid md:grid-cols-3 gap-6">
-          {formules.map((formule) => (
-            <div
-              key={formule.name}
-              className={`relative card-dark p-8 hover:border-[#c9a227]/40 transition-all duration-300 ${
-                formule.popular ? 'border-[#c9a227]/40 scale-105 md:scale-110' : ''
-              }`}
-            >
-              {formule.popular && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-[#c9a227] text-[#0a0a0a] text-xs font-semibold uppercase tracking-wider rounded-full">
-                  Populaire
-                </div>
-              )}
-
-              <h3 className="font-[family-name:var(--font-display)] text-2xl text-white mb-2">
-                {formule.name}
-              </h3>
-              <p className="text-sm text-[#888] mb-6">{formule.description}</p>
-
-              <div className="mb-6">
-                <span className="text-4xl font-[family-name:var(--font-display)] text-[#c9a227]">
-                  {formule.price}
-                </span>
-                <span className="text-[#888] ml-2">€ TTC<span className="text-[#c9a227] font-semibold align-super text-base ml-0.5">*</span></span>
-              </div>
-
-              <ul className="space-y-3 mb-8">
-                {formule.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-3 text-sm text-[#aaa]">
-                    <Check size={16} className="text-[#c9a227] mt-0.5 shrink-0" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-
-              <a
-                href="#contact"
-                className={formule.popular ? 'btn-gold w-full text-center block' : 'btn-outline w-full text-center block'}
-              >
-                Choisir cette formule
-              </a>
-            </div>
-          ))}
-        </div>
-
-        {/* Note kilométrage — se rapporte à l'astérisque des 3 formules.
-            mt généreux : la carte "populaire" agrandie (scale-110) déborde vers le bas. */}
-        <div className="mt-12 md:mt-16 rounded-lg border border-[#c9a227]/40 bg-[#1a1a2e] px-5 py-4">
-          <p className="text-sm text-[#e8e8ea] leading-relaxed">
-            <span className="text-[#c9a227] font-semibold">*&nbsp;Frais de déplacement</span> — Tarifs incluant
-            jusqu&apos;à <strong className="text-white">100&nbsp;km aller-retour</strong> au départ de
-            Redon&nbsp;(35), la distance exacte étant calculée selon l&apos;adresse du lieu de réception. Au-delà,{' '}
-            <strong className="text-white">0,66&nbsp;€/km</strong> supplémentaire, précisé
-            sur le devis.
-          </p>
+          </details>
         </div>
 
         {/* Encart informations pratiques */}
-        <div className="mt-12 card-dark p-8 border-[#c9a227]/30 hover:border-[#c9a227]/50 transition-all duration-300">
+        <div className="mt-8 card-dark p-6 border-[#c9a227]/30 hover:border-[#c9a227]/50 transition-all duration-300">
           <h3 className="font-[family-name:var(--font-display)] text-xl text-white mb-6 flex items-center gap-3">
             <Sparkles size={24} className="text-[#c9a227]" />
             Informations pratiques
           </h3>
           <div className="grid md:grid-cols-2 gap-6">
-            <div className="space-y-4">
+            <div className="space-y-3">
               <div className="flex items-start gap-3">
                 <Check size={18} className="text-[#c9a227] mt-0.5 shrink-0" />
                 <p className="text-[#aaa] text-sm leading-relaxed">
@@ -681,7 +554,7 @@ function Formules() {
                 </p>
               </div>
             </div>
-            <div className="space-y-4">
+            <div className="space-y-3">
               <div className="flex items-start gap-3">
                 <Check size={18} className="text-[#c9a227] mt-0.5 shrink-0" />
                 <p className="text-[#aaa] text-sm leading-relaxed">
@@ -738,14 +611,14 @@ function Testimonials() {
   ];
 
   return (
-    <section id="testimonials" className="py-16 bg-[#0a0a0a] relative overflow-hidden">
+    <section id="testimonials" className="py-10 bg-[#0a0a0a] relative overflow-hidden">
       {/* Background decoration */}
       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#c9a227]/20 to-transparent" />
       <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#c9a227]/20 to-transparent" />
 
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
-        <div className="text-center mb-10">
+        <div className="text-center mb-6">
           <h2 className="section-title text-white mb-4">
             Ils nous ont fait <span className="text-gradient-gold">confiance</span>
           </h2>
@@ -797,7 +670,7 @@ function Testimonials() {
         </div>
 
         {/* Testimonial grid - 3 columns on large screens */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="rail grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {testimonials.map((testimonial, index) => (
             <div key={index} className="card-dark p-5 relative hover:border-[#c9a227]/40 transition-all duration-300">
               <Quote size={24} className="absolute top-4 right-4 text-[#c9a227]/10" />
@@ -832,25 +705,29 @@ function Testimonials() {
 // ============ GALLERY ============
 function Gallery() {
   const images = [
-    { src: '/images/gallery-1.jpg', alt: 'Couple dansant dans la fumée avec jeux de lumières' },
-    { src: '/images/gallery-2.jpg', alt: 'Première danse avec fontaine étincelles' },
-    { src: '/images/gallery-3.jpg', alt: 'Vue DJ avec invités et guirlandes' },
-    { src: '/images/gallery-4.jpg', alt: 'Setup scène complet avec logo MG' },
-    { src: '/images/scene-anniversaire-1.jpg', alt: 'Scène anniversaire avec jeux de lumières et écran géant' },
-    { src: '/images/scene-anniversaire-2.jpg', alt: 'Ambiance soirée avec photobooth et lumières' },
-    { src: '/images/scene-anniversaire-3.jpg', alt: 'Vue d\'ensemble salle de réception avec décoration lumineuse' },
-    { src: '/images/console-dj-pro.jpg', alt: 'Console DJ professionnelle avec platines Pioneer' },
-    { src: '/images/gallery-5.jpg', alt: 'Piste de danse grange avec lumières' },
-    { src: '/images/gallery-6.jpg', alt: 'Table champagne avec LOVE lumineux' },
-    { src: '/images/gallery-7.jpg', alt: 'Jeux de lumière avec lustre' },
-    { src: '/images/gallery-8.jpg', alt: 'Setup DJ complet' },
+    { src: '/images/gallery-1.jpg', alt: 'Première danse sur un nuage de fumée lourde, faisceaux violets et dorés' },
+    photos.taupontMur,
+    photos.josselin,
+    photos.bouexiere,
+    photos.rieux,
+    photos.plelan,
+    photos.guignenTable,
+    photos.lizio,
+    photos.nivillac,
+    photos.sorinieres,
+    photos.carnac,
+    photos.lanrodec,
+    photos.bruc,
+    photos.plouegat,
+    photos.cosseRegie,
+    photos.fay,
   ];
 
   return (
-    <section id="gallery" className="py-16 bg-[#0a0a0a]">
+    <section id="gallery" className="py-10 bg-[#0a0a0a]">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
-        <div className="text-center mb-10">
+        <div className="text-center mb-6">
           <h2 className="section-title text-white mb-2">
             Nos <span className="text-gradient-gold">prestations</span> en images
           </h2>
@@ -860,7 +737,7 @@ function Gallery() {
         </div>
 
         {/* Gallery Grid - Balanced 4 columns */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="rail grid sm:grid-cols-4 lg:grid-cols-8 gap-3">
           {images.map((image, index) => (
             <LightboxTrigger
               key={index}
@@ -868,11 +745,12 @@ function Gallery() {
               alt={image.alt}
               className="relative overflow-hidden rounded-lg border border-[#c9a227]/10 group cursor-zoom-in"
             >
-              <div className="relative aspect-square">
+              <div className="relative aspect-[4/5] lg:aspect-square">
                 <Image
                   src={image.src}
                   alt={image.alt}
                   fill
+                  sizes="(max-width: 640px) 78vw, (max-width: 1024px) 25vw, 13vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a]/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -888,10 +766,10 @@ function Gallery() {
 // ============ PHOTOBOOTH ============
 function Photobooth() {
   return (
-    <section id="photobooth" className="py-16 bg-[#0a0a0a]">
+    <section id="photobooth" className="py-10 bg-[#0a0a0a]">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header compact */}
-        <div className="text-center mb-10">
+        <div className="text-center mb-6">
           <h2 className="section-title text-white mb-2">
             Notre <span className="text-gradient-gold">Photobooth</span> Vintage
           </h2>
@@ -901,17 +779,17 @@ function Photobooth() {
         {/* Layout principal */}
         <div className="grid lg:grid-cols-3 gap-6">
           {/* Photos à gauche */}
-          <div className="lg:col-span-2 grid grid-cols-2 gap-4">
+          <div className="lg:col-span-2 grid grid-cols-3 gap-3">
             {/* Main photo */}
             <LightboxTrigger
-              src="/images/photobooth-2.jpg"
-              alt="Photobooth en action"
-              className="col-span-2 relative rounded-lg overflow-hidden border border-[#c9a227]/10 group cursor-zoom-in"
+              src="/images/prestations/neon-photobooth-saint-jean-la-poterie-2026.webp"
+              alt="Photobooth MG Events et son néon lumineux, à Saint-Jean-la-Poterie"
+              className="relative rounded-lg overflow-hidden border border-[#c9a227]/10 group cursor-zoom-in"
             >
-              <div className="relative aspect-[16/9]">
+              <div className="relative aspect-[4/5]">
                 <Image
-                  src="/images/photobooth-2.jpg"
-                  alt="Photobooth en action"
+                  src="/images/prestations/neon-photobooth-saint-jean-la-poterie-2026.webp"
+                  alt="Photobooth MG Events et son néon lumineux, à Saint-Jean-la-Poterie"
                   fill
                   className="object-cover"
                 />
@@ -923,7 +801,7 @@ function Photobooth() {
               alt="Photobooth vintage TSF années 60 - mariage Bretagne MG Events"
               className="relative rounded-lg overflow-hidden border border-[#c9a227]/10 cursor-zoom-in"
             >
-              <div className="relative aspect-[4/3]">
+              <div className="relative aspect-[4/5]">
                 <Image src="/images/photobooth-1.jpg" alt="Photobooth vintage TSF années 60 - mariage Bretagne MG Events" fill className="object-cover" />
               </div>
             </LightboxTrigger>
@@ -932,7 +810,7 @@ function Photobooth() {
               alt="Photobooth vintage TSF - impressions photos instantanées mariage"
               className="relative rounded-lg overflow-hidden border border-[#c9a227]/10 cursor-zoom-in"
             >
-              <div className="relative aspect-[4/3]">
+              <div className="relative aspect-[4/5]">
                 <Image src="/images/photobooth-3.jpg" alt="Photobooth vintage TSF - impressions photos instantanées mariage" fill className="object-cover" />
               </div>
             </LightboxTrigger>
@@ -982,103 +860,6 @@ function Photobooth() {
   );
 }
 
-// ============ LIVRE D'OR AUDIO ============
-function LivreOrAudio() {
-  return (
-    <section id="livre-dor-audio" className="py-16 bg-[#141414]">
-      <div className="max-w-7xl mx-auto px-6">
-        {/* Header compact */}
-        <div className="text-center mb-10">
-          <span className="inline-flex items-center gap-2 text-xs text-[#c9a227] uppercase tracking-wider mb-3">
-            <Sparkles size={14} /> Nouveauté
-          </span>
-          <h2 className="section-title text-white mb-2">
-            Le <span className="text-gradient-gold">Livre d&apos;Or Audio</span>
-          </h2>
-          <p className="text-[#888]">Un téléphone rétro où vos invités laissent un message vocal pour la vie</p>
-        </div>
-
-        <div className="grid lg:grid-cols-2 gap-8 items-center">
-          {/* Image */}
-          <LightboxTrigger
-            src="/images/livre-dor-audio-mariage.png"
-            alt="Livre d'or audio - téléphone rétro vintage pour messages vocaux des invités au mariage - MG Events"
-            className="relative h-80 lg:h-[420px] rounded-lg overflow-hidden border border-[#c9a227]/10 cursor-zoom-in"
-          >
-            <Image
-              src="/images/livre-dor-audio-mariage.png"
-              alt="Livre d'or audio - téléphone rétro vintage pour messages vocaux des invités au mariage - MG Events"
-              fill
-              className="object-contain"
-            />
-            {/* Ruban promo "Nouveauté incluse" */}
-            <div className="absolute top-0 left-0 z-20 h-32 w-32 overflow-hidden pointer-events-none">
-              <span className="absolute top-7 -left-9 w-44 -rotate-45 bg-[#c9a227] py-1 text-center text-[11px] font-semibold uppercase leading-tight tracking-wider text-[#0a0a0a] shadow-lg">
-                Nouveauté incluse
-              </span>
-            </div>
-          </LightboxTrigger>
-
-          {/* Contenu */}
-          <div>
-            <div className="card-dark p-8 hover:border-[#c9a227]/40 transition-all duration-300">
-              <p className="text-[#aaa] leading-relaxed mb-4">
-                Imaginez : posé sur une jolie table, un <strong className="text-white">téléphone rétro</strong> attend
-                vos invités. Il suffit de décrocher le combiné pour laisser, en toute intimité, un
-                <strong className="text-white"> message vocal</strong> aux mariés. Une déclaration émue, une anecdote
-                qui fait rire, les rires d&apos;enfants, une chanson improvisée… autant de
-                <span className="text-[#c9a227]"> souvenirs audio authentiques</span> que vous réécouterez avec émotion
-                des années après votre mariage.
-              </p>
-              <p className="text-[#aaa] leading-relaxed mb-4">
-                Bien plus vivant qu&apos;un livre d&apos;or papier, le Livre d&apos;Or Audio capture les voix, les
-                intonations et la spontanéité de ceux que vous aimez. Son look <strong className="text-white">vintage</strong>
-                {' '}s&apos;intègre naturellement à tous les décors, du mariage champêtre à la réception la plus élégante.
-                À la fin de la soirée, nous vous remettons l&apos;intégralité des messages : un trésor sonore à conserver
-                pour toujours.
-              </p>
-
-              <ul className="space-y-2 mb-6">
-                {[
-                  'Téléphone rétro fourni, prêt à l\'emploi',
-                  'Messages vocaux remis après le mariage',
-                  'Aucune manipulation pour vos invités : on décroche, on parle',
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm text-[#aaa]">
-                    <Heart size={16} className="text-[#c9a227] mt-0.5 shrink-0" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-
-              {/* Disponibilité */}
-              <div className="grid sm:grid-cols-2 gap-3 mb-6">
-                <div className="card-dark p-4">
-                  <p className="text-xs text-[#c9a227] uppercase tracking-wider mb-1">Inclus dans</p>
-                  <p className="text-white font-[family-name:var(--font-display)] text-sm">Rêve en Blanc &amp; Conte de Fées</p>
-                </div>
-                <div className="card-dark p-4 border-[#c9a227]/30">
-                  <div className="flex items-center justify-between">
-                    <p className="text-xs text-[#c9a227] uppercase tracking-wider">Location seule</p>
-                    <div className="text-right">
-                      <span className="text-2xl font-[family-name:var(--font-display)] text-[#c9a227]">40</span>
-                      <span className="text-[#888] text-sm">€</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <Link href="/livre-dor-audio" className="btn-outline inline-flex items-center gap-2">
-                <Phone size={16} /> En savoir plus sur le Livre d&apos;Or Audio
-              </Link>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 // ============ ANIMAJET ============
 function AnimaJet() {
   const features = [
@@ -1113,14 +894,14 @@ function AnimaJet() {
   ];
 
   return (
-    <section id="animajet" className="py-16 bg-[#0a0a0a] relative overflow-hidden">
+    <section id="animajet" className="py-10 bg-[#0a0a0a] relative overflow-hidden">
       {/* Background effects */}
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#c9a227]/5 rounded-full blur-3xl" />
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#c9a227]/5 rounded-full blur-3xl" />
 
       <div className="max-w-7xl mx-auto px-6 relative">
         {/* Header avec logo */}
-        <div className="grid lg:grid-cols-2 gap-8 items-center mb-12">
+        <div className="grid lg:grid-cols-[1fr_2fr] gap-6 items-center mb-6">
           {/* Logo côté */}
           <div className="flex justify-center lg:justify-end">
             <div className="relative">
@@ -1128,8 +909,8 @@ function AnimaJet() {
               <Image
                 src="/images/animajet-logo.png"
                 alt="AnimaJet - plateforme d'animations interactives conçue et développée par MG Events pour mariages en Bretagne"
-                width={350}
-                height={175}
+                width={260}
+                height={173}
                 className="relative"
               />
             </div>
@@ -1150,7 +931,7 @@ function AnimaJet() {
               Notre plateforme maison, qui évolue sans cesse
             </p>
 
-            <p className="text-[#aaa] text-lg leading-relaxed">
+            <p className="text-[#aaa] leading-relaxed">
               Offrez à vos invités une expérience inédite grâce à <span className="text-[#c9a227] font-medium">AnimaJet</span>,
               notre plateforme d&apos;animation interactive. Partage de photos, diaporama, jeux interactifs, impression photo et maintenant <span className="text-[#c9a227] font-medium">Blind Test</span> — tout pour une soirée inoubliable.
             </p>
@@ -1158,13 +939,13 @@ function AnimaJet() {
         </div>
 
         {/* Features */}
-        <div className="grid md:grid-cols-3 lg:grid-cols-5 gap-6 mb-12">
+        <div className="rail grid md:grid-cols-3 lg:grid-cols-5 gap-3 mb-6">
           {features.map((feature, index) => (
             <div
               key={index}
               className="relative group"
             >
-              <div className="card-dark p-8 h-full hover:border-[#c9a227]/40 transition-all duration-300 relative overflow-hidden">
+              <div className="card-dark p-5 h-full hover:border-[#c9a227]/40 transition-all duration-300 relative overflow-hidden">
                 {/* Badge Nouveau */}
                 {'isNew' in feature && feature.isNew && (
                   <div className="absolute top-4 right-4 px-2.5 py-1 bg-gradient-to-r from-[#c9a227] to-[#d4af37] rounded-full">
@@ -1173,17 +954,17 @@ function AnimaJet() {
                 )}
 
                 {/* Icon with glow effect */}
-                <div className="relative mb-6 flex justify-center md:justify-start">
+                <div className="relative mb-3 flex justify-center md:justify-start">
                   <div className="absolute inset-0 bg-[#c9a227]/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <div className="relative w-16 h-16 bg-gradient-to-br from-[#c9a227]/20 to-[#c9a227]/5 rounded-2xl flex items-center justify-center border border-[#c9a227]/20">
-                    <feature.icon size={28} className="text-[#c9a227]" />
+                  <div className="relative w-12 h-12 bg-gradient-to-br from-[#c9a227]/20 to-[#c9a227]/5 rounded-2xl flex items-center justify-center border border-[#c9a227]/20">
+                    <feature.icon size={22} className="text-[#c9a227]" />
                   </div>
                 </div>
 
-                <h3 className="text-white font-[family-name:var(--font-display)] text-xl mb-3 text-center md:text-left">
+                <h3 className="text-white font-[family-name:var(--font-display)] text-lg mb-2 text-center md:text-left">
                   {feature.title}
                 </h3>
-                <p className="text-[#888] leading-relaxed text-center md:text-left">
+                <p className="text-[#888] text-sm leading-relaxed text-center md:text-left">
                   {feature.description}
                 </p>
                 {'note' in feature && feature.note && (
@@ -1195,26 +976,6 @@ function AnimaJet() {
               </div>
             </div>
           ))}
-        </div>
-
-        {/* Video promo AnimaJet */}
-        <div className="mb-12">
-          <div className="card-dark p-6 hover:border-[#c9a227]/40 transition-all duration-300">
-            <h3 className="text-white font-[family-name:var(--font-display)] text-xl mb-4 text-center">
-              <span className="text-[#c9a227]">AnimaJet</span> en action
-            </h3>
-            <div className="relative rounded-xl overflow-hidden bg-black/50">
-              <video
-                className="w-full max-w-4xl mx-auto rounded-xl"
-                controls
-                preload="metadata"
-                poster="/images/animajet-thumbnail.jpg"
-              >
-                <source src="/promo-animajet.mp4" type="video/mp4" />
-                Votre navigateur ne supporte pas la lecture de vidéos.
-              </video>
-            </div>
-          </div>
         </div>
 
         {/* Included notice */}
@@ -1234,7 +995,7 @@ function AnimaJet() {
         </div>
 
         {/* Lien vers le cluster AnimaJet */}
-        <div className="text-center mt-10">
+        <div className="text-center mt-6">
           <Link href="/animations-interactives-mariage" className="btn-gold inline-block">
             Découvrir toutes nos animations interactives →
           </Link>
@@ -1244,105 +1005,8 @@ function AnimaJet() {
   );
 }
 
-// ============ ETINCELLES FROIDES ============
-function EtincellesFroides() {
-  const securite = [
-    {
-      icon: Award,
-      title: 'Matériel certifié CE',
-      description: 'Nous utilisons exclusivement des machines professionnelles Mac Mah MAC SPARK 300, conformes aux normes européennes de sécurité.',
-    },
-    {
-      icon: Flame,
-      title: 'Étincelles froides',
-      description: 'Contrairement aux feux d\'artifice traditionnels, nos étincelles ne produisent pas de chaleur et ne présentent aucun risque d\'incendie.',
-    },
-    {
-      icon: HomeIcon,
-      title: 'Utilisable en intérieur',
-      description: 'Sans fumée, sans odeur, sans danger pour vos invités ni pour la salle de réception.',
-    },
-  ];
-
-  return (
-    <section className="py-16 bg-[#141414]">
-      <div className="max-w-7xl mx-auto px-6">
-        {/* Header compact */}
-        <div className="text-center mb-10">
-          <h2 className="section-title text-white mb-2">
-            Étincelles <span className="text-gradient-gold">Froides</span>
-          </h2>
-          <p className="text-[#888]">
-            Sublimez votre ouverture de bal avec nos fontaines d&apos;étincelles froides • Effet spectaculaire et féérique, sans aucun risque
-          </p>
-        </div>
-
-        {/* Content Grid */}
-        <div className="grid lg:grid-cols-3 gap-6 mb-8">
-          {/* Image */}
-          <div className="relative">
-            <LightboxTrigger
-              src="/images/etincelles-ouverture-bal.jpg"
-              alt="Étincelles froides lors d'une ouverture de bal"
-              className="relative aspect-[3/4] rounded-lg overflow-hidden border border-[#c9a227]/20 cursor-zoom-in"
-            >
-              <Image
-                src="/images/etincelles-ouverture-bal.jpg"
-                alt="Étincelles froides lors d'une ouverture de bal"
-                fill
-                className="object-cover"
-              />
-            </LightboxTrigger>
-            {/* Badge CE */}
-            <div className="absolute bottom-4 right-4 bg-[#0a0a0a] border-2 border-[#c9a227] rounded-full p-3">
-              <ShieldCheck size={20} className="text-[#c9a227]" />
-            </div>
-          </div>
-
-          {/* Sécurité */}
-          <div className="lg:col-span-2 flex flex-col justify-center">
-            <div className="flex items-center gap-3 mb-6">
-              <ShieldCheck size={28} className="text-[#c9a227]" />
-              <h3 className="text-white font-[family-name:var(--font-display)] text-xl">
-                Votre sécurité, notre priorité
-              </h3>
-            </div>
-
-            <div className="grid sm:grid-cols-3 gap-4">
-              {securite.map((item, index) => (
-                <div key={index} className="card-dark p-4 text-center hover:border-[#c9a227]/40 transition-all duration-300">
-                  <item.icon size={28} className="text-[#c9a227] mx-auto mb-2" />
-                  <h4 className="text-white font-medium text-sm mb-1 flex items-center justify-center gap-1">
-                    <Check size={14} className="text-green-500" />
-                    {item.title}
-                  </h4>
-                  <p className="text-[#888] text-xs leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Disclaimer */}
-        <div className="card-dark p-6 border-[#c9a227]/20 hover:border-[#c9a227]/40 transition-all duration-300">
-          <div className="flex items-start gap-4">
-            <ShieldCheck size={24} className="text-[#c9a227] shrink-0 mt-1" />
-            <p className="text-[#888] text-sm leading-relaxed">
-              <span className="text-white font-medium">Note importante :</span> Suite aux récents incidents survenus lors d&apos;événements,
-              nous tenons à vous garantir un matériel aux normes et une utilisation maîtrisée par des professionnels expérimentés.
-              Votre sécurité et celle de vos invités sont notre priorité absolue.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ============ FEU D'ARTIFICE DE JOUR ============
-function FeuArtificeJour() {
+// ============ EFFETS & SOUVENIRS ============
+function EffetsEtSouvenirs() {
   const couleurs = [
     { label: 'Rose', className: 'bg-pink-500' },
     { label: 'Bleu', className: 'bg-sky-500' },
@@ -1351,132 +1015,103 @@ function FeuArtificeJour() {
     { label: 'Violet', className: 'bg-violet-500' },
     { label: 'Orange', className: 'bg-orange-500' },
   ];
+  const carte = 'card-dark overflow-hidden flex flex-col';
+  const image = 'relative aspect-[16/9] cursor-zoom-in';
+  const tailles = '(max-width: 1024px) 100vw, 33vw';
 
   return (
-    <section id="feu-artifice-jour" className="py-16 bg-[#0a0a0a] relative overflow-hidden">
-      {/* Halos colorés (clin d'œil à l'explosion de couleurs) */}
-      <div className="absolute top-0 right-1/4 w-96 h-96 bg-fuchsia-500/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-sky-500/5 rounded-full blur-3xl" />
-
-      <div className="max-w-7xl mx-auto px-6 relative">
-        {/* Header compact */}
-        <div className="text-center mb-10">
-          <span className="inline-flex items-center gap-2 px-3 py-1 mb-3 bg-[#c9a227] text-[#0a0a0a] text-xs font-semibold uppercase tracking-wider rounded-full">
-            <Sparkles size={14} /> Nouveauté
-          </span>
+    <section className="py-10 bg-[#0a0a0a]">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="text-center mb-6">
           <h2 className="section-title text-white mb-2">
-            Feu d&apos;Artifice de Jour — <span className="text-gradient-gold">Explosion de Couleurs</span>
+            Effets et <span className="text-gradient-gold">souvenirs</span>
           </h2>
-          <p className="text-[#888]">Un tir de fumée colorée qui explose en couleurs au plus beau moment de votre mariage</p>
+          <p className="text-[#888]">Une ouverture de bal spectaculaire, une photo de groupe en couleurs, des messages à réécouter</p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-8 items-center">
-          {/* Image */}
-          <LightboxTrigger
-            src="/images/feu-artifice-jour-mariage.png"
-            alt="Feu d'artifice de jour - tir de fumée colorée lors d'une cérémonie de mariage en Bretagne - MG Events"
-            className="relative h-80 lg:h-[420px] rounded-lg overflow-hidden border border-[#c9a227]/10 cursor-zoom-in"
-          >
-            <Image
-              src="/images/feu-artifice-jour-mariage.png"
-              alt="Feu d'artifice de jour - tir de fumée colorée lors d'une cérémonie de mariage en Bretagne - MG Events"
-              fill
-              className="object-contain"
-            />
-            {/* Ruban promo "Nouveauté" */}
-            <div className="absolute top-0 left-0 z-20 h-32 w-32 overflow-hidden pointer-events-none">
-              <span className="absolute top-7 -left-9 w-44 -rotate-45 bg-[#c9a227] py-1 text-center text-[11px] font-semibold uppercase leading-tight tracking-wider text-[#0a0a0a] shadow-lg">
-                Nouveauté
-              </span>
-            </div>
-
-            {/* Badge d'exclusivité — même style que /feu-artifice-jour.
-                SPÉCIFIQUE à cette section, ne pas déplacer dans un composant partagé. */}
-            <div className="absolute inset-x-0 bottom-0 z-20 border-t-2 border-[#c9a227] bg-[#1a1a2e]/95 px-4 py-3 shadow-[0_-8px_24px_rgba(0,0,0,0.45)] pointer-events-none sm:px-6 sm:py-4">
-              <p className="flex items-center justify-center gap-2 text-center text-[13px] font-semibold uppercase leading-snug tracking-wide text-[#c9a227] sm:text-base">
-                <Lock size={16} className="shrink-0" aria-hidden="true" />
-                Offre exclusivement réservée à nos clients
+        <div className="rail grid lg:grid-cols-3 gap-4">
+          {/* Étincelles froides */}
+          <article id="etincelles" className={carte}>
+            <LightboxTrigger src="/mg/ouverture-1000.webp" alt="Étincelles froides pendant une ouverture de bal (image d'illustration)" className={image}>
+              <Image src="/mg/ouverture-1000.webp" alt="Étincelles froides pendant une ouverture de bal (image d'illustration)" fill sizes={tailles} className="object-cover" />
+            </LightboxTrigger>
+            <div className="p-5 flex flex-col flex-1">
+              <h3 className="font-[family-name:var(--font-display)] text-2xl text-white mb-2">Étincelles froides</h3>
+              <p className="text-[#aaa] text-sm leading-relaxed mb-3">
+                Des fontaines d&apos;étincelles pour votre ouverture de bal, avec des machines professionnelles
+                Mac Mah MAC SPARK 300 certifiées CE, utilisables en intérieur.
               </p>
-              <p className="mt-1 text-center text-[11px] font-medium uppercase tracking-[0.18em] text-white sm:text-sm">
-                Non disponible seul
-              </p>
-            </div>
-          </LightboxTrigger>
-
-          {/* Contenu */}
-          <div>
-            <div className="card-dark p-8 hover:border-[#c9a227]/40 transition-all duration-300">
-              <p className="text-[#aaa] leading-relaxed mb-4">
-                Et si vos plus belles photos prenaient des couleurs ? Le <strong className="text-white">feu
-                d&apos;artifice de jour</strong> propulse des <strong className="text-white">jets de fumée
-                colorée</strong> à plusieurs mètres de hauteur, avec un tir de <strong className="text-white">4
-                couleurs au choix</strong>, déclenché de façon synchronisée. Un effet
-                <span className="text-[#c9a227]"> spectaculaire en plein jour</span>, là où les feux
-                d&apos;artifice classiques ne peuvent rien.
-              </p>
-              <p className="text-[#aaa] leading-relaxed mb-6">
-                Parfait pour la <strong className="text-white">fin de cérémonie laïque</strong>, la
-                <strong className="text-white"> sortie des mariés</strong> ou la
-                <strong className="text-white"> photo de groupe</strong> : tout le monde réuni, une explosion
-                de couleurs, et des clichés joyeux et inoubliables. Vous composez votre tir avec 4 couleurs au
-                choix, en accord avec votre thème.
-              </p>
-
-              {/* Couleurs */}
-              <p className="text-xs text-[#c9a227] uppercase tracking-wider mb-3 flex items-center gap-2">
-                <Palette size={14} /> Couleurs au choix
-              </p>
-              <div className="flex flex-wrap gap-3 mb-6">
-                {couleurs.map((c) => (
-                  <span key={c.label} className="inline-flex items-center gap-2 text-sm text-[#aaa]">
-                    <span className={`w-3 h-3 rounded-full ${c.className}`} />
-                    {c.label}
-                  </span>
-                ))}
-              </div>
-
-              <ul className="space-y-2 mb-6">
-                {[
-                  'Jets de fumée colorée, tir synchronisé',
-                  '4 couleurs au choix, effet visible en plein jour',
-                  'Idéal cérémonie laïque, sortie des mariés, photo de groupe',
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm text-[#aaa]">
-                    <Check size={16} className="text-[#c9a227] mt-0.5 shrink-0" />
+              <ul className="space-y-1.5 mb-4 text-sm text-[#aaa]">
+                {['Matériel conforme aux normes européennes', 'Mise en œuvre par des professionnels expérimentés', 'Incluses dès la formule Rêve en Blanc'].map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <ShieldCheck size={16} className="text-[#c9a227] mt-0.5 shrink-0" />
                     {item}
                   </li>
                 ))}
               </ul>
-
-              {/* Tarif */}
-              <div className="card-dark p-4 border-[#c9a227]/30 mb-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-xs text-[#c9a227] uppercase tracking-wider mb-1">Le tir</p>
-                    <p className="text-[#888] text-xs">4 couleurs au choix • sur demande</p>
-                  </div>
-                  <div className="text-right">
-                    <span className="text-3xl font-[family-name:var(--font-display)] text-[#c9a227]">180</span>
-                    <span className="text-[#888] text-sm ml-1">€ TTC</span>
-                  </div>
-                </div>
-                <p className="mt-3 pt-3 border-t border-[#c9a227]/20 text-xs text-[#aaa] flex items-start gap-2">
-                  <Lock size={13} className="text-[#c9a227] mt-0.5 shrink-0" aria-hidden="true" />
-                  Réservé aux clients MG Events — en complément d&apos;une formule DJ/animation,
-                  non disponible seul.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap gap-3">
-                <a href="#contact" className="btn-gold inline-flex items-center gap-2">
-                  <Mail size={16} /> Nous contacter pour plus d&apos;informations
-                </a>
-                <Link href="/feu-artifice-jour" className="btn-outline inline-flex items-center gap-2">
-                  En savoir plus <ChevronDown size={16} className="-rotate-90" />
-                </Link>
+              <div className="mt-auto flex flex-wrap gap-x-5 gap-y-1 text-sm">
+                <Link href="/etincelles-froides-mariage" className="text-[#c9a227] hover:underline py-1">Les étincelles froides en détail</Link>
+                <Link href="/fumee-lourde-mariage" className="text-[#c9a227] hover:underline py-1">La fumée lourde</Link>
               </div>
             </div>
-          </div>
+          </article>
+
+          {/* Feu d'artifice de jour */}
+          <article id="feu-artifice-jour" className={carte}>
+            <LightboxTrigger src="/images/feu-artifice-jour-mariage.jpg" alt="Feu d'artifice de jour : jets de fumée colorée au-dessus d'une cérémonie de mariage" className={image}>
+              <Image src="/images/feu-artifice-jour-mariage.jpg" alt="Feu d'artifice de jour : jets de fumée colorée au-dessus d'une cérémonie de mariage" fill sizes={tailles} className="object-cover" />
+            </LightboxTrigger>
+            <div className="p-5 flex flex-col flex-1">
+              <div className="flex items-baseline justify-between gap-3 mb-2">
+                <h3 className="font-[family-name:var(--font-display)] text-2xl text-white">Feu d&apos;Artifice de Jour</h3>
+                <span className="text-[#c9a227] font-[family-name:var(--font-display)] text-2xl whitespace-nowrap">180 €<span className="text-sm text-[#888]"> TTC</span></span>
+              </div>
+              <p className="text-[#aaa] text-sm leading-relaxed mb-3">
+                Des <strong className="text-white">jets de fumée colorée</strong> à plusieurs mètres de hauteur, en plein jour :
+                idéal pour la fin de la cérémonie laïque, la sortie des mariés ou la photo de groupe.
+              </p>
+              <p className="flex flex-wrap gap-x-3 gap-y-1 mb-3 text-sm text-[#aaa]">
+                <span className="text-white">4 couleurs au choix :</span>
+                {couleurs.map((c) => (
+                  <span key={c.label} className="inline-flex items-center gap-1.5">
+                    <span className={`w-2.5 h-2.5 rounded-full ${c.className}`} />
+                    {c.label}
+                  </span>
+                ))}
+              </p>
+              <p className="flex items-start gap-2 mb-4 text-sm text-[#c9a227]">
+                <Lock size={15} className="mt-0.5 shrink-0" aria-hidden="true" />
+                Réservé à nos clients, en complément d&apos;une formule. Non disponible seul.
+              </p>
+              <Link href="/feu-artifice-jour" className="mt-auto text-[#c9a227] text-sm hover:underline py-1">Le feu d&apos;artifice de jour en détail</Link>
+            </div>
+          </article>
+
+          {/* Livre d'or audio */}
+          <article id="livre-dor-audio" className={carte}>
+            <LightboxTrigger src="/images/livre-dor-audio-mariage.jpg" alt="Livre d'or audio : téléphone rétro pour les messages vocaux des invités" className={image}>
+              <Image src="/images/livre-dor-audio-mariage.jpg" alt="Livre d'or audio : téléphone rétro pour les messages vocaux des invités" fill sizes={tailles} className="object-cover" />
+            </LightboxTrigger>
+            <div className="p-5 flex flex-col flex-1">
+              <div className="flex items-baseline justify-between gap-3 mb-2">
+                <h3 className="font-[family-name:var(--font-display)] text-2xl text-white">Livre d&apos;Or Audio</h3>
+                <span className="text-[#c9a227] font-[family-name:var(--font-display)] text-2xl whitespace-nowrap">40 €</span>
+              </div>
+              <p className="text-[#aaa] text-sm leading-relaxed mb-3">
+                Un <strong className="text-white">téléphone rétro</strong> sur une jolie table : vos invités décrochent et laissent
+                un <strong className="text-white">message vocal</strong>. Une déclaration, une anecdote, des rires à réécouter des années plus tard.
+              </p>
+              <ul className="space-y-1.5 mb-4 text-sm text-[#aaa]">
+                {['Téléphone fourni, prêt à l’emploi', 'Tous les messages remis après le mariage', 'Inclus dans Rêve en Blanc et Conte de Fées, 40 € en location seule'].map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <Heart size={16} className="text-[#c9a227] mt-0.5 shrink-0" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <Link href="/livre-dor-audio" className="mt-auto text-[#c9a227] text-sm hover:underline py-1">Le Livre d&apos;Or Audio en détail</Link>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -1486,30 +1121,17 @@ function FeuArtificeJour() {
 // ============ AUTRES EVENEMENTS ============
 function AutresEvenements() {
   const events = [
-    { icon: Cake, title: 'Anniversaire', description: 'Ambiance sur-mesure', href: '/animation-anniversaire/rennes' },
+    { icon: Cake, title: 'Anniversaire', description: 'Ambiance sur-mesure', href: '/dj-anniversaire-bretagne' },
     { icon: Mic2, title: 'Karaoké', description: 'Soirées inoubliables', href: '#contact' },
-    { icon: Building2, title: 'CE / Entreprise', description: 'Séminaires, galas', href: '/dj-soiree-entreprise/rennes' },
+    { icon: Building2, title: 'CE / Entreprise', description: 'Séminaires, galas', href: '/dj-soiree-entreprise' },
     { icon: GlassWater, title: 'Soirée privée', description: 'Bar, discothèque', href: '#contact' },
   ];
 
-  const villesEntreprise = [
-    { name: 'Rennes', slug: 'rennes' },
-    { name: 'Nantes', slug: 'nantes' },
-    { name: 'Saint-Malo', slug: 'saint-malo' },
-    { name: 'Vannes', slug: 'vannes' },
-  ];
-
-  const villesAnniversaire = [
-    { name: 'Rennes', slug: 'rennes' },
-    { name: 'Nantes', slug: 'nantes' },
-    { name: 'Vannes', slug: 'vannes' },
-  ];
-
   return (
-    <section id="autres-evenements" className="py-16 bg-[#141414]">
+    <section id="autres-evenements" className="py-10 bg-[#141414]">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header + Events Grid inline */}
-        <div className="grid lg:grid-cols-3 gap-8 mb-8">
+        <div className="grid lg:grid-cols-3 gap-8 mb-5">
           {/* Header */}
           <div>
             <h2 className="section-title text-white mb-2">
@@ -1533,7 +1155,7 @@ function AutresEvenements() {
         </div>
 
         {/* Forfait Anniversaire */}
-        <div className="card-dark p-6 border-[#c9a227]/30 hover:border-[#c9a227]/50 transition-all duration-300 mb-8">
+        <div className="card-dark p-6 border-[#c9a227]/30 hover:border-[#c9a227]/50 transition-all duration-300">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <Cake size={32} className="text-[#c9a227] shrink-0" />
@@ -1558,46 +1180,6 @@ function AutresEvenements() {
           </div>
         </div>
 
-        {/* Liens vers les pages par ville */}
-        <div className="grid md:grid-cols-2 gap-6">
-          {/* Entreprise */}
-          <div className="card-dark p-5">
-            <h3 className="text-white font-medium mb-3 flex items-center gap-2">
-              <Building2 size={18} className="text-[#c9a227]" />
-              DJ Soirée Entreprise par ville
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {villesEntreprise.map((ville) => (
-                <Link
-                  key={ville.slug}
-                  href={`/dj-soiree-entreprise/${ville.slug}`}
-                  className="text-xs px-3 py-1 bg-[#1a1a1a] border border-[#c9a227]/20 rounded-full text-[#aaa] hover:text-[#c9a227] hover:border-[#c9a227]/40 transition-colors"
-                >
-                  {ville.name}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          {/* Anniversaire */}
-          <div className="card-dark p-5">
-            <h3 className="text-white font-medium mb-3 flex items-center gap-2">
-              <Cake size={18} className="text-[#c9a227]" />
-              Animation Anniversaire par ville
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {villesAnniversaire.map((ville) => (
-                <Link
-                  key={ville.slug}
-                  href={`/animation-anniversaire/${ville.slug}`}
-                  className="text-xs px-3 py-1 bg-[#1a1a1a] border border-[#c9a227]/20 rounded-full text-[#aaa] hover:text-[#c9a227] hover:border-[#c9a227]/40 transition-colors"
-                >
-                  {ville.name}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );
@@ -1646,41 +1228,43 @@ function ZonesMariage() {
     { name: 'Rennes', slug: 'rennes' },
     { name: 'Nantes', slug: 'nantes' },
     { name: 'Saint-Nazaire', slug: 'saint-nazaire' },
+    { name: 'Saint-Malo', slug: 'saint-malo' },
   ];
 
   return (
-    <section id="zones" className="py-16 bg-[#141414]">
+    <section id="zones" className="py-10 bg-[#141414]">
       <div className="max-w-7xl mx-auto px-6">
         {/* Titre principal */}
-        <div className="text-center mb-12">
+        <div className="text-center mb-6">
           <div className="gold-line mx-auto mb-6"></div>
           <h2 className="section-title text-white mb-4">
             Votre DJ Mariage <span className="text-gradient-gold">autour de Redon</span>
           </h2>
-          <p className="text-[#888] max-w-2xl mx-auto">
+          <p className="text-[#888] max-w-5xl mx-auto">
             MG Events est basé à <strong className="text-white">Redon (35)</strong> et intervient prioritairement dans
             les secteurs de l&apos;Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon
             approximatif de 100 km autour de Redon.
           </p>
-          <p className="text-[#8a8a8a] text-sm max-w-2xl mx-auto mt-3">
+          <p className="text-[#8a8a8a] text-sm max-w-5xl mx-auto mt-3">
             Les forfaits incluent jusqu&apos;à <strong className="text-white">100 km aller-retour</strong> au départ de
             Redon. La distance exacte est calculée selon l&apos;adresse du lieu de réception ; au-delà,{' '}
             <strong className="text-white">0,66 €/km</strong> supplémentaire, précisé sur le devis.
           </p>
         </div>
 
+        <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-4 mb-5">
         {/* Par département */}
-        <div className="mb-10">
-          <h3 className="text-white font-medium mb-5 flex items-center gap-2">
+        <div className="card-dark p-5">
+          <h3 className="text-white font-medium mb-3 flex items-center gap-2">
             <MapPin size={20} className="text-[#c9a227]" />
             DJ Mariage par département
           </h3>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+          <div className="flex flex-wrap gap-2">
             {departements.map((dept) => (
               <Link
                 key={dept.href}
                 href={dept.href}
-                className="card-dark p-4 text-center hover:border-[#c9a227]/40 transition-all duration-300"
+                className="card-dark px-4 py-2 text-center hover:border-[#c9a227]/40 transition-all duration-300"
               >
                 <span className="text-[#aaa] hover:text-[#c9a227] text-sm block">{dept.label}</span>
                 {dept.sousEtude && (
@@ -1692,10 +1276,10 @@ function ZonesMariage() {
         </div>
 
         {/* Par ville - DJ Mariage (secteur habituel) */}
-        <div className="mb-10">
-          <h3 className="text-white font-medium mb-5 flex items-center gap-2">
+        <div className="card-dark p-5">
+          <h3 className="text-white font-medium mb-3 flex items-center gap-2">
             <Music size={20} className="text-[#c9a227]" />
-            DJ Mariage par ville — rayon approximatif de 100 km autour de Redon
+            DJ Mariage par ville
           </h3>
           <div className="flex flex-wrap gap-2">
             {villesMariage.map((ville) => (
@@ -1711,8 +1295,8 @@ function ZonesMariage() {
         </div>
 
         {/* Animation Anniversaire */}
-        <div className="mb-10">
-          <h3 className="text-white font-medium mb-5 flex items-center gap-2">
+        <div className="card-dark p-5">
+          <h3 className="text-white font-medium mb-3 flex items-center gap-2">
             <Cake size={20} className="text-[#c9a227]" />
             Animation Anniversaire
           </h3>
@@ -1730,8 +1314,8 @@ function ZonesMariage() {
         </div>
 
         {/* DJ Soirée Entreprise */}
-        <div className="mb-10">
-          <h3 className="text-white font-medium mb-5 flex items-center gap-2">
+        <div className="card-dark p-5">
+          <h3 className="text-white font-medium mb-3 flex items-center gap-2">
             <Building2 size={20} className="text-[#c9a227]" />
             DJ Soirée Entreprise
           </h3>
@@ -1748,8 +1332,10 @@ function ZonesMariage() {
           </div>
         </div>
 
+        </div>
+
         {/* Prestations plus éloignées */}
-        <div className="mb-10 rounded-lg border border-[#c9a227]/25 bg-[#0a0a0a] px-5 py-4">
+        <div className="mb-6 rounded-lg border border-[#c9a227]/25 bg-[#0a0a0a] px-5 py-4">
           <p className="text-sm text-[#aaa] leading-relaxed">
             <span className="text-[#c9a227] font-semibold">Votre lieu est plus éloigné ?</span> Pour les lieux situés
             en dehors de notre zone habituelle (Côtes-d&apos;Armor, Lorient, nord et est de l&apos;Ille-et-Vilaine…), les
@@ -1763,7 +1349,7 @@ function ZonesMariage() {
         </div>
 
         {/* CTA vers page complète */}
-        <div className="text-center mt-8">
+        <div className="text-center mt-5">
           <Link
             href="/zones-intervention"
             className="inline-flex items-center gap-2 px-6 py-3 border border-[#c9a227]/40 rounded-lg text-[#c9a227] hover:bg-[#c9a227]/10 hover:border-[#c9a227] transition-all duration-300"
@@ -1802,10 +1388,10 @@ function Footer() {
   ];
 
   return (
-    <footer className="py-16 bg-[#0a0a0a] border-t border-[#c9a227]/10">
+    <footer className="py-10 bg-[#0a0a0a] border-t border-[#c9a227]/10">
       <div className="max-w-7xl mx-auto px-6">
         {/* Main Footer Grid */}
-        <div className="grid md:grid-cols-3 lg:grid-cols-6 gap-8 mb-12">
+        <div className="grid md:grid-cols-3 lg:grid-cols-6 gap-8 mb-6">
           {/* Logo & Contact */}
           <div className="md:col-span-1">
             <Image
@@ -1934,15 +1520,13 @@ export default function Home() {
         <QuickNav />
         <About />
         <NosServices />
+        <Formules />
         <ExperienceMusicale />
         <Gallery />
         <Photobooth />
-        <LivreOrAudio />
+        <EffetsEtSouvenirs />
         <AnimaJet />
-        <EtincellesFroides />
-        <FeuArtificeJour />
         <Testimonials />
-        <Formules />
         <AutresEvenements />
         <ContactSection />
         <ZonesMariage />

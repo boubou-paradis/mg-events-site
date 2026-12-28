@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { ArrowLeft, Calendar, User, Clock, Check, ShieldCheck, AlertTriangle } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Étincelles froides mariage : effet spectaculaire en toute sécurité',
+  title: 'Étincelles froides mariage : effet et sécurité',
   description: 'Les étincelles froides font rêver mais soulèvent des questions de sécurité. Tout ce que vous devez savoir sur cet effet tendance pour votre mariage.',
   alternates: {
     canonical: 'https://www.mg-events35.com/blog/etincelles-froides-mariage-securite',
@@ -16,7 +16,7 @@ export default function Article() {
     <div className="min-h-screen bg-[#0a0a0a]">
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-[#c9a227]/10">
-        <div className="max-w-7xl mx-auto px-6 py-4">
+        <div className="max-w-7xl mx-auto px-6 py-2.5">
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center">
               <Image
@@ -24,7 +24,7 @@ export default function Article() {
                 alt="MG Events Animation DJ Mariage Bretagne"
                 width={200}
                 height={80}
-                className="h-14 w-auto"
+                className="h-12 w-auto"
               />
             </Link>
             <div className="hidden md:flex items-center gap-6">
@@ -41,8 +41,8 @@ export default function Article() {
       <section className="relative pt-24">
         <div className="relative h-[400px]">
           <Image
-            src="/images/hero-bg.jpg"
-            alt="Étincelles froides lors d'une ouverture de bal de mariage"
+            src="/mg/ouverture-1000.webp"
+            alt="Couple de dos entre deux fontaines d'étincelles froides (image d'illustration)"
             fill
             className="object-cover"
           />
@@ -51,16 +51,16 @@ export default function Article() {
       </section>
 
       {/* Content */}
-      <article className="relative -mt-32 pb-20">
+      <article className="relative -mt-32 pb-10">
         <div className="max-w-4xl mx-auto px-6">
           {/* Breadcrumb */}
-          <Link href="/blog" className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-8">
+          <Link href="/blog" className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-5">
             <ArrowLeft size={16} />
             Retour au blog
           </Link>
 
           {/* Article Header */}
-          <div className="card-dark p-8 mb-8">
+          <div className="card-dark p-6 mb-5">
             <div className="flex items-center gap-4 text-sm text-[#666] mb-4">
               <span className="flex items-center gap-1">
                 <Calendar size={14} />
@@ -97,7 +97,7 @@ export default function Article() {
                 sur la sécurité. Faisons le point.
               </p>
 
-              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 Qu&apos;est-ce que les étincelles froides ?
               </h2>
               <p>
@@ -111,7 +111,7 @@ export default function Article() {
                 pas de flamme, pas de projection de matière incandescente, pas de fumée toxique.
               </p>
 
-              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 La différence avec les vrais feux d&apos;artifice
               </h2>
               <div className="grid sm:grid-cols-2 gap-4 my-6">
@@ -143,7 +143,7 @@ export default function Article() {
                 </div>
               </div>
 
-              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 La question de la sécurité
               </h2>
               <p>
@@ -171,7 +171,7 @@ export default function Article() {
                 </div>
               </div>
 
-              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 Les précautions que nous prenons
               </h2>
               <ul className="space-y-3">
@@ -190,7 +190,7 @@ export default function Article() {
                 ))}
               </ul>
 
-              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 Faut-il avoir peur ?
               </h2>
               <p>
@@ -204,7 +204,7 @@ export default function Article() {
                 prestataires expérimentés avec du matériel <span className="text-[#c9a227]">certifié CE</span>.
               </p>
 
-              <div className="card-dark p-8 my-12 border-[#c9a227]/30 text-center">
+              <div className="card-dark p-6 my-8 border-[#c9a227]/30 text-center">
                 <h3 className="font-[family-name:var(--font-display)] text-2xl text-white mb-4">
                   Des étincelles froides <span className="text-[#c9a227]">en toute sérénité</span>
                 </h3>
@@ -225,7 +225,7 @@ export default function Article() {
           </div>
 
           {/* Author */}
-          <div className="card-dark p-6 mt-12">
+          <div className="card-dark p-6 mt-8">
             <div className="flex items-center gap-4">
               <div className="w-16 h-16 rounded-full bg-[#c9a227] flex items-center justify-center">
                 <User size={32} className="text-[#0a0a0a]" />
@@ -240,7 +240,7 @@ export default function Article() {
           </div>
 
           {/* Related */}
-          <div className="mt-12">
+          <div className="mt-8">
             <h3 className="font-[family-name:var(--font-display)] text-xl text-white mb-6">
               Articles similaires
             </h3>

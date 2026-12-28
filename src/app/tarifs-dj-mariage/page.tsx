@@ -1,9 +1,10 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowLeft, ChevronDown, Mail, Phone, ArrowRight, Check } from 'lucide-react';
+import { ArrowLeft, Mail, Phone, ArrowRight, Check } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { Section, SectionTitle, Prose, CheckList } from '@/components/animajet/ClusterSections';
+import Faq from '@/components/Faq';
 
 const SLUG = 'tarifs-dj-mariage';
 const BASE = 'https://www.mg-events35.com';
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   // (réservée à /dj-mariage-bretagne). "Bretagne" reste présent dans le H1 et le corps.
   title: 'Tarif DJ mariage : prix, formules et devis gratuit',
   description:
-    "Tarifs DJ mariage en Bretagne : formules de 1300€ à 1790€ TTC, cérémonie laïque 180€, photobooth vintage 240€. Prix transparents, ce qui est inclus, devis gratuit sous 24h.",
+    "Tarifs DJ mariage en Bretagne : formules de 1300€ à 1790€ TTC, cérémonie laïque 180€, photobooth 240€. Ce qui est inclus, devis gratuit sous 24h.",
   keywords:
     'tarif DJ mariage Bretagne, prix DJ mariage, tarif DJ mariage Rennes, combien coûte un DJ mariage, prix DJ mariage Ille-et-Vilaine, formule DJ mariage, devis DJ mariage gratuit',
   alternates: { canonical: `${BASE}/${SLUG}` },
@@ -218,12 +219,12 @@ export default function TarifsDjMariagePage() {
       <SiteHeader />
 
       {/* Hero */}
-      <section className="relative pt-32 pb-16 overflow-hidden">
+      <section className="relative pt-24 pb-8 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-[#c9a227]/5 to-transparent" />
         <div className="max-w-4xl mx-auto px-6 relative">
           <Link
             href="/#formules"
-            className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-8"
+            className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-5"
           >
             <ArrowLeft size={16} />
             Nos formules en un coup d&apos;œil
@@ -232,13 +233,13 @@ export default function TarifsDjMariagePage() {
           <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl text-white mb-6">
             Tarif DJ mariage en <span className="text-[#c9a227]">Bretagne</span> : des prix transparents
           </h1>
-          <p className="text-[#aaa] text-lg leading-relaxed mb-8">
+          <p className="text-[#aaa] text-lg leading-relaxed mb-5">
             Combien coûte un DJ de mariage ? Chez MG Events Animation, la réponse est affichée noir sur
             blanc : trois formules de <strong className="text-white">1300€ à 1790€ TTC</strong>, des options
             claires et un devis gratuit personnalisé sous 24h. Pas de prix caché, pas de supplément
             surprise le jour J : les frais de déplacement éventuels sont chiffrés à l&apos;avance sur le devis.
           </p>
-          <p className="text-[#888] text-sm leading-relaxed mb-8">
+          <p className="text-[#888] text-sm leading-relaxed mb-5">
             MG Events est basé à <strong className="text-white">Redon (35)</strong>. Les forfaits incluent
             jusqu&apos;à <strong className="text-white">100 km aller-retour</strong> au départ de Redon ; au-delà, les
             kilomètres supplémentaires sont facturés <strong className="text-white">0,66 €/km</strong> et indiqués
@@ -262,7 +263,7 @@ export default function TarifsDjMariagePage() {
         <SectionTitle>
           Nos trois formules <span className="text-[#c9a227]">mariage</span>
         </SectionTitle>
-        <p className="text-[#888] text-center max-w-2xl mx-auto mb-10">
+        <p className="text-[#888] text-center max-w-2xl mx-auto mb-6">
           Chaque formule comprend le DJ animateur toute la soirée, le rendez-vous de préparation, la
           sonorisation, les éclairages et les animations interactives AnimaJet.
         </p>
@@ -270,7 +271,7 @@ export default function TarifsDjMariagePage() {
           {formules.map((formule) => (
             <div
               key={formule.name}
-              className={`card-dark p-8 flex flex-col ${formule.popular ? 'border-[#c9a227]/40' : ''}`}
+              className={`card-dark p-6 flex flex-col ${formule.popular ? 'border-[#c9a227]/40' : ''}`}
             >
               {formule.popular && (
                 <p className="text-xs text-[#c9a227] uppercase tracking-wider mb-2">La plus demandée</p>
@@ -350,7 +351,7 @@ export default function TarifsDjMariagePage() {
             naturellement et une soirée qui flotte.
           </p>
         </Prose>
-        <div className="mt-8 card-dark p-6">
+        <div className="mt-5 card-dark p-6">
           <h3 className="text-[#c9a227] font-medium mb-4">Inclus dans toutes nos formules, sans supplément</h3>
           <CheckList
             items={[
@@ -393,22 +394,12 @@ export default function TarifsDjMariagePage() {
       </Section>
 
       {/* FAQ */}
-      <section className="py-16 bg-[#141414]">
-        <div className="max-w-4xl mx-auto px-6">
-          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-12">
+      <section className="py-10 bg-[#141414]">
+        <div className="max-w-7xl mx-auto px-6">
+          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-6">
             Questions fréquentes sur nos <span className="text-[#c9a227]">tarifs</span>
           </h2>
-          <div className="space-y-4">
-            {faqs.map((faq, index) => (
-              <div key={index} className="card-dark p-6">
-                <h3 className="text-white font-medium mb-3 flex items-start gap-3">
-                  <ChevronDown size={20} className="text-[#c9a227] shrink-0 mt-0.5" />
-                  {faq.question}
-                </h3>
-                <p className="text-[#888] ml-8">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
+          <Faq items={faqs} />
         </div>
       </section>
 
@@ -435,12 +426,12 @@ export default function TarifsDjMariagePage() {
       </Section>
 
       {/* CTA final */}
-      <section className="py-20 bg-gradient-to-b from-[#141414] to-[#0a0a0a]">
+      <section className="py-12 bg-gradient-to-b from-[#141414] to-[#0a0a0a]">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white mb-6">
             Parlons de votre <span className="text-[#c9a227]">soirée</span>
           </h2>
-          <p className="text-[#888] mb-8">
+          <p className="text-[#888] mb-5">
             Donnez-nous votre date, votre lieu et vos envies : nous vérifions la disponibilité et vous
             envoyons un devis personnalisé et gratuit sous 24h.
           </p>

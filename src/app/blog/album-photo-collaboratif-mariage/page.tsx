@@ -6,13 +6,13 @@ const SLUG = 'album-photo-collaboratif-mariage';
 const BASE = 'https://www.mg-events35.com';
 
 export const metadata: Metadata = {
-  title: 'Comment créer un album photo collaboratif pendant un mariage',
+  title: 'Album photo collaboratif de mariage : comment faire',
   description:
     'Album photo collaboratif de mariage : vos invités partagent leurs photos via QR code, affichage en direct sur grand écran et toutes les photos récupérées après.',
   alternates: { canonical: `${BASE}/blog/${SLUG}` },
   openGraph: {
     images: ['https://www.mg-events35.com/images/og-default.jpg'],
-    title: 'Comment créer un album photo collaboratif pendant un mariage',
+    title: 'Album photo collaboratif de mariage : comment faire',
     description: "Le guide pour centraliser et récupérer toutes les photos de vos invités.",
     url: `${BASE}/blog/${SLUG}`,
   },
@@ -37,7 +37,7 @@ const faqs = [
 ];
 
 const H2 = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">{children}</h2>
+  <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">{children}</h2>
 );
 
 export default function Article() {
@@ -47,8 +47,8 @@ export default function Article() {
       h1={<>Comment créer un <span className="text-[#c9a227]">album photo collaboratif</span> pendant un mariage</>}
       plainTitle="Comment créer un album photo collaboratif pendant un mariage"
       description="Créez un album photo collaboratif le jour de votre mariage : vos invités partagent leurs clichés via QR Code."
-      heroImage="/images/gallery-7.jpg"
-      heroAlt="Album photo collaboratif de mariage : photos des invités centralisées et partagées"
+      heroImage="/images/prestations/installation-complete-cosse-le-vivien-2026.webp"
+      heroAlt="Écran et régie installés par MG Events avant une soirée"
       date="5 juin 2026"
       isoDate="2026-06-05"
       readTime="9 min"

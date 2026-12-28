@@ -26,7 +26,7 @@ export default function MentionsLegales() {
         <h1 className="font-[family-name:var(--font-display)] text-4xl text-white mb-2">
           Mentions <span className="text-[#c9a227]">Légales</span>
         </h1>
-        <div className="w-16 h-0.5 bg-[#c9a227] mb-8" />
+        <div className="w-16 h-0.5 bg-[#c9a227] mb-5" />
 
         <div className="space-y-8 text-[#aaa]">
           {/* Éditeur */}
@@ -104,7 +104,7 @@ export default function MentionsLegales() {
         </div>
 
         {/* Links */}
-        <div className="mt-12 pt-8 border-t border-[#c9a227]/10 flex flex-wrap gap-6 text-sm">
+        <div className="mt-8 pt-8 border-t border-[#c9a227]/10 flex flex-wrap gap-6 text-sm">
           <Link href="/cgv" className="text-[#888] hover:text-[#c9a227] transition-colors">
             Conditions Générales de Vente
           </Link>

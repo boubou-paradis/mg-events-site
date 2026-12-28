@@ -1,0 +1,46 @@
+/* Premier écran de l'accueil : tout est limité à .mg, le reste du site ne change pas. */
+.mg{
+p,blockquote{margin:1em 0}dialog{margin:auto}ul,ol{margin:0;padding:0}
+p a:not([class]){text-decoration:underline;text-underline-offset:3px}
+&{--nuit:#100c0a;--creme:#fffbf2;--or:#f6d69d;--ivoire:#f6efe1;--encre:#261b12;--brun:#6d5236;--bleu:#0a1130;--pad:5.7vw}
+*{box-sizing:border-box}&{margin:0;color:var(--creme);background:var(--nuit);font:16px/1.6 var(--dm),Arial,sans-serif}
+a{color:inherit;text-decoration:none}button{color:inherit;background:none;border:0;cursor:pointer;font:inherit;padding:0}
+a,button{transition:color .25s,background .25s,transform .25s}:is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #fff;outline-offset:4px}
+img{display:block}
+svg{display:block;width:1.32em;height:1.32em;fill:none;stroke:currentColor;stroke-width:1.4;flex:none}
+/* ---- premier écran : mesures de la maquette validée ---- */
+.hero{position:relative;isolation:isolate;z-index:0;min-height:570px;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:0 var(--pad);overflow:hidden;line-height:normal}
+.pic,.shade,#ambiance{position:absolute;inset:0;z-index:-3;height:100%;width:100%;object-fit:cover;object-position:67% 36%}
+#party{opacity:0;object-position:73% 10%}#ambiance{opacity:0;transition:opacity .9s}
+.shade{z-index:-2;background:linear-gradient(180deg,#050402bb,transparent 21%,transparent 73%,#080402c9),linear-gradient(90deg,#0906047a,transparent 65%)}
+.tete,.pied-hero,.actions,.tete nav,.control,.scene{display:flex;align-items:center}.tete,.pied-hero{justify-content:space-between}
+.tete{height:clamp(82px,12vh,134px);border-bottom:1px solid #faebcd36;line-height:normal}
+.brand{font:400 clamp(36px,3.2vw,60px)/.87 var(--cg);letter-spacing:-.05em;white-space:nowrap}.brand span{display:block;font:400 .21em var(--dm);letter-spacing:.52em;text-align:center;padding-left:.52em;margin-top:.7em}
+.tete nav{gap:2.9vw;font-size:clamp(14px,1.08vw,21px);text-shadow:0 2px 6px #000}.tete nav a:hover,.link:hover{color:#ffd590}
+.outline{border:1px solid #fff9;border-radius:4px;padding:.87em 1.4em;font-size:clamp(14px,1vw,20px);background:#10080440}.outline:hover{background:#fff;color:#201810}
+.menu{display:none}.copy{margin-bottom:1.9vh}
+h1{font:400 min(6.32vw,11.3vh)/.997 var(--cg);letter-spacing:-.036em;margin:0;font-weight:400}
+.hero h1{margin-bottom:.36em;text-shadow:0 3px 20px #0006}.hero h1 i{color:var(--or);display:block;letter-spacing:-.026em}
+.eyebrow{display:flex;align-items:center;gap:16px;text-transform:uppercase;font:400 clamp(12px,1vw,17px)/1.3 var(--dm);letter-spacing:.25em;color:#ffe8b7;text-shadow:none;margin-bottom:calc(min(6.32vw,11.3vh)*.42)}
+.eyebrow:before{content:"";height:1px;width:3.8vw;background:#f7d79d}
+.sub{font-size:clamp(15px,1.4vw,27px);line-height:1.45;margin:0;text-shadow:0 2px 6px #000b}
+.actions{gap:2.5vw;margin-top:clamp(22px,4.7vh,53px)}
+.cta{display:inline-flex;justify-content:center;align-items:center;gap:1.55em;line-height:normal;background:linear-gradient(113deg,#f9e3b8,#f1c573);color:#211509;font-weight:700;font-size:clamp(16px,1.24vw,25px);padding:1em 1.6em;border-radius:4px;box-shadow:0 5px 35px #0f090654}.cta:hover{background:#ffedc8;color:#000;transform:translateY(-2px)}
+.link{border-bottom:1px solid #ffe6bcaa;line-height:2;font-size:clamp(16px,1.23vw,22px)}
+.pied-hero{margin-bottom:4.6vh}.control{gap:10px}
+.control button,.close,.menu{width:clamp(44px,3.42vw,66px);height:clamp(44px,3.42vw,66px);border-radius:100%;border:1px solid #fffc;place-items:center}.control button,.close{display:grid}.control button:hover,.close:hover{background:#fffc;color:#201810}
+.scene{text-align:left;opacity:.72;font-size:clamp(15px,1.15vw,24px);text-shadow:0 2px 5px #000}.scene+.scene{margin-left:3vw}.scene[aria-pressed=true]{opacity:1}
+.scene img{object-fit:cover;object-position:84% center;width:clamp(84px,7vw,128px);height:clamp(49px,4.07vw,74px);border-radius:2px;margin-right:1.35vw}.scene[aria-pressed=true] img{outline:1px solid #ffdf9a;outline-offset:4px}
+.scene small{display:block;font-size:.7em;letter-spacing:.18em;color:#ffe0a6;margin-bottom:.3em}
+.line{height:2px;background:#fff3;flex:1;margin:0 3vw}.line div{height:100%;width:0;background:#f7d69f;position:relative}.line div:after{content:"";position:absolute;top:-3px;right:-3px;height:8px;width:8px;border-radius:100%;background:#ffeac5}
+dialog{background:#191511;color:#fff4e1;border:1px solid #cfa87180;border-radius:8px;width:min(510px,92vw);padding:30px}dialog::backdrop{background:#060403c9}dialog .close{margin-left:auto}dialog nav a{display:block;padding:13px 0;border-bottom:1px solid #fff3;font:400 28px/1.2 var(--cg)}dialog .cta{margin-top:26px;width:100%}
+@media(max-width:1050px){&{--pad:4vw}.tete nav{gap:1.9vw}.hero .sub{max-width:45vw}.pic,#ambiance{object-position:62% 50%}#party{object-position:65% 0%}}
+@media(max-width:860px),(max-aspect-ratio:11/10){&{--pad:6vw}
+.hero{min-height:675px;height:max(100svh,148vw);max-height:1200px;background:#100d0b}.tete{height:82px;border:0}.tete nav,.tete .outline,.hero .link,.line{display:none}.menu{display:grid;border:0;width:44px;height:44px;background:#0002}.menu svg{width:28px;height:28px}.brand{font-size:31px}
+.pic,#party,#ambiance{height:64%;object-position:91% 40%}#party{object-position:86% 30%}.shade{background:linear-gradient(#050403ad,transparent 18%,transparent 36%,#100d0bd9 57%,#100d0b 64%)}
+.copy{margin:auto 0 0}.hero h1{font-size:min(11.45vw,7.3svh);line-height:1.01;margin-bottom:.4em}.eyebrow{font-size:clamp(10px,2.7vw,14px);gap:10px;letter-spacing:.21em;margin-bottom:calc(min(11.45vw,7.3svh)*.42)}.eyebrow:before{width:26px}.hero .sub{font-size:clamp(15px,3.9vw,21px);max-width:90%;text-wrap:balance}.hero .cta{width:100%;justify-content:space-between;padding:.94em 1.4em}.actions{margin-top:2.8vh}
+.pied-hero{margin:clamp(16px,3vh,30px) 0}.scene{font-size:14px;min-height:44px}.scene+.scene{margin-left:0}.scene small{font-size:10px}.scene img,.scene[aria-pressed=false]{display:none}.control{gap:6px}.control button{width:44px;height:44px}.control svg{width:19px}}
+@media(max-width:460px){.hero{height:100svh;min-height:650px}.pic,#party,#ambiance{height:60%}.shade{background:linear-gradient(#050403bc,transparent 17%,transparent 31%,#100d0be6 54%,#100d0b 60%)}.mob{display:block}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+&,& *{font-variant-numeric:lining-nums!important}
+}

@@ -19,9 +19,9 @@ export default function AnimaJetMeshBlock({
   const others = features.slice(1);
 
   return (
-    <section className="py-16 bg-[#0a0a0a]">
+    <section className="py-10 bg-[#0a0a0a]">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="card-dark p-8 border-[#c9a227]/30">
+        <div className="card-dark p-6 border-[#c9a227]/30">
           <div className="flex items-center justify-center gap-2 mb-3">
             <Sparkles size={20} className="text-[#c9a227]" />
             <span className="text-[#c9a227] text-sm uppercase tracking-widest">Conçu &amp; développé par MG Events</span>
@@ -29,7 +29,7 @@ export default function AnimaJetMeshBlock({
           <h2 className="font-[family-name:var(--font-display)] text-2xl md:text-3xl text-white text-center mb-4">
             Animations interactives avec <span className="text-[#c9a227]">AnimaJet</span>
           </h2>
-          <p className="text-[#888] text-center mb-8 max-w-2xl mx-auto">
+          <p className="text-[#888] text-center mb-5 max-w-2xl mx-auto">
             Pour votre mariage {location}, AnimaJet transforme vos invités en acteurs de la fête.
             Notre coup de cœur ici : <strong className="text-white">{featured.name}</strong> — {featured.tagline.toLowerCase()}.
             Participation depuis le smartphone, sans application, affichage sur écran géant.

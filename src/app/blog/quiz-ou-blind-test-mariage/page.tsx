@@ -6,13 +6,13 @@ const SLUG = 'quiz-ou-blind-test-mariage';
 const BASE = 'https://www.mg-events35.com';
 
 export const metadata: Metadata = {
-  title: 'Quiz ou blind test : quelle animation choisir pour son mariage ?',
+  title: 'Quiz ou blind test : que choisir pour son mariage ?',
   description:
     'Quiz interactif ou blind test pour votre mariage ? Déroulé, ambiance, public, moment idéal : on compare les deux animations stars.',
   alternates: { canonical: `${BASE}/blog/${SLUG}` },
   openGraph: {
     images: ['https://www.mg-events35.com/images/og-default.jpg'],
-    title: 'Quiz ou blind test : quelle animation choisir pour son mariage ?',
+    title: 'Quiz ou blind test : que choisir pour son mariage ?',
     description: "Le comparatif des deux animations interactives stars du mariage.",
     url: `${BASE}/blog/${SLUG}`,
   },
@@ -37,7 +37,7 @@ const faqs = [
 ];
 
 const H2 = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">{children}</h2>
+  <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">{children}</h2>
 );
 
 export default function Article() {
@@ -47,8 +47,8 @@ export default function Article() {
       h1={<><span className="text-[#c9a227]">Quiz ou blind test</span> : quelle animation choisir pour son mariage ?</>}
       plainTitle="Quiz ou blind test : quelle animation choisir pour son mariage ?"
       description="Quiz interactif ou blind test musical pour votre mariage ? On compare les deux animations stars."
-      heroImage="/images/gallery-2.jpg"
-      heroAlt="Quiz et blind test interactifs lors d'une soirée de mariage"
+      heroImage="/images/prestations/love-guirlandes-lizio-2026.webp"
+      heroAlt="Écran géant et lettres LOVE avant une soirée animée par MG Events"
       date="4 juin 2026"
       isoDate="2026-06-04"
       readTime="8 min"

@@ -6,7 +6,7 @@ const SLUG = 'animations-interactives-revolution-mariage';
 const BASE = 'https://www.mg-events35.com';
 
 export const metadata: Metadata = {
-  title: 'Pourquoi les animations interactives révolutionnent les mariages',
+  title: 'Pourquoi des animations interactives au mariage ?',
   description:
     'Quiz, blind test, partage photo en direct : pourquoi les animations interactives changent les mariages et font des invités des acteurs de la soirée.',
   alternates: { canonical: `${BASE}/blog/${SLUG}` },
@@ -38,7 +38,7 @@ const faqs = [
 ];
 
 const H2 = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">{children}</h2>
+  <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">{children}</h2>
 );
 
 export default function Article() {
@@ -48,7 +48,7 @@ export default function Article() {
       h1={<>Pourquoi les animations interactives <span className="text-[#c9a227]">révolutionnent</span> les mariages modernes</>}
       plainTitle="Pourquoi les animations interactives révolutionnent les mariages modernes"
       description="Quiz, blind test, partage photo en direct : les animations interactives transforment les mariages modernes."
-      heroImage="/images/animajet-jeux-interactifs-mariage.png"
+      heroImage="/images/animajet-jeux-interactifs-mariage.jpg"
       heroAlt="Animations interactives de mariage AnimaJet sur écran géant : quiz, photo mystère, roue de la destinée"
       date="2 juin 2026"
       isoDate="2026-06-02"

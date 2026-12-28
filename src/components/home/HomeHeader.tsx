@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { ChevronDown, Menu, X } from 'lucide-react';
 
@@ -9,6 +9,16 @@ export default function HomeHeader() {
   const [isOpen, setIsOpen] = useState(false);
   const [zonesOpen, setZonesOpen] = useState(false);
 
+  // Le premier écran a son propre menu : cet en-tête n'apparaît qu'une fois ce premier écran dépassé
+  const [affiche, setAffiche] = useState(false);
+  useEffect(() => {
+    const hero = document.getElementById('hero');
+    if (!hero) return;
+    const io = new IntersectionObserver(([e]) => setAffiche(!e.isIntersecting), { rootMargin: '-130px 0px 0px 0px' });
+    io.observe(hero);
+    return () => io.disconnect();
+  }, []);
+
   const zones = [
     { label: 'Ille-et-Vilaine (35)', href: '/dj-mariage-ille-et-vilaine' },
     { label: 'Morbihan (56)', href: '/dj-mariage-morbihan' },
@@ -16,7 +26,7 @@ export default function HomeHeader() {
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-[#c9a227]/10">
+    <header inert={!affiche} className={`fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-[#c9a227]/10 transition-[transform,visibility] duration-300 ${affiche ? '' : '-translate-y-full invisible'}`}>
       <div className="max-w-7xl mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
@@ -28,7 +38,6 @@ export default function HomeHeader() {
               height={96}
               sizes="(max-width: 768px) 200px, 240px"
               className="h-20 md:h-24 w-auto"
-              priority
             />
           </a>
 

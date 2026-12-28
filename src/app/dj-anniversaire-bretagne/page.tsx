@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, ChevronDown, Mail, Phone, MapPin } from 'lucide-react';
+import { ArrowLeft, Mail, Phone, MapPin } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { Section, SectionTitle, Prose, CheckList, Steps } from '@/components/animajet/ClusterSections';
@@ -9,6 +9,7 @@ import { cities } from '@/data/cities';
 import YouTubeLite from '@/components/YouTubeLite';
 import { animajetVideos } from '@/data/animajetVideos';
 import { organizationRef } from '@/lib/schema';
+import Faq from '@/components/Faq';
 
 const SLUG = 'dj-anniversaire-bretagne';
 const BASE = 'https://www.mg-events35.com';
@@ -16,7 +17,7 @@ const BASE = 'https://www.mg-events35.com';
 export const metadata: Metadata = {
   // Nov. 2026 : "dj anniversaire" pos 15 ; "animateur pour soiree anniversaire dans le 35" pos 8 ;
   // "dj rennes anniversaire" pos 22 ; "prix dj anniversaire" pos 19. Ajout section prix + Rennes/35.
-  title: 'DJ Anniversaire Rennes & Bretagne · Soirée 30, 40, 50 ans · Dès 600€',
+  title: 'DJ Anniversaire Rennes & Bretagne · Dès 600€',
   description:
     'DJ anniversaire à Rennes, Redon et en Bretagne : 30, 40, 50, 60 ans. Musique toutes générations, quiz, photobooth. Dès 600€ TTC, devis sous 24h.',
   keywords:
@@ -106,26 +107,26 @@ export default function DjAnniversaireBretagnePage() {
       <SiteHeader />
 
       {/* Hero */}
-      <section className="relative pt-32 pb-20 overflow-hidden">
+      <section className="relative pt-24 pb-10 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-[#c9a227]/5 to-transparent" />
         <div className="max-w-7xl mx-auto px-6 relative">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-8"
+            className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-5"
           >
             <ArrowLeft size={16} />
             Accueil MG Events
           </Link>
 
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-8 items-center">
             <div>
-              <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-6xl text-white mb-6">
+              <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-5xl text-white mb-6">
                 DJ anniversaire en <span className="text-[#c9a227]">Bretagne</span>
               </h1>
               <h2 className="text-xl text-[#aaa] mb-6">
                 30, 40, 50, 60 ans… une soirée privée à votre image, qui fait danser toutes les générations
               </h2>
-              <div className="text-[#888] leading-relaxed mb-8 space-y-4">
+              <div className="text-[#888] leading-relaxed mb-5 space-y-4">
                 <p>
                   Un anniversaire réussi, c&apos;est une salle où grands-parents, amis d&apos;enfance et
                   collègues finissent sur la même piste de danse. Musique sur mesure, quiz personnalisé sur
@@ -324,22 +325,12 @@ export default function DjAnniversaireBretagnePage() {
       </Section>
 
       {/* FAQ */}
-      <section className="py-16 bg-[#0a0a0a]">
-        <div className="max-w-4xl mx-auto px-6">
-          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-12">
+      <section className="py-10 bg-[#0a0a0a]">
+        <div className="max-w-7xl mx-auto px-6">
+          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-6">
             Questions <span className="text-[#c9a227]">fréquentes</span>
           </h2>
-          <div className="space-y-4">
-            {faqs.map((faq, index) => (
-              <div key={index} className="card-dark p-6">
-                <h3 className="text-white font-medium mb-3 flex items-start gap-3">
-                  <ChevronDown size={20} className="text-[#c9a227] shrink-0 mt-0.5" />
-                  {faq.question}
-                </h3>
-                <p className="text-[#888] ml-8">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
+          <Faq items={faqs} />
         </div>
       </section>
 
@@ -366,12 +357,12 @@ export default function DjAnniversaireBretagnePage() {
       </Section>
 
       {/* CTA final */}
-      <section className="py-20 bg-gradient-to-b from-[#141414] to-[#0a0a0a]">
+      <section className="py-12 bg-gradient-to-b from-[#141414] to-[#0a0a0a]">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white mb-6">
             Un anniversaire qui vous <span className="text-[#c9a227]">ressemble</span>
           </h2>
-          <p className="text-[#888] mb-8">
+          <p className="text-[#888] mb-5">
             Racontez-nous la personne fêtée, la salle et vos envies : nous construisons la soirée avec
             vous. Devis gratuit et personnalisé sous 24h.
           </p>

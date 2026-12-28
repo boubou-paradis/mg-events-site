@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ChevronDown, Mail, Phone, MapPin, CalendarCheck, Car } from 'lucide-react';
+import { ArrowLeft, Mail, Phone, MapPin, CalendarCheck, Car } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { Section, SectionTitle, Prose, CheckList } from '@/components/animajet/ClusterSections';
@@ -10,6 +10,7 @@ import { animajetVideos } from '@/data/animajetVideos';
 import { venues, getVenue } from '@/data/venues';
 import { cities } from '@/data/cities';
 import { organizationRef } from '@/lib/schema';
+import Faq from '@/components/Faq';
 
 const BASE = 'https://www.mg-events35.com';
 
@@ -90,12 +91,12 @@ export default async function VenuePage({ params }: { params: Promise<{ lieu: st
       <SiteHeader />
 
       {/* Hero */}
-      <section className="relative pt-32 pb-16 overflow-hidden">
+      <section className="relative pt-24 pb-8 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-[#c9a227]/5 to-transparent" />
         <div className="max-w-4xl mx-auto px-6 relative">
           <Link
             href="/lieux-reception-bretagne"
-            className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-8"
+            className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-5"
           >
             <ArrowLeft size={16} />
             Lieux de réception en Bretagne
@@ -103,7 +104,7 @@ export default async function VenuePage({ params }: { params: Promise<{ lieu: st
           <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl text-white mb-6">
             DJ mariage au <span className="text-[#c9a227]">{venue.name}</span>
           </h1>
-          <div className="flex flex-wrap gap-3 mb-8 text-sm">
+          <div className="flex flex-wrap gap-3 mb-5 text-sm">
             <span className="card-dark px-3 py-1.5 inline-flex items-center gap-1.5 text-[#aaa]">
               <MapPin size={14} className="text-[#c9a227]" />
               {venue.commune} ({venue.departmentCode})
@@ -117,7 +118,7 @@ export default async function VenuePage({ params }: { params: Promise<{ lieu: st
               Environ {venue.distanceFromRedonKm} km de Redon
             </span>
           </div>
-          <p className="text-lg text-[#aaa] leading-relaxed mb-8">{venue.intro}</p>
+          <p className="text-lg text-[#aaa] leading-relaxed mb-5">{venue.intro}</p>
           <div className="flex flex-wrap gap-4">
             <Link href="/#contact" className="btn-gold inline-flex items-center gap-2">
               <Mail size={18} />
@@ -185,22 +186,12 @@ export default async function VenuePage({ params }: { params: Promise<{ lieu: st
       </Section>
 
       {/* FAQ */}
-      <section className="py-16 bg-[#0a0a0a]">
-        <div className="max-w-4xl mx-auto px-6">
-          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-12">
+      <section className="py-10 bg-[#0a0a0a]">
+        <div className="max-w-7xl mx-auto px-6">
+          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-6">
             Questions <span className="text-[#c9a227]">fréquentes</span>
           </h2>
-          <div className="space-y-4">
-            {venue.faqs.map((faq, i) => (
-              <div key={i} className="card-dark p-6">
-                <h3 className="text-white font-medium mb-3 flex items-start gap-3">
-                  <ChevronDown size={20} className="text-[#c9a227] shrink-0 mt-0.5" />
-                  {faq.question}
-                </h3>
-                <p className="text-[#888] ml-8">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
+          <Faq items={venue.faqs} />
         </div>
       </section>
 

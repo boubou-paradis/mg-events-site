@@ -1,11 +1,12 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, ChevronDown, Mail, Phone, ArrowRight, Check } from 'lucide-react';
+import { ArrowLeft, Mail, Phone, ArrowRight, Check } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { Section, SectionTitle, Prose, CheckList, Steps } from '@/components/animajet/ClusterSections';
 import { organizationRef } from '@/lib/schema';
+import Faq from '@/components/Faq';
 
 const SLUG = 'photobooth-mariage';
 const BASE = 'https://www.mg-events35.com';
@@ -13,7 +14,7 @@ const BASE = 'https://www.mg-events35.com';
 export const metadata: Metadata = {
   title: 'Photobooth Mariage Bretagne | Borne photo vintage TSF',
   description:
-    "Photobooth vintage TSF années 60 pour votre mariage en Bretagne : appareil reflex, écran tactile 15\", 150 impressions incluses. Inclus formule Conte de Fées ou location 240€.",
+    "Photobooth vintage TSF années 60 pour votre mariage en Bretagne : 150 impressions incluses. Compris dans la formule Conte de Fées ou location à 240€.",
   keywords:
     'photobooth mariage Bretagne, photobooth vintage mariage, location photobooth mariage, borne photo mariage, photobooth mariage Rennes, photobooth TSF, animation photo mariage',
   alternates: { canonical: `${BASE}/${SLUG}` },
@@ -105,26 +106,26 @@ export default function PhotoboothMariagePage() {
       <SiteHeader />
 
       {/* Hero */}
-      <section className="relative pt-32 pb-20 overflow-hidden">
+      <section className="relative pt-24 pb-10 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-[#c9a227]/5 to-transparent" />
         <div className="max-w-7xl mx-auto px-6 relative">
           <Link
             href="/#photobooth"
-            className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-8"
+            className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-5"
           >
             <ArrowLeft size={16} />
             Le photobooth en images
           </Link>
 
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-8 items-center">
             <div>
-              <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-6xl text-white mb-6">
+              <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-5xl text-white mb-6">
                 Photobooth mariage en <span className="text-[#c9a227]">Bretagne</span>
               </h1>
               <h2 className="text-xl text-[#aaa] mb-6">
                 La borne photo vintage TSF années 60 qui fait repartir vos invités avec un souvenir imprimé
               </h2>
-              <div className="text-[#888] leading-relaxed mb-8 space-y-4">
+              <div className="text-[#888] leading-relaxed mb-5 space-y-4">
                 <p>
                   Un appareil reflex professionnel, un écran tactile, une imprimante instantanée — le tout
                   dans une cabine au look rétro qui décore votre salle autant qu&apos;elle l&apos;anime.
@@ -236,7 +237,7 @@ export default function PhotoboothMariagePage() {
             </p>
           </div>
         </div>
-        <div className="mt-8 card-dark p-6">
+        <div className="mt-5 card-dark p-6">
           <h3 className="text-[#c9a227] font-medium mb-4">Ce qui est compris</h3>
           <CheckList
             items={[
@@ -252,22 +253,12 @@ export default function PhotoboothMariagePage() {
       </Section>
 
       {/* FAQ */}
-      <section className="py-16 bg-[#141414]">
-        <div className="max-w-4xl mx-auto px-6">
-          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-12">
+      <section className="py-10 bg-[#141414]">
+        <div className="max-w-7xl mx-auto px-6">
+          <h2 className="font-[family-name:var(--font-display)] text-3xl text-white text-center mb-6">
             Questions <span className="text-[#c9a227]">fréquentes</span>
           </h2>
-          <div className="space-y-4">
-            {faqs.map((faq, index) => (
-              <div key={index} className="card-dark p-6">
-                <h3 className="text-white font-medium mb-3 flex items-start gap-3">
-                  <ChevronDown size={20} className="text-[#c9a227] shrink-0 mt-0.5" />
-                  {faq.question}
-                </h3>
-                <p className="text-[#888] ml-8">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
+          <Faq items={faqs} />
         </div>
       </section>
 
@@ -294,12 +285,12 @@ export default function PhotoboothMariagePage() {
       </Section>
 
       {/* CTA final */}
-      <section className="py-20 bg-gradient-to-b from-[#141414] to-[#0a0a0a]">
+      <section className="py-12 bg-gradient-to-b from-[#141414] to-[#0a0a0a]">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white mb-6">
             Offrez un <span className="text-[#c9a227]">souvenir imprimé</span> à chacun de vos invités
           </h2>
-          <p className="text-[#888] mb-8">
+          <p className="text-[#888] mb-5">
             Photobooth inclus dans la formule Conte de Fées ou en location à 240€. Dites-nous votre date
             et votre lieu : devis gratuit sous 24h.
           </p>

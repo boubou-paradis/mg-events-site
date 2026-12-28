@@ -1,10 +1,10 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, Calendar, User, Clock, Check } from 'lucide-react';
+import { ArrowLeft, Calendar, User, Clock } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Ouverture de bal mariage : musique, chorégraphie et effets',
+  title: 'Ouverture de bal mariage : musique et effets',
   description: 'Réussir votre ouverture de bal : choix de la musique, chorégraphie simple ou surprise, fumée lourde et étincelles froides pour la première danse.',
   alternates: {
     canonical: 'https://www.mg-events35.com/blog/ouverture-de-bal-conseils',
@@ -16,7 +16,7 @@ export default function Article() {
     <div className="min-h-screen bg-[#0a0a0a]">
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-[#c9a227]/10">
-        <div className="max-w-7xl mx-auto px-6 py-4">
+        <div className="max-w-7xl mx-auto px-6 py-2.5">
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center">
               <Image
@@ -24,7 +24,7 @@ export default function Article() {
                 alt="MG Events Animation DJ Mariage Bretagne"
                 width={200}
                 height={80}
-                className="h-14 w-auto"
+                className="h-12 w-auto"
               />
             </Link>
             <div className="hidden md:flex items-center gap-6">
@@ -41,8 +41,8 @@ export default function Article() {
       <section className="relative pt-24">
         <div className="relative h-[400px]">
           <Image
-            src="/images/etincelles-ouverture-bal.jpg"
-            alt="Ouverture de bal avec étincelles froides"
+            src="/mg/ouverture-1000.webp"
+            alt="Couple de dos entre deux fontaines d'étincelles froides (image d'illustration)"
             fill
             className="object-cover"
           />
@@ -51,16 +51,16 @@ export default function Article() {
       </section>
 
       {/* Content */}
-      <article className="relative -mt-32 pb-20">
+      <article className="relative -mt-32 pb-10">
         <div className="max-w-4xl mx-auto px-6">
           {/* Breadcrumb */}
-          <Link href="/blog" className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-8">
+          <Link href="/blog" className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-5">
             <ArrowLeft size={16} />
             Retour au blog
           </Link>
 
           {/* Article Header */}
-          <div className="card-dark p-8 mb-8">
+          <div className="card-dark p-6 mb-5">
             <div className="flex items-center gap-4 text-sm text-[#666] mb-4">
               <span className="flex items-center gap-1">
                 <Calendar size={14} />
@@ -96,7 +96,7 @@ export default function Article() {
                 Voici nos conseils pour en faire un instant magique.
               </p>
 
-              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 1. Choisir la bonne musique
               </h2>
               <p>
@@ -113,7 +113,7 @@ export default function Article() {
                 <li>Testez la musique en conditions réelles avant le jour J</li>
               </ul>
 
-              <h3 className="text-xl text-white mt-8 mb-4">Idées de chansons d&apos;ouverture de bal par style</h3>
+              <h3 className="text-xl text-white mt-5 mb-4">Idées de chansons d&apos;ouverture de bal par style</h3>
               <p>
                 Pas d&apos;inspiration ? Voici des valeurs sûres, à classer selon
                 l&apos;ambiance que vous voulez donner. Pour une ouverture surprise, on peut enchaîner un slow
@@ -158,7 +158,7 @@ export default function Article() {
                 </div>
               </div>
 
-              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 2. Chorégraphie ou pas ?
               </h2>
               <p>
@@ -183,34 +183,34 @@ export default function Article() {
                 </div>
               </div>
 
-              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 3. Les effets qui subliment le moment
               </h2>
               <p>
                 Une ouverture de bal réussie passe aussi par l&apos;ambiance visuelle. Voici les effets les plus demandés :
               </p>
 
-              <h3 className="text-xl text-white mt-8 mb-4">La fumée lourde</h3>
+              <h3 className="text-xl text-white mt-5 mb-4">La fumée lourde</h3>
               <p>
                 Cet effet crée un tapis de nuages à vos pieds, donnant l&apos;impression de danser sur les nuages.
                 <span className="text-[#c9a227]"> Un effet féérique</span> qui fait toujours sensation dans les photos et vidéos.
                 Découvrez notre <Link href="/fumee-lourde-mariage" className="text-[#c9a227] hover:underline">prestation de fumée lourde</Link>.
               </p>
 
-              <h3 className="text-xl text-white mt-8 mb-4">Les étincelles froides</h3>
+              <h3 className="text-xl text-white mt-5 mb-4">Les étincelles froides</h3>
               <p>
                 Des fontaines d&apos;étincelles qui encadrent votre danse sans aucun danger. Effet spectaculaire garanti !
                 Chez MG Events, nous utilisons des machines <strong className="text-white">certifiées CE</strong> pour une sécurité totale —
                 tout savoir sur nos <Link href="/etincelles-froides-mariage" className="text-[#c9a227] hover:underline">étincelles froides pour mariage</Link>.
               </p>
 
-              <h3 className="text-xl text-white mt-8 mb-4">Le jeu de lumières</h3>
+              <h3 className="text-xl text-white mt-5 mb-4">Le jeu de lumières</h3>
               <p>
                 Un éclairage tamisé pendant la danse, puis une explosion de lumières et de couleurs au moment
                 où la fête démarre vraiment. La transition parfaite !
               </p>
 
-              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 4. L&apos;émotion avant tout
               </h2>
               <p>
@@ -222,7 +222,7 @@ export default function Article() {
                 Vos invités seront touchés par votre complicité, pas par vos pas de danse.
               </p>
 
-              <div className="card-dark p-8 my-12 border-[#c9a227]/30 text-center">
+              <div className="card-dark p-6 my-8 border-[#c9a227]/30 text-center">
                 <h3 className="font-[family-name:var(--font-display)] text-2xl text-white mb-4">
                   Envie d&apos;une ouverture de bal <span className="text-[#c9a227]">spectaculaire</span> ?
                 </h3>
@@ -238,7 +238,7 @@ export default function Article() {
           </div>
 
           {/* Author */}
-          <div className="card-dark p-6 mt-12">
+          <div className="card-dark p-6 mt-8">
             <div className="flex items-center gap-4">
               <div className="w-16 h-16 rounded-full bg-[#c9a227] flex items-center justify-center">
                 <User size={32} className="text-[#0a0a0a]" />
@@ -253,7 +253,7 @@ export default function Article() {
           </div>
 
           {/* Related */}
-          <div className="mt-12">
+          <div className="mt-8">
             <h3 className="font-[family-name:var(--font-display)] text-xl text-white mb-6">
               Articles similaires
             </h3>

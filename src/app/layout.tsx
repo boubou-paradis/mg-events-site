@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.mg-events35.com'),
   title: {
     default: "MG Events Animation | DJ Mariage Bretagne",
-    template: "%s | MG Events Animation",
+    template: "%s | MG Events",
   },
   description: "DJ mariage Bretagne — Avis 5★, formules transparentes dès 1300€ TTC. 25 ans d'expérience, AnimaJet, photobooth vintage. Devis gratuit sous 24h ✓",
   keywords: "DJ mariage Bretagne, animation mariage Bretagne, DJ Rennes, DJ Vannes, DJ Nantes, sonorisation mariage Bretagne, photobooth vintage mariage, étincelles froides mariage, cérémonie laïque sonorisation, AnimaJet animation interactive",
@@ -118,30 +118,6 @@ const weddingServiceJsonLd = {
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Feu d'Artifice de Jour", "description": "Jets de fumée colorée pour la sortie des mariés et la photo de groupe." } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Livre d'Or Audio", "description": "Téléphone rétro à messages vocaux : vos invités laissent un souvenir audio à réécouter pour la vie." } }
     ]
-  }
-};
-
-const videoJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "VideoObject",
-  "name": "AnimaJet - Animations interactives pour mariage par MG Events",
-  "description": "Découvrez AnimaJet, la plateforme d'animations interactives que MG Events a conçue et développée, pour vos mariages en Bretagne : quiz musical, photo mystère, partage live. Une expérience participative pour votre soirée de mariage.",
-  "thumbnailUrl": "https://www.mg-events35.com/images/animajet-thumbnail.jpg",
-  "uploadDate": "2025-01-01T00:00:00+01:00",
-  "duration": "PT40S",
-  "contentUrl": "https://www.mg-events35.com/promo-animajet.mp4",
-  "embedUrl": "https://www.mg-events35.com/promo-animajet.mp4",
-  "publisher": {
-    "@type": "Organization",
-    "name": "MG Events Animation",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://www.mg-events35.com/images/logo.png"
-    }
-  },
-  "potentialAction": {
-    "@type": "WatchAction",
-    "target": "https://www.mg-events35.com/#animajet"
   }
 };
 
@@ -251,10 +227,6 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(weddingServiceJsonLd) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(videoJsonLd) }}
         />
       </head>
       <body className="antialiased">

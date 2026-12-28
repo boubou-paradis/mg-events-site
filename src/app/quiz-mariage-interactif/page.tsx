@@ -7,7 +7,7 @@ const SLUG = 'quiz-mariage-interactif';
 const BASE = 'https://www.mg-events35.com';
 
 export const metadata: Metadata = {
-  title: 'Quiz mariage interactif | Animation jeu sur smartphone — AnimaJet',
+  title: 'Quiz mariage interactif | Jeu sur smartphone',
   description:
     "Un quiz de mariage interactif et personnalisé : vos invités jouent sur smartphone, classement en direct sur écran géant. Sans application.",
   keywords:
@@ -62,7 +62,7 @@ export default function QuizMariageInteractif() {
       breadcrumbName="Quiz mariage interactif"
       h1={<>Quiz mariage <span className="text-[#c9a227]">interactif</span></>}
       subtitle="Le jeu qui fait participer tous vos invités, en direct, sur écran géant"
-      heroImage="/images/animajet-jeux-interactifs-mariage.png"
+      heroImage="/images/animajet-jeux-interactifs-mariage.jpg"
       heroAlt="Quiz mariage interactif AnimaJet affiché sur écran géant, invités jouant sur smartphone"
       faqs={faqs}
       extraSchemas={[
@@ -124,7 +124,7 @@ export default function QuizMariageInteractif() {
             la vie de la mariée. Ces anecdotes nourrissent les conversations bien après le mariage.
           </p>
         </Prose>
-        <div className="mt-8 card-dark p-6">
+        <div className="mt-5 card-dark p-6">
           <h3 className="text-[#c9a227] font-medium mb-4">Ce que le quiz interactif apporte à votre mariage</h3>
           <CheckList
             items={[

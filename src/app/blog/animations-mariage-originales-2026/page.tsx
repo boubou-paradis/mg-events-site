@@ -16,7 +16,7 @@ export default function Article() {
     <div className="min-h-screen bg-[#0a0a0a]">
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-[#c9a227]/10">
-        <div className="max-w-7xl mx-auto px-6 py-4">
+        <div className="max-w-7xl mx-auto px-6 py-2.5">
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center">
               <Image
@@ -24,7 +24,7 @@ export default function Article() {
                 alt="MG Events Animation DJ Mariage Bretagne"
                 width={200}
                 height={80}
-                className="h-14 w-auto"
+                className="h-12 w-auto"
               />
             </Link>
             <div className="hidden md:flex items-center gap-6">
@@ -41,8 +41,8 @@ export default function Article() {
       <section className="relative pt-24">
         <div className="relative h-[400px]">
           <Image
-            src="/images/gallery-4.jpg"
-            alt="Animations de mariage originales"
+            src="/images/prestations/love-scene-carnac-2026.webp"
+            alt="Scène, totems lumineux et lettres LOVE à Carnac"
             fill
             className="object-cover"
           />
@@ -51,16 +51,16 @@ export default function Article() {
       </section>
 
       {/* Content */}
-      <article className="relative -mt-32 pb-20">
+      <article className="relative -mt-32 pb-10">
         <div className="max-w-4xl mx-auto px-6">
           {/* Breadcrumb */}
-          <Link href="/blog" className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-8">
+          <Link href="/blog" className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-5">
             <ArrowLeft size={16} />
             Retour au blog
           </Link>
 
           {/* Article Header */}
-          <div className="card-dark p-8 mb-8">
+          <div className="card-dark p-6 mb-5">
             <div className="flex items-center gap-4 text-sm text-[#666] mb-4">
               <span className="flex items-center gap-1">
                 <Calendar size={14} />
@@ -96,7 +96,7 @@ export default function Article() {
                 Découvrez les animations qui transforment une soirée de mariage en un moment unique et mémorable.
               </p>
 
-              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 1. Le partage de photos en temps réel
               </h2>
               <div className="card-dark p-6 my-6">
@@ -118,7 +118,7 @@ export default function Article() {
                 de photos de votre mariage vues par vos proches.
               </p>
 
-              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 2. Le quiz musical interactif
               </h2>
               <div className="card-dark p-6 my-6">
@@ -140,7 +140,7 @@ export default function Article() {
                 les jeunes brillent sur les hits actuels. Un vrai moment de partage !
               </p>
 
-              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 3. La photo mystère
               </h2>
               <div className="card-dark p-6 my-6">
@@ -162,7 +162,7 @@ export default function Article() {
                 un ami d&apos;enfance sur une vieille photo de classe !
               </p>
 
-              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 4. Le photobooth vintage vs moderne
               </h2>
               <div className="grid sm:grid-cols-2 gap-4 my-6">
@@ -188,7 +188,7 @@ export default function Article() {
                 et le charme d&apos;antan. Notre photobooth style TSF années 60 fait sensation à chaque mariage.
               </p>
 
-              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 5. AnimaJet : la plateforme que nous avons développée
               </h2>
               <p>
@@ -202,7 +202,7 @@ export default function Article() {
                 la différence !
               </p>
 
-              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-12 mb-6">
+              <h2 className="font-[family-name:var(--font-display)] text-2xl text-white mt-8 mb-6">
                 Ce qui fait la différence
               </h2>
               <p>
@@ -224,7 +224,7 @@ export default function Article() {
                 ))}
               </ul>
 
-              <div className="card-dark p-8 my-12 border-[#c9a227]/30 text-center">
+              <div className="card-dark p-6 my-8 border-[#c9a227]/30 text-center">
                 <h3 className="font-[family-name:var(--font-display)] text-2xl text-white mb-4">
                   Envie d&apos;un mariage <span className="text-[#c9a227]">vraiment original</span> ?
                 </h3>
@@ -245,7 +245,7 @@ export default function Article() {
           </div>
 
           {/* Author */}
-          <div className="card-dark p-6 mt-12">
+          <div className="card-dark p-6 mt-8">
             <div className="flex items-center gap-4">
               <div className="w-16 h-16 rounded-full bg-[#c9a227] flex items-center justify-center">
                 <User size={32} className="text-[#0a0a0a]" />
@@ -260,7 +260,7 @@ export default function Article() {
           </div>
 
           {/* Related */}
-          <div className="mt-12">
+          <div className="mt-8">
             <h3 className="font-[family-name:var(--font-display)] text-xl text-white mb-6">
               Articles similaires
             </h3>

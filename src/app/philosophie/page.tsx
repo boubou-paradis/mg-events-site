@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 function Header() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-[#c9a227]/10">
-      <div className="max-w-7xl mx-auto px-6 py-4">
+      <div className="max-w-7xl mx-auto px-6 py-2.5">
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center">
@@ -93,10 +93,10 @@ function Footer() {
   ];
 
   return (
-    <footer className="py-16 bg-[#0a0a0a] border-t border-[#c9a227]/10">
+    <footer className="py-10 bg-[#0a0a0a] border-t border-[#c9a227]/10">
       <div className="max-w-7xl mx-auto px-6">
         {/* Main Footer Grid */}
-        <div className="grid md:grid-cols-5 gap-8 mb-12">
+        <div className="grid md:grid-cols-5 gap-8 mb-6">
           {/* Logo & Contact */}
           <div className="md:col-span-1">
             <Image
@@ -115,7 +115,7 @@ function Footer() {
 
           {/* Zones départements */}
           <div>
-            <h4 className="text-white font-medium mb-4">Par département</h4>
+            <h3 className="text-white font-medium mb-4">Par département</h3>
             <ul className="space-y-2">
               {zones.map((zone) => (
                 <li key={zone.href}>
@@ -129,7 +129,7 @@ function Footer() {
 
           {/* Zones villes */}
           <div>
-            <h4 className="text-white font-medium mb-4">Par ville</h4>
+            <h3 className="text-white font-medium mb-4">Par ville</h3>
             <ul className="space-y-2">
               {villesMariage.map((ville) => (
                 <li key={ville.slug}>
@@ -144,7 +144,7 @@ function Footer() {
 
           {/* Blog */}
           <div>
-            <h4 className="text-white font-medium mb-4">Blog</h4>
+            <h3 className="text-white font-medium mb-4">Blog</h3>
             <ul className="space-y-2">
               <li><Link href="/blog/comment-choisir-dj-mariage-bretagne" className="text-[#888] text-sm hover:text-[#c9a227] transition-colors">Choisir son DJ mariage</Link></li>
               <li><Link href="/blog/ouverture-de-bal-conseils" className="text-[#888] text-sm hover:text-[#c9a227] transition-colors">Ouverture de bal</Link></li>
@@ -155,7 +155,7 @@ function Footer() {
 
           {/* Legal */}
           <div>
-            <h4 className="text-white font-medium mb-4">Informations</h4>
+            <h3 className="text-white font-medium mb-4">Informations</h3>
             <ul className="space-y-2">
               <li><Link href="/qui-sommes-nous" className="text-[#888] text-sm hover:text-[#c9a227] transition-colors">Qui sommes-nous</Link></li>
               <li><Link href="/philosophie" className="text-[#c9a227] text-sm transition-colors">Notre philosophie</Link></li>
@@ -212,7 +212,7 @@ export default function PhilosophiePage() {
       <main className="min-h-screen bg-[#0a0a0a]">
         {/* HERO */}
         <section
-          className="min-h-[60vh] flex flex-col justify-center items-center text-center px-6 pt-32 relative"
+          className="min-h-[60vh] flex flex-col justify-center items-center text-center px-6 pt-24 relative"
           aria-labelledby="hero-title"
         >
           {/* Background glow */}
@@ -240,8 +240,8 @@ export default function PhilosophiePage() {
 
         {/* LA QUESTION */}
         <AnimatedSection className="max-w-[1100px] mx-auto px-6 py-12">
-          <div className="gold-line mx-auto mb-8" />
-          <h2 className="section-title text-white mb-8">
+          <div className="gold-line mx-auto mb-5" />
+          <h2 className="section-title text-white mb-5">
             La seule question <span className="text-gradient-gold">qui compte</span>
           </h2>
           <p className="text-lg text-[#aaa] leading-relaxed mb-6">
@@ -257,14 +257,14 @@ export default function PhilosophiePage() {
 
         {/* NOTRE CONVICTION */}
         <AnimatedSection className="max-w-[1100px] mx-auto px-6 py-12">
-          <div className="gold-line mx-auto mb-8" />
-          <h2 className="section-title text-white mb-8">
+          <div className="gold-line mx-auto mb-5" />
+          <h2 className="section-title text-white mb-5">
             Une conviction <span className="text-gradient-gold">simple</span>
           </h2>
           <p className="text-lg text-[#aaa] leading-relaxed mb-6">
             Après 25 ans dans l&apos;événementiel, on a appris une chose : ce n&apos;est pas uniquement la quantité de matériel qui rend une soirée mémorable. C&apos;est l&apos;expérience. C&apos;est ce moment où tout le monde se retrouve sur la piste. C&apos;est le fou rire pendant un jeu. C&apos;est la photo imprimée qu&apos;on colle sur le frigo et qu&apos;on regarde encore 5 ans après.
           </p>
-          <p className="text-lg text-[#aaa] leading-relaxed mb-8">
+          <p className="text-lg text-[#aaa] leading-relaxed mb-5">
             Alors on a fait un choix. Mettre <strong className="text-white">l&apos;écran au centre avec votre nom, vos photos, vos animations</strong>. Et la régie sur le côté, discrète, accessible. Parce que le soir de votre événement, la star c&apos;est vous. Pas nous.
           </p>
 
@@ -284,8 +284,8 @@ export default function PhilosophiePage() {
 
         {/* NOS ENGAGEMENTS */}
         <AnimatedSection className="max-w-[1100px] mx-auto px-6 py-12">
-          <div className="gold-line mx-auto mb-8" />
-          <h2 className="section-title text-white mb-8">
+          <div className="gold-line mx-auto mb-5" />
+          <h2 className="section-title text-white mb-5">
             Ce qu&apos;on <span className="text-gradient-gold">vous promet</span>
           </h2>
 
@@ -314,11 +314,11 @@ export default function PhilosophiePage() {
 
         {/* TARIF */}
         <AnimatedSection className="max-w-[1100px] mx-auto px-6 py-12">
-          <div className="gold-line mx-auto mb-8" />
-          <h2 className="section-title text-white mb-8">
+          <div className="gold-line mx-auto mb-5" />
+          <h2 className="section-title text-white mb-5">
             Un tarif <span className="text-gradient-gold">juste</span>
           </h2>
-          <p className="text-lg text-[#aaa] leading-relaxed mb-8">
+          <p className="text-lg text-[#aaa] leading-relaxed mb-5">
             On propose un tarif sans surprise, clair, pour une prestation complète : du vin d&apos;honneur jusqu&apos;à 4h du matin, ou plus en fonction de l&apos;ambiance. Son, lumière, animation interactive, professionnalisme.
           </p>
 
@@ -326,10 +326,10 @@ export default function PhilosophiePage() {
           <div className="flex flex-wrap justify-between items-start gap-6 my-8 py-6 border-y border-[#c9a227]/10">
             <div className="flex-1 min-w-[120px] text-center">
               <div className="font-[family-name:var(--font-display)] text-4xl md:text-5xl text-[#c9a227]">
-                25+
+                25 ans
               </div>
               <div className="text-xs font-mono tracking-[0.1em] uppercase text-[#888] mt-2">
-                Années d&apos;expérience
+                d&apos;expérience
               </div>
             </div>
             <div className="flex-1 min-w-[120px] text-center">
@@ -350,12 +350,12 @@ export default function PhilosophiePage() {
             </div>
           </div>
 
-          <p className="text-lg text-[#aaa] leading-relaxed mb-8">
+          <p className="text-lg text-[#aaa] leading-relaxed mb-5">
             Vous comparez les offres ? C&apos;est normal. Faites-le. Regardez ce qui est inclus, posez des questions, regardez les formules. Un tarif accessible ne veut pas dire une prestation au rabais, et un tarif élevé ne garantit pas une soirée réussie. Choisissez celle qui correspond à votre vision et vos envies de la soirée.
           </p>
 
           {/* Citation */}
-          <blockquote className="relative bg-[#1a1a1a] border-l-4 border-[#c9a227] p-8">
+          <blockquote className="relative bg-[#1a1a1a] border-l-4 border-[#c9a227] p-6">
             <span
               className="absolute top-0 left-4 font-[family-name:var(--font-display)] text-8xl text-[#c9a227] opacity-15 leading-none select-none"
               aria-hidden="true"
@@ -369,7 +369,7 @@ export default function PhilosophiePage() {
         </AnimatedSection>
 
         {/* CTA FINAL */}
-        <AnimatedSection className="text-center px-6 py-16 relative">
+        <AnimatedSection className="text-center px-6 py-10 relative">
           {/* Background glow */}
           <div
             className="absolute inset-0 pointer-events-none"
@@ -382,7 +382,7 @@ export default function PhilosophiePage() {
           <h2 className="section-title text-white mb-6 relative z-10">
             Parlons de <span className="text-gradient-gold">votre</span> soirée
           </h2>
-          <p className="text-xl text-[#aaa] max-w-xl mx-auto mb-10 relative z-10">
+          <p className="text-xl text-[#aaa] max-w-xl mx-auto mb-6 relative z-10">
             Racontez-nous votre projet. On vous dira simplement ce qu&apos;on peut faire pour vous.
           </p>
 

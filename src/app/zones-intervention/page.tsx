@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   // Intention "zone d'intervention / déplacement" — volontairement PAS "DJ mariage Bretagne",
   // qui reste réservé à /dj-mariage-bretagne.
   title: 'Zones d\'intervention : où nous nous déplaçons',
-  description: 'Basés à Redon (35) : secteurs de l\'Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan dans un rayon approximatif de 100 km. Forfaits incluant 100 km aller-retour, puis 0,66 €/km.',
+  description: 'Basés à Redon (35), nous animons dans un rayon d\'environ 100 km : 35, 44 et 56. Forfaits incluant 100 km aller-retour, puis 0,66 €/km.',
   alternates: {
     canonical: 'https://www.mg-events35.com/zones-intervention',
   },
@@ -39,7 +39,7 @@ export default function ZonesIntervention() {
     <div className="min-h-screen bg-[#0a0a0a]">
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-[#c9a227]/10">
-        <div className="max-w-7xl mx-auto px-6 py-4">
+        <div className="max-w-7xl mx-auto px-6 py-2.5">
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center">
               <Image
@@ -47,7 +47,7 @@ export default function ZonesIntervention() {
                 alt="MG Events Animation"
                 width={200}
                 height={80}
-                className="h-14 w-auto"
+                className="h-12 w-auto"
               />
             </Link>
             <div className="hidden md:flex items-center gap-6">
@@ -61,10 +61,10 @@ export default function ZonesIntervention() {
       </header>
 
       {/* Hero */}
-      <section className="relative pt-32 pb-16 overflow-hidden">
+      <section className="relative pt-24 pb-8 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-[#c9a227]/5 to-transparent" />
         <div className="max-w-7xl mx-auto px-6 relative">
-          <Link href="/" className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-8">
+          <Link href="/" className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a227] transition-colors mb-5">
             <ArrowLeft size={16} />
             Retour à l&apos;accueil
           </Link>
@@ -100,16 +100,16 @@ export default function ZonesIntervention() {
       </section>
 
       {/* 1 — Zone d'intervention prioritaire */}
-      <section className="py-16">
+      <section className="py-10">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="card-dark p-8 border-[#c9a227]/30">
+          <div className="card-dark p-6 border-[#c9a227]/30">
             <span className="inline-block px-3 py-1 bg-[#c9a227] text-[#0a0a0a] text-xs font-semibold uppercase tracking-wider rounded-full mb-4">
               1 — Zone prioritaire
             </span>
             <h2 className="font-[family-name:var(--font-display)] text-3xl text-white mb-4">
               Notre secteur d&apos;intervention <span className="text-[#c9a227]">habituel</span>
             </h2>
-            <p className="text-[#aaa] max-w-3xl mb-8">
+            <p className="text-[#aaa] max-w-3xl mb-5">
               MG Events intervient principalement dans les <strong className="text-white">secteurs de
               l&apos;Ille-et-Vilaine, de la Loire-Atlantique et du Morbihan situés dans un rayon approximatif de 100 km
               autour de Redon (35)</strong> — et non dans ces départements en totalité. C&apos;est là que nous animons
@@ -155,9 +155,9 @@ export default function ZonesIntervention() {
       </section>
 
       {/* 2 — Déplacements inclus dans les forfaits */}
-      <section className="py-16 bg-[#141414]">
+      <section className="py-10 bg-[#141414]">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="card-dark p-8 border-[#c9a227]/40 bg-[#1a1a2e]">
+          <div className="card-dark p-6 border-[#c9a227]/40 bg-[#1a1a2e]">
             <span className="inline-block px-3 py-1 bg-[#c9a227] text-[#0a0a0a] text-xs font-semibold uppercase tracking-wider rounded-full mb-4">
               2 — Déplacements inclus
             </span>
@@ -194,9 +194,9 @@ export default function ZonesIntervention() {
       </section>
 
       {/* 3 — Prestations plus éloignées */}
-      <section className="py-16">
+      <section className="py-10">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="card-dark p-8">
+          <div className="card-dark p-6">
             <span className="inline-block px-3 py-1 bg-[#1a1a1a] border border-[#c9a227]/40 text-[#c9a227] text-xs font-semibold uppercase tracking-wider rounded-full mb-4">
               3 — Prestations plus éloignées
             </span>
@@ -209,7 +209,7 @@ export default function ZonesIntervention() {
               nécessaire, d&apos;hébergement sont précisés sur le devis. Nous ne sommes pas un prestataire local de ces
               secteurs, mais un déplacement reste possible quand le projet s&apos;y prête.
             </p>
-            <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-2 text-[#888] text-sm mb-8 max-w-3xl">
+            <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-2 text-[#888] text-sm mb-5 max-w-3xl">
               {['la date et la disponibilité', 'la formule retenue', 'la distance réelle depuis Redon', 'les horaires de début et de fin', 'les contraintes logistiques et l\'accès à la salle', 'l\'éventuel besoin d\'hébergement de l\'équipe'].map((critere) => (
                 <li key={critere} className="flex items-start gap-2">
                   <span className="text-[#c9a227] mt-0.5">•</span>
@@ -241,12 +241,12 @@ export default function ZonesIntervention() {
       </section>
 
       {/* Pages départementales */}
-      <section className="py-16 bg-[#141414]">
+      <section className="py-10 bg-[#141414]">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="font-[family-name:var(--font-display)] text-2xl text-white text-center mb-4">
             Nos pages <span className="text-[#c9a227]">par département</span>
           </h2>
-          <p className="text-[#888] text-center mb-10 max-w-2xl mx-auto text-sm">
+          <p className="text-[#888] text-center mb-6 max-w-2xl mx-auto text-sm">
             Les départements sont classés par proximité réelle avec Redon. « Secteurs proches » signifie qu&apos;une
             partie seulement du département se situe dans le rayon approximatif de 100 km — jamais le département
             entier.
@@ -270,16 +270,16 @@ export default function ZonesIntervention() {
       </section>
 
       {/* Soirées entreprise */}
-      <section className="py-16 bg-[#0a0a0a]">
+      <section className="py-10 bg-[#0a0a0a]">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="card-dark p-8">
+          <div className="card-dark p-6">
             <div className="flex items-center gap-3 mb-6">
               <Building2 size={28} className="text-[#c9a227]" />
               <h2 className="font-[family-name:var(--font-display)] text-2xl text-white">
                 DJ <span className="text-[#c9a227]">soirée entreprise</span>
               </h2>
             </div>
-            <p className="text-[#aaa] mb-8">
+            <p className="text-[#aaa] mb-5">
               Animation de soirées d&apos;entreprise, séminaires, team building, galas et événements professionnels dans les principales villes de Bretagne.
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
@@ -304,16 +304,16 @@ export default function ZonesIntervention() {
       </section>
 
       {/* Animation anniversaire */}
-      <section className="py-16 bg-[#141414]">
+      <section className="py-10 bg-[#141414]">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="card-dark p-8">
+          <div className="card-dark p-6">
             <div className="flex items-center gap-3 mb-6">
               <Cake size={28} className="text-[#c9a227]" />
               <h2 className="font-[family-name:var(--font-display)] text-2xl text-white">
                 Animation <span className="text-[#c9a227]">anniversaire</span>
               </h2>
             </div>
-            <p className="text-[#aaa] mb-8">
+            <p className="text-[#aaa] mb-5">
               DJ et animation pour vos anniversaires marquants : 18 ans, 30 ans, 40 ans, 50 ans... Une fête mémorable dans les grandes villes bretonnes.
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
@@ -338,12 +338,12 @@ export default function ZonesIntervention() {
       </section>
 
       {/* Pages locales dédiées */}
-      <section className="py-16 bg-[#0a0a0a]">
+      <section className="py-10 bg-[#0a0a0a]">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="font-[family-name:var(--font-display)] text-2xl text-white text-center mb-4">
             Nos <span className="text-[#c9a227]">pages locales dédiées</span>
           </h2>
-          <p className="text-[#888] text-center mb-8 max-w-2xl mx-auto">
+          <p className="text-[#888] text-center mb-5 max-w-2xl mx-auto">
             Des pages approfondies avec contenu local, salles et FAQ spécifiques — en priorité les villes de notre
             rayon approximatif de 100 km autour de Redon.
           </p>
@@ -365,12 +365,12 @@ export default function ZonesIntervention() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 bg-gradient-to-b from-[#141414] to-[#0a0a0a]">
+      <section className="py-12 bg-gradient-to-b from-[#141414] to-[#0a0a0a]">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white mb-6">
             Votre ville n&apos;est pas listée ?
           </h2>
-          <p className="text-[#888] mb-8">
+          <p className="text-[#888] mb-5">
             Indiquez-nous votre lieu de réception, votre ville et votre code postal : nous vérifions notre
             disponibilité et vous chiffrons précisément les éventuels frais de déplacement sur le devis.
           </p>
