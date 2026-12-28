@@ -1080,7 +1080,7 @@ function EffetsEtSouvenirs() {
                 idéal pour la fin de la cérémonie laïque, la sortie des mariés ou la photo de groupe.
               </p>
               <p className="flex flex-wrap gap-x-3 gap-y-1 mb-3 text-sm text-[#aaa]">
-                <span className="text-white">4 couleurs au choix :</span>
+                <span className="text-white">4 couleurs à choisir parmi 6 :</span>
                 {couleurs.map((c) => (
                   <span key={c.label} className="inline-flex items-center gap-1.5">
                     <span className={`w-2.5 h-2.5 rounded-full ${c.className}`} />
